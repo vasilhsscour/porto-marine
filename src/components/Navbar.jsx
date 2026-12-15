@@ -57,7 +57,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="tel:+300000000000"
+            href="tel:+302622021811"
             className="mt-2 rounded-full border border-sand px-4 py-2.5 text-center font-medium hover:bg-sand hover:text-harbor md:mt-0 md:py-2"
           >
             Κάλεσέ μας
