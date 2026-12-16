@@ -1,9 +1,7 @@
 // Όλα τα κείμενα της σελίδας, ανά γλώσσα. Τα {όνομα} αντικαθίστανται από παραμέτρους.
+// (Τίτλος και περιγραφή για το Google: στο src/seo.js)
 const translations = {
   el: {
-    'meta.title': 'Porto Marine | Παραθαλάσσιο εστιατόριο',
-    'meta.description': 'Φρέσκο ψάρι και θαλασσινά δίπλα στη θάλασσα. Δείτε το μενού, το ωράριο και την τοποθεσία του Porto Marine.',
-
     'nav.about': 'Σχετικά',
     'nav.gallery': 'Φωτογραφίες',
     'nav.menu': 'Μενού',
@@ -13,6 +11,9 @@ const translations = {
     'nav.openMenu': 'Άνοιγμα μενού πλοήγησης',
     'nav.language': 'Γλώσσα',
 
+    'area.line': 'Παλούκι Αμαλιάδας, Ηλεία',
+
+    'hero.tagline': 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα · Παλούκι Αμαλιάδας, Ηλεία',
     'hero.cta': 'Δες το μενού',
     'hero.label': 'Φωτογραφίες του Porto Marine',
     'hero.roleDescription': 'καρουζέλ',
@@ -20,9 +21,9 @@ const translations = {
     'hero.next': 'Επόμενη φωτογραφία',
     'hero.goto': 'Φωτογραφία {n} από {total}',
 
-    'about.title': 'Γεύσεις από τη θάλασσα',
-    'about.p1': 'Το Porto Marine βρίσκεται δίπλα στη θάλασσα. Εδώ θα γράψετε δύο-τρεις προτάσεις για την ιστορία του μαγαζιού και την κουζίνα σας.',
-    'about.p2': 'Πείτε ποια πιάτα ξεχωρίζουν, από πού προέρχονται οι πρώτες ύλες και τι θα βρει ο επισκέπτης στο τραπέζι του.',
+    'about.title': 'Φρέσκο ψάρι δίπλα στη θάλασσα, στο Παλούκι',
+    'about.p1': 'Το Porto Marine είναι ψαροταβέρνα και εστιατόριο στο Παλούκι Αμαλιάδας, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας. Στον κατάλογό μας θα βρείτε φρέσκα ψάρια (ανά κιλό), θαλασσινά, ψητά στη σχάρα, μακαρονάδες και ριζότο, σαλάτες και παραδοσιακά ορεκτικά.',
+    'about.p2': 'Δουλεύουμε με τοπικά προϊόντα και με ελαιόλαδο από δικό μας τοπικό παραγωγό. Σας περιμένουμε καθημερινά από τις {open} έως τις {close}, για μεσημεριανό ή βραδινό δίπλα στη θάλασσα.',
     'about.imgAlt': 'Τραπέζια με λευκές καρέκλες και μπλε τραπεζομάντηλα στον κήπο του Porto Marine το βράδυ',
 
     'gallery.title': 'Τα πιάτα και ο χώρος μας',
@@ -30,22 +31,23 @@ const translations = {
     'gallery.dialog': 'Προβολή φωτογραφίας',
     'gallery.close': 'Κλείσιμο',
 
-    'menu.title': 'Μενού',
+    'menu.title': 'Μενού – ψάρια, θαλασσινά και ψητά',
     'menu.tabs': 'Κατηγορίες μενού',
     'menu.localTitle': 'Τοπικά προϊόντα',
     'menu.local': 'Τα προϊόντα μας είναι τοπικά, και το ελαιόλαδο που χρησιμοποιούμε προέρχεται από τον δικό μας τοπικό παραγωγό.',
     'menu.allergyTitle': 'Αλλεργίες και δυσανεξίες',
     'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά και σουσάμι. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
-    'location.title': 'Πού θα μας βρείτε',
+    'location.title': 'Πού θα μας βρείτε στο Παλούκι',
+    'location.near': 'Βρισκόμαστε στο Παλούκι, κοντά στην παραλία της Κουρούτας και στην Αμαλιάδα.',
     'location.hours': 'Καθημερινά από τις {open} έως τις {close}.',
     'location.directions': 'Οδηγίες διαδρομής',
-    'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine',
+    'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
 
     'video.title': 'Ζήστε την εμπειρία',
     'video.fallback': 'Ο browser σας δεν υποστηρίζει αναπαραγωγή βίντεο.',
 
-    'footer.tagline': 'Φρέσκο ψάρι και θαλασσινά δίπλα στη θάλασσα.',
+    'footer.tagline': 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας.',
     'footer.hours': 'Ωράριο',
     'footer.daily': 'Καθημερινά',
     'footer.contact': 'Επικοινωνία',
@@ -54,9 +56,6 @@ const translations = {
   },
 
   en: {
-    'meta.title': 'Porto Marine | Seaside restaurant',
-    'meta.description': 'Fresh fish and seafood by the sea. See the menu, opening hours and location of Porto Marine.',
-
     'nav.about': 'About',
     'nav.gallery': 'Photos',
     'nav.menu': 'Menu',
@@ -66,6 +65,9 @@ const translations = {
     'nav.openMenu': 'Open navigation menu',
     'nav.language': 'Language',
 
+    'area.line': 'Palouki, Amaliada, Ilia',
+
+    'hero.tagline': 'Seafood taverna and restaurant by the sea · Palouki, Amaliada, Ilia',
     'hero.cta': 'View the menu',
     'hero.label': 'Photos of Porto Marine',
     'hero.roleDescription': 'carousel',
@@ -73,9 +75,9 @@ const translations = {
     'hero.next': 'Next photo',
     'hero.goto': 'Photo {n} of {total}',
 
-    'about.title': 'Flavours from the sea',
-    'about.p1': 'Porto Marine sits right by the sea. Here you will write two or three sentences about the story of the place and your cuisine.',
-    'about.p2': 'Tell guests which dishes stand out, where the ingredients come from and what they can expect at the table.',
+    'about.title': 'Fresh fish by the sea, in Palouki',
+    'about.p1': 'Porto Marine is a seafood taverna and restaurant in Palouki, Amaliada, right by the sea and close to Kourouta beach. Our menu includes fresh fish (priced per kilo), seafood, grilled dishes, pasta and risotto, salads and traditional starters.',
+    'about.p2': 'We work with local products and olive oil from our own local producer. We are open every day from {open} to {close}, for lunch or dinner by the sea.',
     'about.imgAlt': 'Tables with white chairs and blue tablecloths in the Porto Marine garden at night',
 
     'gallery.title': 'Our dishes and our place',
@@ -83,22 +85,23 @@ const translations = {
     'gallery.dialog': 'Photo viewer',
     'gallery.close': 'Close',
 
-    'menu.title': 'Menu',
+    'menu.title': 'Menu – fish, seafood and grills',
     'menu.tabs': 'Menu categories',
     'menu.localTitle': 'Local products',
     'menu.local': 'Our products are local, and the olive oil we use comes from our own local producer.',
     'menu.allergyTitle': 'Allergies and intolerances',
     'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs and sesame. We cannot rule out traces of them in other dishes.',
 
-    'location.title': 'Find us',
+    'location.title': 'Find us in Palouki',
+    'location.near': 'We are in Palouki, close to Kourouta beach and the town of Amaliada.',
     'location.hours': 'Every day from {open} to {close}.',
     'location.directions': 'Get directions',
-    'location.mapTitle': 'Map showing the location of Porto Marine',
+    'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
 
     'video.title': 'Live the experience',
     'video.fallback': 'Your browser does not support video playback.',
 
-    'footer.tagline': 'Fresh fish and seafood by the sea.',
+    'footer.tagline': 'Seafood taverna and restaurant by the sea in Palouki, Amaliada.',
     'footer.hours': 'Opening hours',
     'footer.daily': 'Every day',
     'footer.contact': 'Contact',

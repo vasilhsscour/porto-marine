@@ -21,6 +21,10 @@ export default function Footer() {
         <div>
           <p className="mb-3 font-head text-2xl font-bold text-white">{info.name}</p>
           <p className="max-w-[28ch]">{t('footer.tagline')}</p>
+          <address className="mt-3 not-italic">
+            {info.address ? `${info.address}, ` : ''}
+            {t('area.line')}
+          </address>
         </div>
 
         <div>

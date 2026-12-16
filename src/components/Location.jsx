@@ -15,7 +15,11 @@ export default function Location() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-5 md:items-center">
         <div className="md:col-span-2">
           <SectionTitle className="mb-6">{t('location.title')}</SectionTitle>
-          {info.address && <p className="mb-2 text-lg font-medium">{info.address}</p>}
+          <address className="mb-2 text-lg font-medium not-italic">
+            {info.address ? `${info.address}, ` : ''}
+            {t('area.line')}
+          </address>
+          <p className="mb-2 text-harbor/80">{t('location.near')}</p>
           <p className="mb-6 text-harbor/80">
             {t('location.hours', { open: info.hours.open, close: info.hours.close })}
           </p>

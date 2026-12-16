@@ -69,6 +69,9 @@ export default function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-40 md:pb-44">
         <h1 className="mb-2 font-head text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-bold">
           {info.name}
+          <span className="mt-3 block max-w-[36ch] font-body text-base leading-snug font-medium md:text-xl">
+            {t('hero.tagline')}
+          </span>
         </h1>
         <p className="mb-6 max-w-[32ch] text-lg md:text-xl">{pick(slides[index].caption)}</p>
         <a
