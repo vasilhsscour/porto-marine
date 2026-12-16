@@ -42,7 +42,7 @@ export default function Gallery() {
               }`}
             >
               <img
-                src={p.src}
+                src={i === 0 ? p.src : p.thumb}
                 alt={pick(p.alt)}
                 loading="lazy"
                 className="size-full object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none"

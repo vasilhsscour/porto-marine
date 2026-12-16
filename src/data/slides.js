@@ -1,19 +1,31 @@
-// Βάλε τις φωτογραφίες στο public/images/ (προτείνεται WebP, πλάτος ~1920px)
+// Φωτογραφίες στο public/images/ — src: 1920px (desktop), srcSmall: 960px (κινητά)
 const slides = [
   {
-    src: '/images/hero-1.jpg',
-    alt: { el: 'Η θέα από το Porto Marine προς τη θάλασσα', en: 'The view from Porto Marine towards the sea' },
-    caption: { el: 'Φρέσκο ψάρι, δίπλα στο κύμα', en: 'Fresh fish, right by the waves' },
+    src: '/images/porto-marine-beach-straw-umbrellas-night.webp',
+    srcSmall: '/images/porto-marine-beach-straw-umbrellas-night-small.webp',
+    alt: {
+      el: 'Ψάθινες ομπρέλες και ξαπλώστρες στην παραλία του Porto Marine, κάτω από τον έναστρο ουρανό',
+      en: 'Straw umbrellas and sunbeds on the beach at Porto Marine under a starry sky',
+    },
+    caption: { el: 'Δίπλα στη θάλασσα, κάτω από τα αστέρια', en: 'By the sea, under the stars' },
   },
   {
-    src: '/images/hero-2.jpg',
-    alt: { el: 'Ψαρικά στο πιάτο', en: 'Seafood on a plate' },
-    caption: { el: 'Θαλασσινά της ημέρας', en: "Today's seafood" },
+    src: '/images/porto-marine-chef-plating-seafood-rice.webp',
+    srcSmall: '/images/porto-marine-chef-plating-seafood-rice-small.webp',
+    alt: {
+      el: 'Ο σεφ ολοκληρώνει ένα πιάτο με ρύζι, μύδια και γαρίδες',
+      en: 'The chef finishing a plate of rice with mussels and shrimp',
+    },
+    caption: { el: 'Φρέσκα θαλασσινά, φτιαγμένα με φροντίδα', en: 'Fresh seafood, made with care' },
   },
   {
-    src: '/images/hero-3.jpg',
-    alt: { el: 'Το εστιατόριο το σούρουπο', en: 'The restaurant at dusk' },
-    caption: { el: 'Δείπνο με ηλιοβασίλεμα', en: 'Dinner at sunset' },
+    src: '/images/porto-marine-restaurant-exterior-palm-trees-night.webp',
+    srcSmall: '/images/porto-marine-restaurant-exterior-palm-trees-night-small.webp',
+    alt: {
+      el: 'Το εστιατόριο Porto Marine με φοίνικες, φωτισμένο το βράδυ',
+      en: 'Porto Marine restaurant lit up at night with palm trees',
+    },
+    caption: { el: 'Σας περιμένουμε κάθε βράδυ', en: 'We look forward to seeing you every evening' },
   },
 ]
 export default slides

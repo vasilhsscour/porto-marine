@@ -23,7 +23,7 @@ const translations = {
     'about.title': 'Γεύσεις από τη θάλασσα',
     'about.p1': 'Το Porto Marine βρίσκεται δίπλα στη θάλασσα. Εδώ θα γράψετε δύο-τρεις προτάσεις για την ιστορία του μαγαζιού και την κουζίνα σας.',
     'about.p2': 'Πείτε ποια πιάτα ξεχωρίζουν, από πού προέρχονται οι πρώτες ύλες και τι θα βρει ο επισκέπτης στο τραπέζι του.',
-    'about.imgAlt': 'Το τραπέζι δίπλα στη θάλασσα στο Porto Marine',
+    'about.imgAlt': 'Τραπέζια με λευκές καρέκλες και μπλε τραπεζομάντηλα στον κήπο του Porto Marine το βράδυ',
 
     'gallery.title': 'Τα πιάτα και ο χώρος μας',
     'gallery.zoom': 'Μεγέθυνση: {alt}',
@@ -76,7 +76,7 @@ const translations = {
     'about.title': 'Flavours from the sea',
     'about.p1': 'Porto Marine sits right by the sea. Here you will write two or three sentences about the story of the place and your cuisine.',
     'about.p2': 'Tell guests which dishes stand out, where the ingredients come from and what they can expect at the table.',
-    'about.imgAlt': 'A table by the sea at Porto Marine',
+    'about.imgAlt': 'Tables with white chairs and blue tablecloths in the Porto Marine garden at night',
 
     'gallery.title': 'Our dishes and our place',
     'gallery.zoom': 'Enlarge: {alt}',

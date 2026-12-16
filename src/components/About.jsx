@@ -22,7 +22,7 @@ export default function About() {
           className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-brass/60"
         />
         <img
-          src="/images/about.jpg"
+          src="/images/porto-marine-outdoor-dining-white-chairs.webp"
           alt={t('about.imgAlt')}
           loading="lazy"
           className="relative aspect-4/3 w-full rounded-2xl bg-harbor/10 object-cover shadow-xl"

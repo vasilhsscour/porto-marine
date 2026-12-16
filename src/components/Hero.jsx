@@ -55,6 +55,8 @@ export default function Hero() {
         >
           <img
             src={s.src}
+            srcSet={`${s.srcSmall} 960w, ${s.src} 1920w`}
+            sizes="100vw"
             alt={pick(s.alt)}
             loading={i === 0 ? 'eager' : 'lazy'}
             className="size-full object-cover"
@@ -64,7 +66,7 @@ export default function Hero() {
 
       <div className="absolute inset-0 bg-linear-to-t from-harbor/85 via-harbor/15 to-harbor/35" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-32">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-40 md:pb-44">
         <h1 className="mb-2 font-head text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-bold">
           {info.name}
         </h1>
