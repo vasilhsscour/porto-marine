@@ -5,9 +5,10 @@ import { fileURLToPath } from 'node:url'
 import seoPlugin from './vite-plugin-seo.js'
 
 const r = (p) => fileURLToPath(new URL(p, import.meta.url))
+const root = r('.')
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
+  const env = loadEnv(mode, root, '')
   const siteUrl = env.VITE_SITE_URL || 'https://www.example.com'
 
   if (mode === 'production' && siteUrl.includes('example.com')) {

@@ -5,6 +5,7 @@ import { seo, ogImage, cuisine, priceRange } from './src/seo.js'
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const pathOf = (lang) => (lang === 'en' ? '/en/' : '/')
+const schemaTime = (t) => (t === '24:00' ? '00:00' : t)
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 export default function seoPlugin(siteUrl) {
@@ -32,14 +33,14 @@ export default function seoPlugin(siteUrl) {
       geo: { '@type': 'GeoCoordinates', latitude: info.coords.lat, longitude: info.coords.lng },
       address: {
         '@type': 'PostalAddress',
-        ...(info.address ? { streetAddress: info.address } : {}),
+        ...(info.address?.[lang] ? { streetAddress: info.address[lang] } : {}),
         addressLocality: s.locality,
         addressRegion: s.region,
         postalCode: info.postalCode,
         addressCountry: 'GR',
       },
       openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: info.hours.open, closes: info.hours.close },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: info.hours.open, closes: schemaTime(info.hours.close) },
       ],
       ...(info.phones[0] ? { telephone: info.phones[0] } : {}),
       ...(info.email ? { email: info.email } : {}),
@@ -54,7 +55,10 @@ export default function seoPlugin(siteUrl) {
       `<link rel="alternate" hreflang="en" href="${abs('/en/')}" />`,
       `<link rel="alternate" hreflang="x-default" href="${abs('/')}" />`,
       `<meta name="theme-color" content="#0b2b3d" />`,
-      `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
+      `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
+      `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
+      `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
+      `<link rel="manifest" href="/site.webmanifest" />`,
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="${esc(info.name)}" />`,
       `<meta property="og:title" content="${esc(s.title)}" />`,

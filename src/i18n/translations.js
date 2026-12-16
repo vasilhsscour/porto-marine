@@ -11,7 +11,7 @@ const translations = {
     'nav.openMenu': 'Άνοιγμα μενού πλοήγησης',
     'nav.language': 'Γλώσσα',
 
-    'area.line': 'Παλούκι Αμαλιάδας, Ηλεία',
+    'area.line': '272 00 Παλούκι Αμαλιάδας, Ηλεία',
 
     'hero.tagline': 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα · Παλούκι Αμαλιάδας, Ηλεία',
     'hero.cta': 'Δες το μενού',
@@ -65,7 +65,7 @@ const translations = {
     'nav.openMenu': 'Open navigation menu',
     'nav.language': 'Language',
 
-    'area.line': 'Palouki, Amaliada, Ilia',
+    'area.line': 'Palouki, Amaliada 272 00, Ilia',
 
     'hero.tagline': 'Seafood taverna and restaurant by the sea · Palouki, Amaliada, Ilia',
     'hero.cta': 'View the menu',

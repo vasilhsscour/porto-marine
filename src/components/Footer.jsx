@@ -12,7 +12,7 @@ const socials = [
 const linkClass = 'underline underline-offset-4 hover:text-sand'
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const hasContact = info.phones.length > 0 || info.email
 
   return (
@@ -22,7 +22,7 @@ export default function Footer() {
           <p className="mb-3 font-head text-2xl font-bold text-white">{info.name}</p>
           <p className="max-w-[28ch]">{t('footer.tagline')}</p>
           <address className="mt-3 not-italic">
-            {info.address ? `${info.address}, ` : ''}
+            {info.address[lang] ? `${info.address[lang]}, ` : ''}
             {t('area.line')}
           </address>
         </div>

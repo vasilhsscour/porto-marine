@@ -16,7 +16,7 @@ export default function Location() {
         <div className="md:col-span-2">
           <SectionTitle className="mb-6">{t('location.title')}</SectionTitle>
           <address className="mb-2 text-lg font-medium not-italic">
-            {info.address ? `${info.address}, ` : ''}
+            {info.address[lang] ? `${info.address[lang]}, ` : ''}
             {t('area.line')}
           </address>
           <p className="mb-2 text-harbor/80">{t('location.near')}</p>
