@@ -1,0 +1,79 @@
+import info from '../data/info'
+import { useLang } from '../i18n/useLang'
+
+const socials = [
+  { label: 'Facebook', href: info.social.facebook },
+  { label: 'Instagram', href: info.social.instagram },
+  { label: 'TripAdvisor', href: info.social.tripadvisor },
+  { label: 'Google', href: info.social.google },
+].filter((s) => s.href) // όσα links είναι κενά δεν εμφανίζονται
+
+const linkClass = 'underline underline-offset-4 hover:text-sand'
+
+export default function Footer() {
+  const { t } = useLang()
+  const hasContact = info.phones.length > 0 || info.email
+
+  return (
+    <footer id="contact" className="bg-harbor text-white/85">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p className="mb-3 font-head text-2xl font-bold text-white">{info.name}</p>
+          <p className="max-w-[28ch]">{t('footer.tagline')}</p>
+        </div>
+
+        <div>
+          <h2 className="mb-3 font-bold text-white">{t('footer.hours')}</h2>
+          <p>{t('footer.daily')}</p>
+          <p>
+            {info.hours.open} – {info.hours.close}
+          </p>
+        </div>
+
+        {hasContact && (
+          <div>
+            <h2 className="mb-3 font-bold text-white">{t('footer.contact')}</h2>
+            <ul className="space-y-1">
+              {info.phones.map((p) => (
+                <li key={p}>
+                  <a href={`tel:${p.replace(/\s/g, '')}`} className={linkClass}>
+                    {p}
+                  </a>
+                </li>
+              ))}
+              {info.email && (
+                <li>
+                  <a href={`mailto:${info.email}`} className={`${linkClass} break-all`}>
+                    {info.email}
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
+
+        <div>
+          <h2 className="mb-3 font-bold text-white">{t('footer.findUs')}</h2>
+          <ul className="flex flex-wrap gap-3">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-full border border-white/40 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-sand hover:bg-sand hover:text-harbor"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p className="border-t border-white/15 px-5 py-5 text-center text-sm text-white/60">
+        © {new Date().getFullYear()} {info.name}. {t('footer.rights')}
+      </p>
+    </footer>
+  )
+}

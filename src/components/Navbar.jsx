@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
+import info from '../data/info'
+import { useLang } from '../i18n/useLang'
+import LangSwitch from './LangSwitch'
 
 const links = [
-  { href: '#about', label: 'Σχετικά' },
-  { href: '#gallery', label: 'Φωτογραφίες' },
-  { href: '#menu', label: 'Μενού' },
-  { href: '#location', label: 'Τοποθεσία' },
-  { href: '#contact', label: 'Επικοινωνία' },
+  { href: '#about', key: 'nav.about' },
+  { href: '#gallery', key: 'nav.gallery' },
+  { href: '#menu', key: 'nav.menu' },
+  { href: '#location', key: 'nav.location' },
+  { href: '#contact', key: 'nav.contact' },
 ]
 
 export default function Navbar() {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -27,20 +31,23 @@ export default function Navbar() {
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href="#top" className="font-head text-xl font-bold">
-          Porto Marine
+          {info.name}
         </a>
 
-        <button
-          className="grid size-11 place-content-center gap-1.5 md:hidden"
-          aria-expanded={open}
-          aria-controls="nav-links"
-          aria-label="Άνοιγμα μενού πλοήγησης"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="block h-0.5 w-6 bg-current" />
-          <span className="block h-0.5 w-6 bg-current" />
-          <span className="block h-0.5 w-6 bg-current" />
-        </button>
+        <div className="flex items-center gap-2 md:order-last">
+          <LangSwitch />
+          <button
+            className="grid size-11 place-content-center gap-1.5 md:hidden"
+            aria-expanded={open}
+            aria-controls="nav-links"
+            aria-label={t('nav.openMenu')}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="block h-0.5 w-6 bg-current" />
+            <span className="block h-0.5 w-6 bg-current" />
+            <span className="block h-0.5 w-6 bg-current" />
+          </button>
+        </div>
 
         <nav
           id="nav-links"
@@ -53,15 +60,17 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="py-3 font-medium hover:text-sand md:py-0"
             >
-              {l.label}
+              {t(l.key)}
             </a>
           ))}
-          <a
-            href="tel:+302622021811"
-            className="mt-2 rounded-full border border-sand px-4 py-2.5 text-center font-medium hover:bg-sand hover:text-harbor md:mt-0 md:py-2"
-          >
-            Κάλεσέ μας
-          </a>
+          {info.phones[0] && (
+            <a
+              href={`tel:${info.phones[0].replace(/\s/g, '')}`}
+              className="mt-2 rounded-full border border-sand px-4 py-2.5 text-center font-medium hover:bg-sand hover:text-harbor md:mt-0 md:py-2"
+            >
+              {t('nav.call')}
+            </a>
+          )}
         </nav>
       </div>
     </header>

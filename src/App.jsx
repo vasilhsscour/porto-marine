@@ -3,6 +3,9 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Gallery from './components/Gallery'
 import Menu from './components/Menu'
+import Location from './components/Location'
+import Video from './components/Video'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
@@ -13,9 +16,10 @@ export default function App() {
         <About />
         <Gallery />
         <Menu />
-        {/* Επόμενα: Location, Video */}
+        <Location />
+        <Video />
       </main>
-      {/* Επόμενο: Footer */}
+      <Footer />
     </>
   )
 }

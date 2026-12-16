@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import slides from '../data/slides'
+import info from '../data/info'
+import { useLang } from '../i18n/useLang'
 
 export default function Hero() {
+  const { t, pick } = useLang()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const touchX = useRef(null)
@@ -33,8 +36,8 @@ export default function Hero() {
     <section
       id="top"
       className="relative grid min-h-svh items-end overflow-hidden bg-harbor text-white"
-      aria-roledescription="καρουζέλ"
-      aria-label="Φωτογραφίες του Porto Marine"
+      aria-roledescription={t('hero.roleDescription')}
+      aria-label={t('hero.label')}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -52,7 +55,7 @@ export default function Hero() {
         >
           <img
             src={s.src}
-            alt={s.alt}
+            alt={pick(s.alt)}
             loading={i === 0 ? 'eager' : 'lazy'}
             className="size-full object-cover"
           />
@@ -63,21 +66,21 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-24">
         <h1 className="mb-2 font-head text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-bold">
-          Porto Marine
+          {info.name}
         </h1>
-        <p className="mb-6 max-w-[32ch] text-lg md:text-xl">{slides[index].caption}</p>
+        <p className="mb-6 max-w-[32ch] text-lg md:text-xl">{pick(slides[index].caption)}</p>
         <a
           href="#menu"
           className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
         >
-          Δες το μενού
+          {t('hero.cta')}
         </a>
       </div>
 
-      <button className={`${arrow} left-5`} onClick={() => go(index - 1)} aria-label="Προηγούμενη φωτογραφία">
+      <button className={`${arrow} left-5`} onClick={() => go(index - 1)} aria-label={t('hero.prev')}>
         ‹
       </button>
-      <button className={`${arrow} right-5`} onClick={() => go(index + 1)} aria-label="Επόμενη φωτογραφία">
+      <button className={`${arrow} right-5`} onClick={() => go(index + 1)} aria-label={t('hero.next')}>
         ›
       </button>
 
@@ -87,7 +90,7 @@ export default function Hero() {
             key={i}
             className="relative size-7"
             onClick={() => go(i)}
-            aria-label={`Φωτογραφία ${i + 1} από ${count}`}
+            aria-label={t('hero.goto', { n: i + 1, total: count })}
             aria-current={i === index}
           >
             <span

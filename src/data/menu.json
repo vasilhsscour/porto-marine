@@ -1,618 +1,1113 @@
 {
  "cover": {
-  "label": "Ψωμί / άτομο",
+  "label": {
+   "el": "Ψωμί / άτομο",
+   "en": "Bread / person"
+  },
   "price": 1
  },
  "categories": [
   {
    "id": "salades",
-   "name": "Σαλάτες",
+   "name": {
+    "el": "Σαλάτες",
+    "en": "Salads"
+   },
    "items": [
     {
-     "name": "Porto Marine",
+     "name": {
+      "el": "Porto Marine",
+      "en": "Porto Marine"
+     },
      "price": 9.5,
-     "desc": "ανάμεικτα σαλατικά, κρουτόν, ντοματίνια, ανθότυρο και dressing γλυκιάς μουστάρδας"
+     "desc": {
+      "el": "ανάμεικτα σαλατικά, κρουτόν, ντοματίνια, ανθότυρο και dressing γλυκιάς μουστάρδας",
+      "en": "mixed greens, croutons, cherry tomatoes, anthotyro cheese and sweet mustard dressing"
+     }
     },
     {
-     "name": "Caesar's",
+     "name": {
+      "el": "Caesar's",
+      "en": "Caesar's"
+     },
      "price": 9.5,
-     "desc": "ανάμεικτα σαλατικά, κρουτόν, κοτόπουλο, μπέικον, παρμεζάνα και dressing"
+     "desc": {
+      "el": "ανάμεικτα σαλατικά, κρουτόν, κοτόπουλο, μπέικον, παρμεζάνα και dressing",
+      "en": "mixed greens, croutons, chicken, bacon, parmesan and dressing"
+     }
     },
     {
-     "name": "Ντάκος",
+     "name": {
+      "el": "Ντάκος",
+      "en": "Dakos"
+     },
      "price": 9,
-     "desc": "παξιμάδι, ντοματίνια, κρεμμύδι, πιπεριά, κάπαρη, ελιές, φέτα"
+     "desc": {
+      "el": "παξιμάδι, ντοματίνια, κρεμμύδι, πιπεριά, κάπαρη, ελιές, φέτα",
+      "en": "barley rusk, cherry tomatoes, onion, pepper, capers, olives, feta"
+     }
     },
     {
-     "name": "Μπουράτα",
+     "name": {
+      "el": "Μπουράτα",
+      "en": "Burrata"
+     },
      "price": 9,
-     "desc": "ντοματίνια, ελιές, ρόκα, βασιλικός, μοτσαρέλα, ελαιόλαδο"
+     "desc": {
+      "el": "ντοματίνια, ελιές, ρόκα, βασιλικός, μοτσαρέλα, ελαιόλαδο",
+      "en": "cherry tomatoes, olives, arugula, basil, mozzarella, olive oil"
+     }
     },
     {
-     "name": "Ελληνική Παραδοσιακή Χωριάτικη",
+     "name": {
+      "el": "Ελληνική Παραδοσιακή Χωριάτικη",
+      "en": "Traditional Greek Salad"
+     },
      "price": 9.5,
-     "desc": "ντομάτα, αγγούρι, κρεμμύδι, πιπεριά πράσινη, πιπεριές τουρσί, κάπαρη, ελιές, φέτα"
+     "desc": {
+      "el": "ντομάτα, αγγούρι, κρεμμύδι, πιπεριά πράσινη, πιπεριές τουρσί, κάπαρη, ελιές, φέτα",
+      "en": "tomato, cucumber, onion, green pepper, pickled peppers, capers, olives, feta"
+     }
     },
     {
-     "name": "Παντζάρια",
+     "name": {
+      "el": "Παντζάρια",
+      "en": "Beetroot"
+     },
      "price": 6,
-     "desc": "μαϊντανός, σκόρδο, ξύδι"
+     "desc": {
+      "el": "μαϊντανός, σκόρδο, ξύδι",
+      "en": "parsley, garlic, vinegar"
+     }
     },
     {
-     "name": "Φρέσκα Χόρτα Εποχής",
+     "name": {
+      "el": "Φρέσκα Χόρτα Εποχής",
+      "en": "Fresh Seasonal Greens"
+     },
      "price": 5.5
     }
    ]
   },
   {
    "id": "orektika",
-   "name": "Ορεκτικά",
+   "name": {
+    "el": "Ορεκτικά",
+    "en": "Starters"
+   },
    "items": [
     {
-     "name": "Φρέσκες τηγανιτές πατάτες",
+     "name": {
+      "el": "Φρέσκες τηγανιτές πατάτες",
+      "en": "Fresh Fried Potatoes"
+     },
      "price": 4.5
     },
     {
-     "name": "Πλατό τυριών",
+     "name": {
+      "el": "Πλατό τυριών",
+      "en": "Cheese Platter"
+     },
      "price": 10,
-     "desc": "κασέρι, γραβιέρα, ζαμπόν, σαλάμι"
+     "desc": {
+      "el": "κασέρι, γραβιέρα, ζαμπόν, σαλάμι",
+      "en": "kasseri, graviera, ham, salami"
+     }
     },
     {
-     "name": "Φέτα λαδορίγανη",
+     "name": {
+      "el": "Φέτα λαδορίγανη",
+      "en": "Feta with Olive Oil & Oregano"
+     },
      "price": 5
     },
     {
-     "name": "Φέτα ψητή",
+     "name": {
+      "el": "Φέτα ψητή",
+      "en": "Grilled Feta"
+     },
      "price": 6.5
     },
     {
-     "name": "Σαγανάκι",
+     "name": {
+      "el": "Σαγανάκι",
+      "en": "Saganaki"
+     },
      "price": 5
     },
     {
-     "name": "Τυροπιτάκια (4 τεμ)",
+     "name": {
+      "el": "Τυροπιτάκια (4 τεμ)",
+      "en": "Mini Cheese Pies (4 pcs)"
+     },
      "price": 6,
-     "desc": "μέλι, σουσάμι"
+     "desc": {
+      "el": "μέλι, σουσάμι",
+      "en": "honey, sesame"
+     }
     },
     {
-     "name": "Φλογέρες (4 τεμ)",
+     "name": {
+      "el": "Φλογέρες (4 τεμ)",
+      "en": "Ham & Cheese Rolls (4 pcs)"
+     },
      "price": 6,
-     "desc": "ζαμπόν, τυρί"
+     "desc": {
+      "el": "ζαμπόν, τυρί",
+      "en": "ham, cheese"
+     }
     },
     {
-     "name": "Κολοκυθοκεφτέδες με sour cream (4 τεμ)",
+     "name": {
+      "el": "Κολοκυθοκεφτέδες με sour cream (4 τεμ)",
+      "en": "Zucchini Fritters with Sour Cream (4 pcs)"
+     },
      "price": 6
     },
     {
-     "name": "Ψητά λαχανικά",
+     "name": {
+      "el": "Ψητά λαχανικά",
+      "en": "Grilled Vegetables"
+     },
      "price": 8,
-     "desc": "πιπεριές, κολοκύθι, μελιτζάνα, κρεμμύδι"
+     "desc": {
+      "el": "πιπεριές, κολοκύθι, μελιτζάνα, κρεμμύδι",
+      "en": "peppers, zucchini, eggplant, onion"
+     }
     },
     {
-     "name": "Μανιτάρια Πλευρώτους σχάρας",
+     "name": {
+      "el": "Μανιτάρια Πλευρώτους σχάρας",
+      "en": "Grilled Oyster Mushrooms"
+     },
      "price": 7,
-     "desc": "βαλσάμικο ή λεμόνι"
+     "desc": {
+      "el": "βαλσάμικο ή λεμόνι",
+      "en": "balsamic or lemon"
+     }
     },
     {
-     "name": "Γαύρος Μαρινάτος",
+     "name": {
+      "el": "Γαύρος Μαρινάτος",
+      "en": "Marinated Anchovies"
+     },
      "price": 7
     },
     {
-     "name": "Χταπόδι ξυδάτο",
+     "name": {
+      "el": "Χταπόδι ξυδάτο",
+      "en": "Octopus in Vinegar"
+     },
      "price": 8.5
     },
     {
-     "name": "Ρέγγα",
+     "name": {
+      "el": "Ρέγγα",
+      "en": "Smoked Herring"
+     },
      "price": 4.5
     },
     {
-     "name": "Σκουμπρί",
+     "name": {
+      "el": "Σκουμπρί",
+      "en": "Mackerel"
+     },
      "price": 4.5
     }
    ]
   },
   {
    "id": "aloifes",
-   "name": "Αλοιφές",
+   "name": {
+    "el": "Αλοιφές",
+    "en": "Dips & Spreads"
+   },
    "items": [
     {
-     "name": "Τζατζίκι",
+     "name": {
+      "el": "Τζατζίκι",
+      "en": "Tzatziki"
+     },
      "price": 4.5
     },
     {
-     "name": "Τυροκαυτερή",
+     "name": {
+      "el": "Τυροκαυτερή",
+      "en": "Spicy Cheese Dip"
+     },
      "price": 5
     },
     {
-     "name": "Ταραμοσαλάτα",
+     "name": {
+      "el": "Ταραμοσαλάτα",
+      "en": "Taramosalata"
+     },
      "price": 5
     },
     {
-     "name": "Μελιτζανοσαλάτα",
+     "name": {
+      "el": "Μελιτζανοσαλάτα",
+      "en": "Eggplant Dip"
+     },
      "price": 4.5
     },
     {
-     "name": "Σκορδαλιά",
+     "name": {
+      "el": "Σκορδαλιά",
+      "en": "Garlic Dip (Skordalia)"
+     },
      "price": 5
     },
     {
-     "name": "Φάβα",
+     "name": {
+      "el": "Φάβα",
+      "en": "Fava"
+     },
      "price": 5
     }
    ]
   },
   {
    "id": "thalassina",
-   "name": "Θαλασσινά",
+   "name": {
+    "el": "Θαλασσινά",
+    "en": "Seafood"
+   },
    "items": [
     {
-     "name": "Βακαλάος σκορδαλιά",
+     "name": {
+      "el": "Βακαλάος σκορδαλιά",
+      "en": "Cod with Garlic Dip"
+     },
      "price": 13
     },
     {
-     "name": "Γαύρος τηγανητός",
+     "name": {
+      "el": "Γαύρος τηγανητός",
+      "en": "Fried Anchovies"
+     },
      "price": 9.5
     },
     {
-     "name": "Καλαμαράκια τηγανητά",
+     "name": {
+      "el": "Καλαμαράκια τηγανητά",
+      "en": "Fried Calamari"
+     },
      "price": 10
     },
     {
-     "name": "Γαρίδες τηγανητές",
+     "name": {
+      "el": "Γαρίδες τηγανητές",
+      "en": "Fried Shrimp"
+     },
      "price": 9.5
     },
     {
-     "name": "Σαρδέλες φιλέτο σχάρας",
+     "name": {
+      "el": "Σαρδέλες φιλέτο σχάρας",
+      "en": "Grilled Sardine Fillets"
+     },
      "price": 10,
-     "desc": "μαϊντανός, κρεμμύδι"
+     "desc": {
+      "el": "μαϊντανός, κρεμμύδι",
+      "en": "parsley, onion"
+     }
     },
     {
-     "name": "Χταπόδι ψητό με φάβα",
+     "name": {
+      "el": "Χταπόδι ψητό με φάβα",
+      "en": "Grilled Octopus with Fava"
+     },
      "price": 15
     },
     {
-     "name": "Θράψαλο σχάρας",
+     "name": {
+      "el": "Θράψαλο σχάρας",
+      "en": "Grilled Thrapsalo (Large Squid)"
+     },
      "price": 12
     },
     {
-     "name": "Γαρίδες ψητές (5 τεμ)",
+     "name": {
+      "el": "Γαρίδες ψητές (5 τεμ)",
+      "en": "Grilled Shrimp (5 pcs)"
+     },
      "price": 12
     },
     {
-     "name": "Γαρίδες σαγανάκι",
+     "name": {
+      "el": "Γαρίδες σαγανάκι",
+      "en": "Shrimp Saganaki"
+     },
      "price": 12
     },
     {
-     "name": "Μύδια αχνιστά",
+     "name": {
+      "el": "Μύδια αχνιστά",
+      "en": "Steamed Mussels"
+     },
      "price": 10
     },
     {
-     "name": "Γαριδομακαρονάδα",
+     "name": {
+      "el": "Γαριδομακαρονάδα",
+      "en": "Shrimp Pasta"
+     },
      "price": 14
     },
     {
-     "name": "Μακαρονάδα Θαλασσινών",
+     "name": {
+      "el": "Μακαρονάδα Θαλασσινών",
+      "en": "Seafood Pasta"
+     },
      "price": 16,
-     "desc": "μύδια, γαρίδες, καλαμάρι, χταπόδι, κρόκος Κοζάνης (λευκή)"
+     "desc": {
+      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, κρόκος Κοζάνης (λευκή)",
+      "en": "mussels, shrimp, calamari, octopus, Kozani saffron (white sauce)"
+     }
     },
     {
-     "name": "Ριζότο Θαλασσινών",
+     "name": {
+      "el": "Ριζότο Θαλασσινών",
+      "en": "Seafood Risotto"
+     },
      "price": 15,
-     "desc": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας"
+     "desc": {
+      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
+      "en": "mussels, shrimp, calamari, octopus, tomato sauce"
+     }
     },
     {
-     "name": "Κριθαρότο Θαλασσινών",
+     "name": {
+      "el": "Κριθαρότο Θαλασσινών",
+      "en": "Seafood Orzotto"
+     },
      "price": 15,
-     "desc": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας"
+     "desc": {
+      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
+      "en": "mussels, shrimp, calamari, octopus, tomato sauce"
+     }
     },
     {
-     "name": "Κριθαρότο Γαρίδας",
+     "name": {
+      "el": "Κριθαρότο Γαρίδας",
+      "en": "Shrimp Orzotto"
+     },
      "price": 13
     },
     {
-     "name": "Κριθαρότο Μύδια",
+     "name": {
+      "el": "Κριθαρότο Μύδια",
+      "en": "Mussel Orzotto"
+     },
      "price": 11
     }
    ]
   },
   {
    "id": "pasta",
-   "name": "Πάστα - Ρύζι",
+   "name": {
+    "el": "Πάστα - Ρύζι",
+    "en": "Pasta & Rice"
+   },
    "items": [
     {
-     "name": "Καρμπονάρα",
+     "name": {
+      "el": "Καρμπονάρα",
+      "en": "Carbonara"
+     },
      "price": 9.5
     },
     {
-     "name": "Ναπολιτέν",
+     "name": {
+      "el": "Ναπολιτέν",
+      "en": "Napoletana"
+     },
      "price": 6.5
     },
     {
-     "name": "Μπολονέζ",
+     "name": {
+      "el": "Μπολονέζ",
+      "en": "Bolognese"
+     },
      "price": 8
     },
     {
-     "name": "Πένες με κοτόπουλο, σάλτσα ντομάτας και λαχανικά",
+     "name": {
+      "el": "Πένες με κοτόπουλο, σάλτσα ντομάτας και λαχανικά",
+      "en": "Penne with Chicken, Tomato Sauce and Vegetables"
+     },
      "price": 9.5
     },
     {
-     "name": "Ριζότο Μανιταριών",
+     "name": {
+      "el": "Ριζότο Μανιταριών",
+      "en": "Mushroom Risotto"
+     },
      "price": 9.5
     },
     {
-     "name": "Ριζότο Λαχανικών",
+     "name": {
+      "el": "Ριζότο Λαχανικών",
+      "en": "Vegetable Risotto"
+     },
      "price": 9.5
     },
     {
-     "name": "Ριζότο Κοτόπουλο",
+     "name": {
+      "el": "Ριζότο Κοτόπουλο",
+      "en": "Chicken Risotto"
+     },
      "price": 9.5
     }
    ]
   },
   {
    "id": "kreatika",
-   "name": "Κρεατικά",
+   "name": {
+    "el": "Κρεατικά",
+    "en": "Meat"
+   },
    "items": [
     {
-     "name": "Χοιρινή Μπριζόλα",
+     "name": {
+      "el": "Χοιρινή Μπριζόλα",
+      "en": "Pork Chop"
+     },
      "price": 12
     },
     {
-     "name": "Μοσχαρίσια Μπριζόλα",
+     "name": {
+      "el": "Μοσχαρίσια Μπριζόλα",
+      "en": "Beef Steak"
+     },
      "price": 18
     },
     {
-     "name": "Πανσέτα",
+     "name": {
+      "el": "Πανσέτα",
+      "en": "Grilled Pork Belly"
+     },
      "price": 8.5,
-     "desc": "ντομάτα, κρεμμύδι, τζατζίκι, πιτόφυλλο"
+     "desc": {
+      "el": "ντομάτα, κρεμμύδι, τζατζίκι, πιτόφυλλο",
+      "en": "tomato, onion, tzatziki, pita bread"
+     }
     },
     {
-     "name": "Φιλέτο Κοτόπουλο",
+     "name": {
+      "el": "Φιλέτο Κοτόπουλο",
+      "en": "Chicken Fillet"
+     },
      "price": 9.5
     },
     {
-     "name": "Λουκάνικο",
+     "name": {
+      "el": "Λουκάνικο",
+      "en": "Sausage"
+     },
      "price": 8
     },
     {
-     "name": "Κεμπάπ",
+     "name": {
+      "el": "Κεμπάπ",
+      "en": "Kebab"
+     },
      "price": 8,
-     "desc": "ντομάτα, κρεμμύδι, τζατζίκι, πιτόφυλλο"
+     "desc": {
+      "el": "ντομάτα, κρεμμύδι, τζατζίκι, πιτόφυλλο",
+      "en": "tomato, onion, tzatziki, pita bread"
+     }
     },
     {
-     "name": "Μπιφτέκι μόσχου",
+     "name": {
+      "el": "Μπιφτέκι μόσχου",
+      "en": "Veal Patty (Bifteki)"
+     },
      "price": 11
     }
    ]
   },
   {
    "id": "poikilies",
-   "name": "Ποικιλίες",
+   "name": {
+    "el": "Ποικιλίες",
+    "en": "Platters"
+   },
    "items": [
     {
-     "name": "Ποικιλία Κρεατικών",
+     "name": {
+      "el": "Ποικιλία Κρεατικών",
+      "en": "Meat Platter"
+     },
      "price": [
       25,
       45
      ],
-     "desc": "πανσέτα, λουκάνικο, κεμπάπ, φιλέτο κοτόπουλο, πατάτες, τζατζίκι, πιτόφυλλο",
-     "size": "2 ατόμων / 4 ατόμων"
+     "desc": {
+      "el": "πανσέτα, λουκάνικο, κεμπάπ, φιλέτο κοτόπουλο, πατάτες, τζατζίκι, πιτόφυλλο",
+      "en": "pork belly, sausage, kebab, chicken fillet, potatoes, tzatziki, pita bread"
+     },
+     "size": {
+      "el": "2 ατόμων / 4 ατόμων",
+      "en": "2 people / 4 people"
+     }
     },
     {
-     "name": "Ποικιλία Ψαρικών τηγανητά",
+     "name": {
+      "el": "Ποικιλία Ψαρικών τηγανητά",
+      "en": "Fried Seafood Platter"
+     },
      "price": [
       25,
       45
      ],
-     "desc": "καλαμάρι, γαύρος, γαρίδες, μικρά ψαράκια, πατάτες, ταραμοσαλάτα",
-     "size": "2 ατόμων / 4 ατόμων"
+     "desc": {
+      "el": "καλαμάρι, γαύρος, γαρίδες, μικρά ψαράκια, πατάτες, ταραμοσαλάτα",
+      "en": "calamari, anchovies, shrimp, small fish, potatoes, taramosalata"
+     },
+     "size": {
+      "el": "2 ατόμων / 4 ατόμων",
+      "en": "2 people / 4 people"
+     }
     },
     {
-     "name": "Ποικιλία Ψαρικών ψητά",
+     "name": {
+      "el": "Ποικιλία Ψαρικών ψητά",
+      "en": "Grilled Seafood Platter"
+     },
      "price": 50,
-     "desc": "σαρδέλα, γαρίδες, θράψαλο, χταπόδι, πατάτες"
+     "desc": {
+      "el": "σαρδέλα, γαρίδες, θράψαλο, χταπόδι, πατάτες",
+      "en": "sardine, shrimp, thrapsalo squid, octopus, potatoes"
+     }
     }
    ]
   },
   {
    "id": "paidiko",
-   "name": "Παιδικό μενού",
+   "name": {
+    "el": "Παιδικό μενού",
+    "en": "Kids' Menu"
+   },
    "items": [
     {
-     "name": "Κεφτεδάκια με πατάτες",
+     "name": {
+      "el": "Κεφτεδάκια με πατάτες",
+      "en": "Meatballs with Fries"
+     },
      "price": 6.5
     },
     {
-     "name": "Ναπολιτέν",
+     "name": {
+      "el": "Ναπολιτέν",
+      "en": "Napoletana"
+     },
      "price": 6.5
     },
     {
-     "name": "Μπολονέζ",
+     "name": {
+      "el": "Μπολονέζ",
+      "en": "Bolognese"
+     },
      "price": 8
     },
     {
-     "name": "Κοτομπουκιές",
+     "name": {
+      "el": "Κοτομπουκιές",
+      "en": "Chicken Nuggets"
+     },
      "price": 6.5
     },
     {
-     "name": "Ψαροκροκέτες",
+     "name": {
+      "el": "Ψαροκροκέτες",
+      "en": "Fish Fingers"
+     },
      "price": 6.5
     },
     {
-     "name": "Μακαρόνια βουτύρου",
+     "name": {
+      "el": "Μακαρόνια βουτύρου",
+      "en": "Buttered Pasta"
+     },
      "price": 4
     },
     {
-     "name": "Ρύζι",
+     "name": {
+      "el": "Ρύζι",
+      "en": "Rice"
+     },
      "price": 4
     }
    ]
   },
   {
    "id": "psaria",
-   "name": "Φρέσκα Ψάρια",
-   "note": "Οι τιμές αναφέρονται στο κιλό.",
+   "name": {
+    "el": "Φρέσκα Ψάρια",
+    "en": "Fresh Fish"
+   },
+   "note": {
+    "el": "Οι τιμές αναφέρονται στο κιλό.",
+    "en": "Prices are per kilo."
+   },
    "items": [
     {
-     "name": "Πρώτα Ψάρια",
+     "name": {
+      "el": "Πρώτα Ψάρια",
+      "en": "Premium Fish"
+     },
      "price": 70,
-     "desc": "Συναγρίδα, Φαγκρί, Τσιπούρα, Σφυρίδα, Στήρα, Σαργός, Γλώσσα"
+     "desc": {
+      "el": "Συναγρίδα, Φαγκρί, Τσιπούρα, Σφυρίδα, Στήρα, Σαργός, Γλώσσα",
+      "en": "Common dentex, red porgy, sea bream, grouper, stira, white seabream, sole"
+     }
     },
     {
-     "name": "Μπαρμπούνια / Κουτσομούρες",
+     "name": {
+      "el": "Μπαρμπούνια / Κουτσομούρες",
+      "en": "Red Mullet / Koutsomoures"
+     },
      "price": 50
     },
     {
-     "name": "Τσιπούρα Ιχθυοτροφείου",
+     "name": {
+      "el": "Τσιπούρα Ιχθυοτροφείου",
+      "en": "Farmed Sea Bream"
+     },
      "price": 40
     },
     {
-     "name": "Λαβράκι Ιχθυοτροφείου",
+     "name": {
+      "el": "Λαβράκι Ιχθυοτροφείου",
+      "en": "Farmed Sea Bass"
+     },
      "price": 40
     },
     {
-     "name": "Τηγανιτά Δεύτερα Ψάρια",
+     "name": {
+      "el": "Τηγανιτά Δεύτερα Ψάρια",
+      "en": "Fried Fish (Second Category)"
+     },
      "price": 30
     }
    ]
   },
   {
    "id": "beers",
-   "name": "Μπύρες",
+   "name": {
+    "el": "Μπύρες",
+    "en": "Beers"
+   },
    "items": [
     {
-     "name": "Τοπική μπύρα Magna 500ml",
+     "name": {
+      "el": "Τοπική μπύρα Magna 500ml",
+      "en": "Local beer Magna 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Άλφα 500ml",
+     "name": {
+      "el": "Άλφα 500ml",
+      "en": "Alfa 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Άλφα με θαλασσινό αλάτι 500ml",
+     "name": {
+      "el": "Άλφα με θαλασσινό αλάτι 500ml",
+      "en": "Alfa with Sea Salt 500ml"
+     },
      "price": null
     },
     {
-     "name": "Άλφα Weiss 500ml",
+     "name": {
+      "el": "Άλφα Weiss 500ml",
+      "en": "Alfa Weiss 500ml"
+     },
      "price": null
     },
     {
-     "name": "Άλφα Χωρίς 500ml",
+     "name": {
+      "el": "Άλφα Χωρίς 500ml",
+      "en": "Alfa Alcohol-Free 500ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Amstel 500ml",
+     "name": {
+      "el": "Amstel 500ml",
+      "en": "Amstel 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Amstel Radler 500ml",
+     "name": {
+      "el": "Amstel Radler 500ml",
+      "en": "Amstel Radler 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Amstel Free 500ml",
+     "name": {
+      "el": "Amstel Free 500ml",
+      "en": "Amstel Free 500ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Heineken 500ml",
+     "name": {
+      "el": "Heineken 500ml",
+      "en": "Heineken 500ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Heineken Free 330ml",
+     "name": {
+      "el": "Heineken Free 330ml",
+      "en": "Heineken Free 330ml"
+     },
      "price": 4
     },
     {
-     "name": "Fix 500ml",
+     "name": {
+      "el": "Fix 500ml",
+      "en": "Fix 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Kaiser 500ml",
+     "name": {
+      "el": "Kaiser 500ml",
+      "en": "Kaiser 500ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Μύθος 500ml",
+     "name": {
+      "el": "Μύθος 500ml",
+      "en": "Mythos 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Μάμος 500ml",
+     "name": {
+      "el": "Μάμος 500ml",
+      "en": "Mamos 500ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Fischer 500ml",
+     "name": {
+      "el": "Fischer 500ml",
+      "en": "Fischer 500ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Νύμφη 500ml",
+     "name": {
+      "el": "Νύμφη 500ml",
+      "en": "Nymfi 500ml"
+     },
      "price": 4
     },
     {
-     "name": "Sol 330ml",
+     "name": {
+      "el": "Sol 330ml",
+      "en": "Sol 330ml"
+     },
      "price": 6
     },
     {
-     "name": "Βαρέλι μικρό 300ml",
+     "name": {
+      "el": "Βαρέλι μικρό 300ml",
+      "en": "Draft Beer, Small 300ml"
+     },
      "price": 3.5
     },
     {
-     "name": "Βαρέλι μεγάλο 500ml",
+     "name": {
+      "el": "Βαρέλι μεγάλο 500ml",
+      "en": "Draft Beer, Large 500ml"
+     },
      "price": 4.5
     }
    ]
   },
   {
    "id": "wines",
-   "name": "Κρασιά",
+   "name": {
+    "el": "Κρασιά",
+    "en": "Wines"
+   },
    "items": [
     {
-     "name": "Λευκό / λίτρο",
+     "name": {
+      "el": "Λευκό / λίτρο",
+      "en": "White / litre"
+     },
      "price": 10
     },
     {
-     "name": "Ροζέ / λίτρο",
+     "name": {
+      "el": "Ροζέ / λίτρο",
+      "en": "Rosé / litre"
+     },
      "price": 10
     },
     {
-     "name": "Κόκκινο / λίτρο",
+     "name": {
+      "el": "Κόκκινο / λίτρο",
+      "en": "Red / litre"
+     },
      "price": 11
     },
     {
-     "name": "Ποτήρι κρασί",
+     "name": {
+      "el": "Ποτήρι κρασί",
+      "en": "Glass of wine"
+     },
      "price": 3
     }
    ]
   },
   {
    "id": "ouzo",
-   "name": "Ούζα - Τσίπουρα",
+   "name": {
+    "el": "Ούζα - Τσίπουρα",
+    "en": "Ouzo & Tsipouro"
+   },
    "items": [
     {
-     "name": "Βαρβαρήγος ούζο / τσίπουρο 200ml",
+     "name": {
+      "el": "Βαρβαρήγος ούζο / τσίπουρο 200ml",
+      "en": "Varvarigos ouzo / tsipouro 200ml"
+     },
      "price": 10
     },
     {
-     "name": "Μυλωνάς ούζο / τσίπουρο 200ml",
+     "name": {
+      "el": "Μυλωνάς ούζο / τσίπουρο 200ml",
+      "en": "Mylonas ouzo / tsipouro 200ml"
+     },
      "price": 10
     },
     {
-     "name": "Γκρίλλας ούζο / τσίπουρο 200ml",
+     "name": {
+      "el": "Γκρίλλας ούζο / τσίπουρο 200ml",
+      "en": "Grillas ouzo / tsipouro 200ml"
+     },
      "price": null
     },
     {
-     "name": "Μίνι 200ml",
+     "name": {
+      "el": "Μίνι 200ml",
+      "en": "Mini 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Πλωμάρι 200ml",
+     "name": {
+      "el": "Πλωμάρι 200ml",
+      "en": "Plomari 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Βαρβαγιάννη (μπλε, πράσινο) 200ml",
+     "name": {
+      "el": "Βαρβαγιάννη (μπλε, πράσινο) 200ml",
+      "en": "Varvagianni (blue, green) 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Μπαμπατζίμ ούζο / τσίπουρο 200ml",
+     "name": {
+      "el": "Μπαμπατζίμ ούζο / τσίπουρο 200ml",
+      "en": "Babatzim ouzo / tsipouro 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Ούζο Λέσβος 200ml",
+     "name": {
+      "el": "Ούζο Λέσβος 200ml",
+      "en": "Lesvos Ouzo 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Ούζο 12 200ml",
+     "name": {
+      "el": "Ούζο 12 200ml",
+      "en": "Ouzo 12 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Τσιλιλή 200ml",
+     "name": {
+      "el": "Τσιλιλή 200ml",
+      "en": "Tsilili 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Δεκαράκι 200ml",
+     "name": {
+      "el": "Δεκαράκι 200ml",
+      "en": "Dekaraki 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Αλλοτινό 200ml",
+     "name": {
+      "el": "Αλλοτινό 200ml",
+      "en": "Allotino 200ml"
+     },
      "price": 10
     },
     {
-     "name": "Ηδωνικό 200ml",
+     "name": {
+      "el": "Ηδωνικό 200ml",
+      "en": "Idoniko 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Αποστολάκη τσίπουρο με γλυκάνισο 200ml",
+     "name": {
+      "el": "Αποστολάκη τσίπουρο με γλυκάνισο 200ml",
+      "en": "Apostolaki tsipouro with anise 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Αποστολάκη τσίπουρο χωρίς γλυκάνισο 200ml",
+     "name": {
+      "el": "Αποστολάκη τσίπουρο χωρίς γλυκάνισο 200ml",
+      "en": "Apostolaki tsipouro without anise 200ml"
+     },
      "price": 11
     },
     {
-     "name": "Ατομικό ούζο / τσίπουρο 50ml",
+     "name": {
+      "el": "Ατομικό ούζο / τσίπουρο 50ml",
+      "en": "Individual ouzo / tsipouro 50ml"
+     },
      "price": 3.5,
-     "desc": "Πλωμάρι, Μίνι, Τσιλιλή, Μπαμπατζίμ, Βαρβαρήγος, Μυλωνάς"
+     "desc": {
+      "el": "Πλωμάρι, Μίνι, Τσιλιλή, Μπαμπατζίμ, Βαρβαρήγος, Μυλωνάς",
+      "en": "Plomari, Mini, Tsilili, Babatzim, Varvarigos, Mylonas"
+     }
     },
     {
-     "name": "Ποτήρι ούζο / τσίπουρο 50ml",
+     "name": {
+      "el": "Ποτήρι ούζο / τσίπουρο 50ml",
+      "en": "Glass of ouzo / tsipouro 50ml"
+     },
      "price": 2.5
     }
    ]
   },
   {
    "id": "soft",
-   "name": "Αναψυκτικά",
+   "name": {
+    "el": "Αναψυκτικά",
+    "en": "Soft Drinks"
+   },
    "items": [
     {
-     "name": "Pepsi 330ml",
+     "name": {
+      "el": "Pepsi 330ml",
+      "en": "Pepsi 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "Pepsi max 330ml",
+     "name": {
+      "el": "Pepsi max 330ml",
+      "en": "Pepsi max 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "Ήβη πορτοκαλάδα κόκκινη 330ml",
+     "name": {
+      "el": "Ήβη πορτοκαλάδα κόκκινη 330ml",
+      "en": "Ivi Orangeade (red) 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "Ήβη πορτοκαλάδα μπλε 330ml",
+     "name": {
+      "el": "Ήβη πορτοκαλάδα μπλε 330ml",
+      "en": "Ivi Orangeade (blue) 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "Ήβη λεμονάδα 330ml",
+     "name": {
+      "el": "Ήβη λεμονάδα 330ml",
+      "en": "Ivi Lemonade 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "Ήβη σόδα 330ml",
+     "name": {
+      "el": "Ήβη σόδα 330ml",
+      "en": "Ivi Soda 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "7up χωρίς ζάχαρη 330ml",
+     "name": {
+      "el": "7up χωρίς ζάχαρη 330ml",
+      "en": "7up Sugar-Free 330ml"
+     },
      "price": 2.5
     },
     {
-     "name": "Μαστιχολεμονάδα με ginger 330ml",
+     "name": {
+      "el": "Μαστιχολεμονάδα με ginger 330ml",
+      "en": "Mastiha Lemonade with Ginger 330ml"
+     },
      "price": 3.5
     },
     {
-     "name": "Pink grapefruit soda 330ml",
+     "name": {
+      "el": "Pink grapefruit soda 330ml",
+      "en": "Pink grapefruit soda 330ml"
+     },
      "price": 3.5
     },
     {
-     "name": "Τόνικ 330ml",
+     "name": {
+      "el": "Τόνικ 330ml",
+      "en": "Tonic 330ml"
+     },
      "price": 3.5
     },
     {
-     "name": "Ανθρακούχο νερό Ιόλη 330ml",
+     "name": {
+      "el": "Ανθρακούχο νερό Ιόλη 330ml",
+      "en": "Sparkling Water Ioli 330ml"
+     },
      "price": 3.5
     },
     {
-     "name": "Ανθρακούχο νερό Ιόλη 750ml",
+     "name": {
+      "el": "Ανθρακούχο νερό Ιόλη 750ml",
+      "en": "Sparkling Water Ioli 750ml"
+     },
      "price": 4.5
     },
     {
-     "name": "Νερό Ιόλη 1L",
+     "name": {
+      "el": "Νερό Ιόλη 1L",
+      "en": "Water Ioli 1L"
+     },
      "price": 1.5
     },
     {
-     "name": "Νερό 0.5L",
+     "name": {
+      "el": "Νερό 0.5L",
+      "en": "Water 0.5L"
+     },
      "price": 0.5
     }
    ]

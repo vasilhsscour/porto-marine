@@ -1,0 +1,43 @@
+import info from '../data/info'
+import { useLang } from '../i18n/useLang'
+
+const { lat, lng } = info.coords
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+
+export default function Location() {
+  const { t, lang } = useLang()
+  // Το hl κάνει τον χάρτη να εμφανίζεται στη γλώσσα της σελίδας
+  const embedSrc = `https://www.google.com/maps?q=${lat},${lng}&z=16&hl=${lang}&output=embed`
+
+  return (
+    <section id="location" className="bg-white py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-5 md:items-center">
+        <div className="md:col-span-2">
+          <h2 className="mb-5 font-head text-3xl font-bold md:text-4xl">{t('location.title')}</h2>
+          {info.address && <p className="mb-2 text-lg font-medium">{info.address}</p>}
+          <p className="mb-6 text-harbor/80">
+            {t('location.hours', { open: info.hours.open, close: info.hours.close })}
+          </p>
+          <a
+            href={directions}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
+          >
+            {t('location.directions')}
+          </a>
+        </div>
+
+        <iframe
+          key={lang}
+          title={t('location.mapTitle')}
+          src={embedSrc}
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-80 w-full rounded-2xl border-0 bg-harbor/10 md:col-span-3 md:h-112"
+        />
+      </div>
+    </section>
+  )
+}
