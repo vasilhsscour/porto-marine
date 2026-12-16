@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import photos from '../data/gallery'
 import { useLang } from '../i18n/useLang'
+import SectionTitle from './SectionTitle'
 
 export default function Gallery() {
   const { t, pick } = useLang()
@@ -26,9 +27,9 @@ export default function Gallery() {
     'absolute z-10 size-11 rounded-full border border-white/50 bg-harbor/60 text-2xl leading-none text-white hover:bg-harbor'
 
   return (
-    <section id="gallery" className="bg-white py-20 md:py-28">
+    <section id="gallery" className="bg-paper py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <h2 className="mb-10 font-head text-3xl font-bold md:text-4xl">{t('gallery.title')}</h2>
+        <SectionTitle>{t('gallery.title')}</SectionTitle>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {photos.map((p, i) => (
@@ -36,7 +37,7 @@ export default function Gallery() {
               key={p.src}
               onClick={() => setActive(i)}
               aria-label={t('gallery.zoom', { alt: pick(p.alt) })}
-              className={`overflow-hidden rounded-xl bg-harbor/10 ${
+              className={`overflow-hidden rounded-xl bg-harbor/10 shadow-md ${
                 i === 0 ? 'aspect-square md:col-span-2 md:row-span-2 md:aspect-auto' : 'aspect-square'
               }`}
             >

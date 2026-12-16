@@ -1,6 +1,40 @@
 import { useMemo, useRef, useState } from 'react'
 import menu from '../data/menu.json'
 import { useLang } from '../i18n/useLang'
+import SectionTitle from './SectionTitle'
+
+const notes = [
+  { icon: 'leaf', title: 'menu.localTitle', text: 'menu.local' },
+  { icon: 'info', title: 'menu.allergyTitle', text: 'menu.allergy' },
+]
+
+function NoteIcon({ name }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="size-5"
+    >
+      {name === 'leaf' ? (
+        <>
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </>
+      ) : (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </>
+      )}
+    </svg>
+  )
+}
 
 export default function Menu() {
   const { t, pick, lang } = useLang()
@@ -32,7 +66,7 @@ export default function Menu() {
 
   return (
     <section id="menu" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <h2 className="mb-8 font-head text-3xl font-bold md:text-4xl">{t('menu.title')}</h2>
+      <SectionTitle className="mb-8">{t('menu.title')}</SectionTitle>
 
       <div
         role="tablist"
@@ -61,7 +95,9 @@ export default function Menu() {
         ))}
       </div>
 
-      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current.id}`} className="mt-8">
+      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current.id}`}
+        className="mt-6 rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 md:p-10"
+      >
         {current.note && <p className="mb-6 text-sm text-harbor/70 italic">{pick(current.note)}</p>}
 
         <ul className="grid gap-x-14 gap-y-6 md:grid-cols-2">
@@ -82,9 +118,22 @@ export default function Menu() {
         </ul>
       </div>
 
-      <p className="mt-10 border-t border-harbor/15 pt-4 text-sm text-harbor/70">
-        {pick(menu.cover.label)}: {formatPrice(menu.cover.price)}
-      </p>
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {notes.map((n) => (
+          <div
+            key={n.icon}
+            className="flex gap-4 rounded-md bg-paper p-5 shadow-sm ring-1 ring-harbor/10"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sand/40 text-harbor">
+              <NoteIcon name={n.icon} />
+            </span>
+            <div>
+              <h3 className="mb-1 font-head font-bold">{t(n.title)}</h3>
+              <p className="text-sm text-harbor/80">{t(n.text)}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

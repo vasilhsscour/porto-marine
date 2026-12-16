@@ -1,5 +1,6 @@
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
+import SectionTitle from './SectionTitle'
 
 const { lat, lng } = info.coords
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
@@ -10,10 +11,10 @@ export default function Location() {
   const embedSrc = `https://www.google.com/maps?q=${lat},${lng}&z=16&hl=${lang}&output=embed`
 
   return (
-    <section id="location" className="bg-white py-20 md:py-28">
+    <section id="location" className="bg-sand/25 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-5 md:items-center">
         <div className="md:col-span-2">
-          <h2 className="mb-5 font-head text-3xl font-bold md:text-4xl">{t('location.title')}</h2>
+          <SectionTitle className="mb-6">{t('location.title')}</SectionTitle>
           {info.address && <p className="mb-2 text-lg font-medium">{info.address}</p>}
           <p className="mb-6 text-harbor/80">
             {t('location.hours', { open: info.hours.open, close: info.hours.close })}
@@ -35,7 +36,7 @@ export default function Location() {
           loading="lazy"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
-          className="h-80 w-full rounded-2xl border-0 bg-harbor/10 md:col-span-3 md:h-112"
+          className="h-80 w-full rounded-2xl border-0 bg-harbor/10 shadow-xl md:col-span-3 md:h-112"
         />
       </div>
     </section>

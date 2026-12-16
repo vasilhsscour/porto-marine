@@ -4,29 +4,49 @@ import { useLang } from '../i18n/useLang'
 import LangSwitch from './LangSwitch'
 
 const links = [
-  { href: '#about', key: 'nav.about' },
-  { href: '#gallery', key: 'nav.gallery' },
-  { href: '#menu', key: 'nav.menu' },
-  { href: '#location', key: 'nav.location' },
-  { href: '#contact', key: 'nav.contact' },
+  { id: 'about', key: 'nav.about' },
+  { id: 'gallery', key: 'nav.gallery' },
+  { id: 'menu', key: 'nav.menu' },
+  { id: 'location', key: 'nav.location' },
+  { id: 'contact', key: 'nav.contact' },
 ]
+// Σειρά ενοτήτων στη σελίδα (το βίντεο δεν έχει δικό του link, μετράει ως «Τοποθεσία»)
+const sectionIds = ['about', 'gallery', 'menu', 'location', 'video', 'contact']
 
 export default function Navbar() {
   const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+
+      const line = window.innerHeight * 0.35
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      let current = null
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
+      }
+      if (atBottom) current = 'contact'
+      setActive(current === 'video' ? 'location' : current)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${
-        scrolled || open ? 'bg-harbor' : 'bg-transparent'
+        scrolled || open ? 'bg-harbor shadow-md' : 'bg-transparent'
       }`}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -51,22 +71,28 @@ export default function Navbar() {
 
         <nav
           id="nav-links"
-          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-16 flex-col bg-harbor px-5 pb-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:bg-transparent md:p-0`}
+          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-16 flex-col gap-1 bg-harbor px-5 pb-5 shadow-md md:static md:flex md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0 md:shadow-none`}
         >
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="py-3 font-medium hover:text-sand md:py-0"
-            >
-              {t(l.key)}
-            </a>
-          ))}
+          {links.map((l) => {
+            const isActive = active === l.id
+            return (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                onClick={() => setOpen(false)}
+                aria-current={isActive ? 'true' : undefined}
+                className={`rounded-lg border px-4 py-3 font-medium transition-colors md:rounded-full md:py-1.5 ${
+                  isActive ? 'border-sand' : 'border-transparent hover:text-sand'
+                }`}
+              >
+                {t(l.key)}
+              </a>
+            )
+          })}
           {info.phones[0] && (
             <a
               href={`tel:${info.phones[0].replace(/\s/g, '')}`}
-              className="mt-2 rounded-full border border-sand px-4 py-2.5 text-center font-medium hover:bg-sand hover:text-harbor md:mt-0 md:py-2"
+              className="mt-2 rounded-full bg-brass px-4 py-2.5 text-center font-medium text-white transition-colors hover:bg-[#9d7a2e] md:mt-0 md:ml-2 md:py-2"
             >
               {t('nav.call')}
             </a>

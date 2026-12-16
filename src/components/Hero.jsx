@@ -64,7 +64,7 @@ export default function Hero() {
 
       <div className="absolute inset-0 bg-linear-to-t from-harbor/85 via-harbor/15 to-harbor/35" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-24">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-32">
         <h1 className="mb-2 font-head text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-bold">
           {info.name}
         </h1>
@@ -84,7 +84,7 @@ export default function Hero() {
         ›
       </button>
 
-      <div className="absolute inset-x-0 bottom-8 z-20 flex justify-center gap-1">
+      <div className="absolute inset-x-0 bottom-14 z-20 flex justify-center gap-1">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -99,6 +99,15 @@ export default function Hero() {
           </button>
         ))}
       </div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 40"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-[-1px] z-10 block h-10 w-full text-foam"
+        fill="currentColor"
+      >
+        <path d="M0 20C240 40 480 0 720 20s480 20 720 0V40H0Z" />
+      </svg>
     </section>
   )
 }

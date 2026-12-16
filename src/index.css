@@ -2,9 +2,10 @@
 
 @theme {
   --color-harbor: #0b2b3d;   /* βαθύ μπλε λιμανιού */
-  --color-foam: #f4f8f7;     /* αφρός θάλασσας */
+  --color-foam: #f7f3ea;     /* ζεστό λευκό ασβεστωμένου τοίχου */
+  --color-paper: #fffdf8;    /* χαρτί (κάρτα μενού, ενότητες) */
   --color-seaglass: #5fa8a0; /* θαλασσί */
-  --color-sand: #cdb98f;     /* άμμος */
+  --color-sand: #d9c9a3;     /* άμμος */
   --color-brass: #b8903a;    /* ορείχαλκος, ο μοναδικός τόνος έμφασης */
   --font-head: 'Literata', Georgia, serif;
   --font-body: 'Manrope', system-ui, sans-serif;

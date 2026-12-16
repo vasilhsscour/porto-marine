@@ -1,11 +1,12 @@
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
+import SocialIcon from './SocialIcon'
 
 const socials = [
-  { label: 'Facebook', href: info.social.facebook },
-  { label: 'Instagram', href: info.social.instagram },
-  { label: 'TripAdvisor', href: info.social.tripadvisor },
-  { label: 'Google', href: info.social.google },
+  { name: 'facebook', label: 'Facebook', href: info.social.facebook },
+  { name: 'instagram', label: 'Instagram', href: info.social.instagram },
+  { name: 'tripadvisor', label: 'TripAdvisor', href: info.social.tripadvisor },
+  { name: 'google', label: 'Google', href: info.social.google },
 ].filter((s) => s.href) // όσα links είναι κενά δεν εμφανίζονται
 
 const linkClass = 'underline underline-offset-4 hover:text-sand'
@@ -54,16 +55,18 @@ export default function Footer() {
 
         <div>
           <h2 className="mb-3 font-bold text-white">{t('footer.findUs')}</h2>
-          <ul className="flex flex-wrap gap-3">
+          <ul className="flex gap-3">
             {socials.map((s) => (
-              <li key={s.label}>
+              <li key={s.name}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-white/40 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-sand hover:bg-sand hover:text-harbor"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="grid size-11 place-items-center rounded-full border border-white/40 text-white transition-colors hover:border-sand hover:bg-sand hover:text-harbor"
                 >
-                  {s.label}
+                  <SocialIcon name={s.name} />
                 </a>
               </li>
             ))}

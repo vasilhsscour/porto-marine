@@ -32,6 +32,10 @@ const translations = {
 
     'menu.title': 'Μενού',
     'menu.tabs': 'Κατηγορίες μενού',
+    'menu.localTitle': 'Τοπικά προϊόντα',
+    'menu.local': 'Τα προϊόντα μας είναι τοπικά, και το ελαιόλαδο που χρησιμοποιούμε προέρχεται από τον δικό μας τοπικό παραγωγό.',
+    'menu.allergyTitle': 'Αλλεργίες και δυσανεξίες',
+    'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά και σουσάμι. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
     'location.title': 'Πού θα μας βρείτε',
     'location.hours': 'Καθημερινά από τις {open} έως τις {close}.',
@@ -81,6 +85,10 @@ const translations = {
 
     'menu.title': 'Menu',
     'menu.tabs': 'Menu categories',
+    'menu.localTitle': 'Local products',
+    'menu.local': 'Our products are local, and the olive oil we use comes from our own local producer.',
+    'menu.allergyTitle': 'Allergies and intolerances',
+    'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs and sesame. We cannot rule out traces of them in other dishes.',
 
     'location.title': 'Find us',
     'location.hours': 'Every day from {open} to {close}.',
