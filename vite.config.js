@@ -9,7 +9,7 @@ const root = r('.')
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, root, '')
-  const siteUrl = env.VITE_SITE_URL || 'https://www.example.com'
+  const siteUrl = env.VITE_SITE_URL || 'https://www.portomarine.gr'
 
   if (mode === 'production' && siteUrl.includes('example.com')) {
     console.warn('\n⚠  Βάλε το πραγματικό domain στο VITE_SITE_URL (αρχείο .env) πριν το deploy.\n')

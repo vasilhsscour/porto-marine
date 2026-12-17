@@ -1,35 +1,138 @@
-import info from '../data/info'
+import { useMemo, useRef, useState } from 'react'
+import menu from '../data/menu.json'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
 
-export default function About() {
-  const { t } = useLang()
+const notes = [
+  { icon: 'leaf', title: 'menu.localTitle', text: 'menu.local' },
+  { icon: 'info', title: 'menu.allergyTitle', text: 'menu.allergy' },
+]
+
+function NoteIcon({ name }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="size-5"
+    >
+      {name === 'leaf' ? (
+        <>
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </>
+      ) : (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+export default function Menu() {
+  const { t, pick, lang } = useLang()
+  const cats = menu.categories
+  const [active, setActive] = useState(cats[0].id)
+  const tabRefs = useRef({})
+  const current = cats.find((c) => c.id === active)
+
+  const formatPrice = useMemo(() => {
+    const euro = new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', {
+      style: 'currency',
+      currency: 'EUR',
+    })
+    return (p) =>
+      p == null ? '—' : Array.isArray(p) ? p.map((n) => euro.format(n)).join(' / ') : euro.format(p)
+  }, [lang])
+
+  const onKeyDown = (e) => {
+    const i = cats.findIndex((c) => c.id === active)
+    let next
+    if (e.key === 'ArrowRight') next = (i + 1) % cats.length
+    else if (e.key === 'ArrowLeft') next = (i - 1 + cats.length) % cats.length
+    else return
+    e.preventDefault()
+    const id = cats[next].id
+    setActive(id)
+    tabRefs.current[id]?.focus()
+  }
 
   return (
-    <section
-      id="about"
-      className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-28"
-    >
-      <div>
-        <SectionTitle className="mb-6">{t('about.title')}</SectionTitle>
-        {/* TODO: αντικατέστησε τα κείμενα στο src/i18n/translations.js (about.p1, about.p2) */}
-        <p className="mb-4 max-w-prose">{t('about.p1')}</p>
-        <p className="max-w-prose">
-          {t('about.p2', { open: info.hours.open, close: info.hours.close })}
-        </p>
+    <section id="menu" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <SectionTitle className="mb-8">{t('menu.title')}</SectionTitle>
+
+      <div
+        role="tablist"
+        aria-label={t('menu.tabs')}
+        onKeyDown={onKeyDown}
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-3 [scrollbar-width:none]"
+      >
+        {cats.map((c) => (
+          <button
+            key={c.id}
+            ref={(el) => (tabRefs.current[c.id] = el)}
+            role="tab"
+            id={`tab-${c.id}`}
+            aria-selected={c.id === active}
+            aria-controls="menu-panel"
+            tabIndex={c.id === active ? 0 : -1}
+            onClick={() => setActive(c.id)}
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+              c.id === active
+                ? 'border-harbor bg-harbor text-white'
+                : 'border-harbor/25 hover:border-harbor'
+            }`}
+          >
+            {pick(c.name)}
+          </button>
+        ))}
       </div>
 
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-brass/60"
-        />
-        <img
-          src="/images/porto-marine-outdoor-dining-white-chairs.webp"
-          alt={t('about.imgAlt')}
-          loading="lazy"
-          className="relative aspect-4/3 w-full rounded-2xl bg-harbor/10 object-cover shadow-xl"
-        />
+      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current.id}`}
+        className="mt-6 rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 md:p-10"
+      >
+        {current.note && <p className="mb-6 text-sm text-harbor/70 italic">{pick(current.note)}</p>}
+
+        <ul className="grid gap-x-14 gap-y-6 md:grid-cols-2">
+          {current.items.map((item) => (
+            <li key={item.name.el}>
+              <div className="flex items-baseline gap-2">
+                <h3 className="font-medium">{pick(item.name)}</h3>
+                <span
+                  aria-hidden="true"
+                  className="-translate-y-0.5 flex-1 border-b border-dotted border-harbor/30"
+                />
+                <span className="font-bold whitespace-nowrap">{formatPrice(item.price)}</span>
+              </div>
+              {item.size && <p className="text-sm font-medium text-harbor/70">{pick(item.size)}</p>}
+              {item.desc && <p className="text-sm text-harbor/70">{pick(item.desc)}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {notes.map((n) => (
+          <div
+            key={n.icon}
+            className="flex gap-4 rounded-md bg-paper p-5 shadow-sm ring-1 ring-harbor/10"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sand/40 text-harbor">
+              <NoteIcon name={n.icon} />
+            </span>
+            <div>
+              <h3 className="mb-1 font-head font-bold">{t(n.title)}</h3>
+              <p className="text-sm text-harbor/80">{t(n.text)}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )

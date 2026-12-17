@@ -7,14 +7,14 @@ const translations = {
     'nav.menu': 'Μενού',
     'nav.location': 'Τοποθεσία',
     'nav.contact': 'Επικοινωνία',
-    'nav.call': 'Κάλεσέ μας',
+    'nav.call': 'Καλέστε μας',
     'nav.openMenu': 'Άνοιγμα μενού πλοήγησης',
     'nav.language': 'Γλώσσα',
 
     'area.line': '272 00 Παλούκι Αμαλιάδας, Ηλεία',
 
     'hero.tagline': 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα · Παλούκι Αμαλιάδας, Ηλεία',
-    'hero.cta': 'Δες το μενού',
+    'hero.cta': 'Δείτε το μενού',
     'hero.label': 'Φωτογραφίες του Porto Marine',
     'hero.roleDescription': 'καρουζέλ',
     'hero.prev': 'Προηγούμενη φωτογραφία',
