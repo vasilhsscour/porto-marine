@@ -1,2 +1,2 @@
 # Το domain της σελίδας (χωρίς / στο τέλος). Χρειάζεται για canonical, sitemap, Open Graph και structured data.
-VITE_SITE_URL=https://porto-marine.netlify.app/
+VITE_SITE_URL=https://www.portomarine.gr/
