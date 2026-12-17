@@ -1,4 +1,3 @@
-import info from '../data/info'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
 
@@ -14,9 +13,7 @@ export default function About() {
         <SectionTitle className="mb-6">{t('about.title')}</SectionTitle>
         {/* TODO: αντικατέστησε τα κείμενα στο src/i18n/translations.js (about.p1, about.p2) */}
         <p className="mb-4 max-w-prose">{t('about.p1')}</p>
-        <p className="max-w-prose">
-          {t('about.p2', { open: info.hours.open, close: info.hours.close })}
-        </p>
+        <p className="max-w-prose">{t('about.p2')}</p>
       </div>
 
       <div className="relative">

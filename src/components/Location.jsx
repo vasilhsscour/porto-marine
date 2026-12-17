@@ -1,5 +1,6 @@
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
+import Hours from './Hours'
 import SectionTitle from './SectionTitle'
 
 const { lat, lng } = info.coords
@@ -20,9 +21,8 @@ export default function Location() {
             {t('area.line')}
           </address>
           <p className="mb-2 text-harbor/80">{t('location.near')}</p>
-          <p className="mb-6 text-harbor/80">
-            {t('location.hours', { open: info.hours.open, close: info.hours.close })}
-          </p>
+          <h3 className="mb-2 font-bold">{t('location.hours')}</h3>
+          <Hours className="mb-6 text-harbor/80" timeClassName="font-medium text-harbor" />
           <a
             href={directions}
             target="_blank"

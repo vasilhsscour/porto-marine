@@ -18,8 +18,15 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss(), seoPlugin(siteUrl)],
     build: {
-      // Δύο σελίδες: / (ελληνικά) και /en/ (αγγλικά)
-      rollupOptions: { input: { main: r('index.html'), en: r('en/index.html') } },
+      // Σελίδες: / (ελληνικά), /en/ (αγγλικά) και η πολιτική απορρήτου στις δύο γλώσσες
+      rollupOptions: {
+        input: {
+          main: r('index.html'),
+          en: r('en/index.html'),
+          privacy: r('privacy/index.html'),
+          'en-privacy': r('en/privacy/index.html'),
+        },
+      },
     },
   }
 })

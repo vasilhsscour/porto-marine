@@ -1,21 +1,29 @@
 import info from './src/data/info.js'
 import slides from './src/data/slides.js'
+import { periods } from './src/data/schedule.js'
 import { seo, ogImage, cuisine, priceRange } from './src/seo.js'
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const pathOf = (lang) => (lang === 'en' ? '/en/' : '/')
+// page: 'home' (/ και /en/) ή 'privacy' (/privacy/ και /en/privacy/)
+const pathOf = (lang, page = 'home') => (lang === 'en' ? '/en/' : '/') + (page === 'privacy' ? 'privacy/' : '')
 const schemaTime = (t) => (t === '24:00' ? '00:00' : t)
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const DAYS = {
+  daily: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+  weekends: ['Saturday', 'Sunday'],
+}
 
 export default function seoPlugin(siteUrl) {
   const site = siteUrl.replace(/\/+$/, '')
   const abs = (p) => site + p
 
-  function head(lang) {
+  function head(lang, page) {
     const s = seo[lang]
     const other = lang === 'en' ? 'el' : 'en'
-    const url = abs(pathOf(lang))
+    const url = abs(pathOf(lang, page))
+    const isHome = page === 'home'
+    const title = isHome ? s.title : s.privacyTitle
+    const description = isHome ? s.description : s.privacyDescription
     const first = slides[0]
 
     const jsonld = {
@@ -39,21 +47,26 @@ export default function seoPlugin(siteUrl) {
         postalCode: info.postalCode,
         addressCountry: 'GR',
       },
-      openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: info.hours.open, closes: schemaTime(info.hours.close) },
-      ],
+      openingHoursSpecification: periods.map((p) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: DAYS[p.days],
+        opens: p.open,
+        closes: schemaTime(p.close),
+        validFrom: p.from,
+        ...(p.to ? { validThrough: p.to } : {}),
+      })),
       ...(info.phones[0] ? { telephone: info.phones[0] } : {}),
       ...(info.email ? { email: info.email } : {}),
       sameAs: Object.values(info.social).filter(Boolean),
     }
 
     return [
-      `<title>${esc(s.title)}</title>`,
-      `<meta name="description" content="${esc(s.description)}" />`,
+      `<title>${esc(title)}</title>`,
+      `<meta name="description" content="${esc(description)}" />`,
       `<link rel="canonical" href="${url}" />`,
-      `<link rel="alternate" hreflang="el" href="${abs('/')}" />`,
-      `<link rel="alternate" hreflang="en" href="${abs('/en/')}" />`,
-      `<link rel="alternate" hreflang="x-default" href="${abs('/')}" />`,
+      `<link rel="alternate" hreflang="el" href="${abs(pathOf('el', page))}" />`,
+      `<link rel="alternate" hreflang="en" href="${abs(pathOf('en', page))}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${abs(pathOf('el', page))}" />`,
       `<meta name="theme-color" content="#0b2b3d" />`,
       `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
       `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
@@ -61,8 +74,8 @@ export default function seoPlugin(siteUrl) {
       `<link rel="manifest" href="/site.webmanifest" />`,
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="${esc(info.name)}" />`,
-      `<meta property="og:title" content="${esc(s.title)}" />`,
-      `<meta property="og:description" content="${esc(s.description)}" />`,
+      `<meta property="og:title" content="${esc(title)}" />`,
+      `<meta property="og:description" content="${esc(description)}" />`,
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:locale" content="${s.locale}" />`,
       `<meta property="og:locale:alternate" content="${seo[other].locale}" />`,
@@ -71,15 +84,19 @@ export default function seoPlugin(siteUrl) {
       `<meta property="og:image:height" content="630" />`,
       `<meta property="og:image:alt" content="${esc(s.ogAlt)}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
-      `<link rel="preload" as="image" href="${first.src}" imagesrcset="${first.srcSmall} 960w, ${first.src} 1920w" imagesizes="100vw" fetchpriority="high" />`,
-      `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`,
+      ...(isHome
+        ? [
+            `<link rel="preload" as="image" href="${first.src}" imagesrcset="${first.srcSmall} 960w, ${first.src} 1920w" imagesizes="100vw" fetchpriority="high" />`,
+            `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`,
+          ]
+        : []),
     ]
       .map((l) => '    ' + l)
       .join('\n')
       .trimStart()
   }
 
-  function noscript(lang) {
+  function noscript(lang, page) {
     const s = seo[lang]
     const other = lang === 'en' ? 'el' : 'en'
     const phone = info.phones[0]
@@ -89,9 +106,10 @@ export default function seoPlugin(siteUrl) {
       <main style="font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem">
         <h1>${esc(info.name)}</h1>
         <p>${esc(s.tagline)}</p>
-        <p>${esc(s.hoursLabel)}: ${info.hours.open}–${info.hours.close}</p>
+        <p>${esc(s.hoursLabel)}:</p>
+        <ul>${periods.map((p) => `<li>${esc(p.label[lang])}, ${p.open}–${p.close}</li>`).join('')}</ul>
         ${phone}
-        <p><a href="${pathOf(other)}">${esc(s.otherLang)}</a></p>
+        <p><a href="${pathOf(other, page)}">${esc(s.otherLang)}</a></p>
       </main>
     </noscript>`
   }
@@ -101,17 +119,22 @@ export default function seoPlugin(siteUrl) {
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        const lang = /[\\/]en[\\/]index\.html$/.test(ctx.filename || ctx.path || '') ? 'en' : 'el'
-        return html.replace('<!--seo-head-->', head(lang)).replace('<!--seo-body-->', noscript(lang))
+        const file = ctx.filename || ctx.path || ''
+        const lang = /[\\/]en[\\/]/.test(file) ? 'en' : 'el'
+        const page = /[\\/]privacy[\\/]index\.html$/.test(file) ? 'privacy' : 'home'
+        return html.replace('<!--seo-head-->', head(lang, page)).replace('<!--seo-body-->', noscript(lang, page))
       },
     },
     generateBundle() {
-      const alternates = ['el', 'en']
-        .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(pathOf(l))}"/>`)
-        .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs('/')}"/>`)
-        .join('\n')
-      const urls = ['el', 'en']
-        .map((l) => `  <url>\n    <loc>${abs(pathOf(l))}</loc>\n${alternates}\n  </url>`)
+      const alternates = (page) =>
+        ['el', 'en']
+          .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(pathOf(l, page))}"/>`)
+          .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pathOf('el', page))}"/>`)
+          .join('\n')
+      const urls = ['home', 'privacy']
+        .flatMap((page) =>
+          ['el', 'en'].map((l) => `  <url>\n    <loc>${abs(pathOf(l, page))}</loc>\n${alternates(page)}\n  </url>`),
+        )
         .join('\n')
       this.emitFile({
         type: 'asset',
