@@ -1,5 +1,6 @@
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
+import Hours from './Hours'
 import SocialIcon from './SocialIcon'
 
 const socials = [
@@ -29,10 +30,7 @@ export default function Footer() {
 
         <div>
           <h2 className="mb-3 font-bold text-white">{t('footer.hours')}</h2>
-          <p>{t('footer.daily')}</p>
-          <p>
-            {info.hours.open} – {info.hours.close}
-          </p>
+          <Hours timeClassName="text-white" />
         </div>
 
         {hasContact && (
@@ -80,6 +78,10 @@ export default function Footer() {
 
       <p className="border-t border-white/15 px-5 py-5 text-center text-sm text-white/60">
         © {new Date().getFullYear()} {info.name}. {t('footer.rights')}
+        <span aria-hidden="true"> · </span>
+        <a href={t('privacy.href')} className="underline underline-offset-4 hover:text-sand">
+          {t('privacy.link')}
+        </a>
       </p>
     </footer>
   )

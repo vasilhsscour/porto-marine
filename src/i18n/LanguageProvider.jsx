@@ -6,9 +6,10 @@ import { LanguageContext } from './LanguageContext'
 // Το <html lang> μπαίνει στατικά σε κάθε σελίδα, και από εκεί διαβάζουμε τη γλώσσα.
 const detect = () => (document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'el')
 
+// Αλλαγή γλώσσας στην ίδια σελίδα: /privacy/ <-> /en/privacy/, / <-> /en/
 function setLang(code) {
-  const base = code === 'en' ? '/en/' : '/'
-  window.location.assign(base + window.location.hash)
+  const path = window.location.pathname.replace(/^\/en(?=\/)/, '')
+  window.location.assign((code === 'en' ? '/en' : '') + path + window.location.hash)
 }
 
 export default function LanguageProvider({ children }) {
