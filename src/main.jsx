@@ -1,13 +1,18 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import LanguageProvider from './i18n/LanguageProvider.jsx'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
     <LanguageProvider>
       <App />
     </LanguageProvider>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Στο build η σελίδα έρχεται έτοιμη (prerender): τότε τη «ζωντανεύουμε» με hydrate.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

@@ -2,12 +2,17 @@
 export const ogImage = '/images/og-porto-marine.jpg'
 export const cuisine = ['Greek', 'Seafood', 'Mediterranean']
 export const priceRange = '€€'
+// Περιοχές που εξυπηρετούμε (structured data: areaServed)
+export const areaServed = {
+  el: ['Παλούκι', 'Κουρούτα', 'Αμαλιάδα', 'Γαστούνη', 'Πύργος', 'Ηλεία'],
+  en: ['Palouki', 'Kourouta', 'Amaliada', 'Gastouni', 'Pyrgos', 'Ilia'],
+}
 
 export const seo = {
   el: {
     locale: 'el_GR',
     title: 'Porto Marine – Ψαροταβέρνα στο Παλούκι Αμαλιάδας, Ηλεία',
-    description: `Φρέσκο ψάρι, θαλασσινά και ψητά δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας, κοντά στην Κουρούτα. Μενού, εποχικό ωράριο και χάρτης.`,
+    description: `Ψαροταβέρνα δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας, κοντά στην Κουρούτα, Πύργο και Γαστούνη. Φρέσκο ψάρι, θαλασσινά, ψητά. Μενού, ωράριο, χάρτης.`,
     tagline: 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας, Ηλεία',
     locality: 'Παλούκι Αμαλιάδας',
     region: 'Ηλεία',
@@ -20,7 +25,7 @@ export const seo = {
   en: {
     locale: 'en_US',
     title: 'Porto Marine – Seafood Taverna by the Sea in Palouki, Ilia',
-    description: `Fresh fish, seafood and grills by the sea in Palouki, Amaliada, close to Kourouta beach, Ilia. Menu, seasonal opening hours and map.`,
+    description: `Seafood taverna by the sea in Palouki, Amaliada, near Kourouta beach, Pyrgos and Gastouni (Ilia). Fresh fish, seafood, grills. Menu, hours and map.`,
     tagline: 'Seafood taverna and restaurant by the sea in Palouki, Amaliada, Ilia',
     locality: 'Palouki, Amaliada',
     region: 'Ilia',

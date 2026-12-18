@@ -15,8 +15,13 @@ export default defineConfig(({ mode }) => {
     console.warn('\n⚠  Βάλε το πραγματικό domain στο VITE_SITE_URL (αρχείο .env) πριν το deploy.\n')
   }
 
+  // Ημερομηνία του build (ΕΕΕΕ-ΜΜ-ΗΗ, ώρα Ελλάδας), για το ωράριο της προαποδοσμένης σελίδας
+  const buildDate =
+    env.BUILD_DATE || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' })
+
   return {
-    plugins: [react(), tailwindcss(), seoPlugin(siteUrl)],
+    define: { 'import.meta.env.VITE_BUILD_DATE': JSON.stringify(buildDate) },
+    plugins: [react(), tailwindcss(), seoPlugin(siteUrl, buildDate)],
     build: {
       // Σελίδες: / (ελληνικά), /en/ (αγγλικά) και η πολιτική απορρήτου στις δύο γλώσσες
       rollupOptions: {

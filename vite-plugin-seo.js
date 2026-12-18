@@ -1,7 +1,9 @@
 import info from './src/data/info.js'
 import slides from './src/data/slides.js'
-import { periods } from './src/data/schedule.js'
-import { seo, ogImage, cuisine, priceRange } from './src/seo.js'
+import { periods, upcomingPeriods } from './src/data/schedule.js'
+import faq from './src/data/faq.js'
+import menu from './src/data/menu.json' with { type: 'json' }
+import { seo, ogImage, cuisine, priceRange, areaServed } from './src/seo.js'
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -13,7 +15,39 @@ const DAYS = {
   weekends: ['Saturday', 'Sunday'],
 }
 
-export default function seoPlugin(siteUrl) {
+// Το εποχικό ωράριο σε μία γραμμή, π.χ. «Γιορτές (19/12 – 10/01): καθημερινά, 08:00–24:00; …»
+const hoursText = (lang, date) =>
+  upcomingPeriods(date)
+    .map((p) => `${p.label[lang]}, ${p.open}–${p.close}`)
+    .join('; ')
+
+// Το μενού ως structured data (Menu → MenuSection → MenuItem)
+function menuSchema(lang, url) {
+  const offer = (price) => ({ '@type': 'Offer', price: price.toFixed(2), priceCurrency: 'EUR' })
+  return {
+    '@type': 'Menu',
+    '@id': `${url}#menu`,
+    url: `${url}#menu`,
+    inLanguage: lang,
+    hasMenuSection: menu.categories.map((c) => ({
+      '@type': 'MenuSection',
+      name: c.name[lang],
+      ...(c.note ? { description: c.note[lang] } : {}),
+      hasMenuItem: c.items.map((i) => ({
+        '@type': 'MenuItem',
+        name: i.name[lang],
+        ...(i.desc || i.size
+          ? { description: [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join(' · ') }
+          : {}),
+        ...(i.price == null
+          ? {}
+          : { offers: Array.isArray(i.price) ? i.price.map(offer) : offer(i.price) }),
+      })),
+    })),
+  }
+}
+
+export default function seoPlugin(siteUrl, buildDate) {
   const site = siteUrl.replace(/\/+$/, '')
   const abs = (p) => site + p
 
@@ -36,7 +70,8 @@ export default function seoPlugin(siteUrl) {
       image: [abs(ogImage), abs('/images/porto-marine-outdoor-dining-white-chairs.webp')],
       servesCuisine: cuisine,
       priceRange,
-      hasMenu: `${url}#menu`,
+      hasMenu: menuSchema(lang, url),
+      areaServed: areaServed[lang].map((name) => ({ '@type': 'Place', name })),
       hasMap: info.mapsUrl,
       geo: { '@type': 'GeoCoordinates', latitude: info.coords.lat, longitude: info.coords.lng },
       address: {
@@ -59,6 +94,24 @@ export default function seoPlugin(siteUrl) {
       ...(info.email ? { email: info.email } : {}),
       sameAs: Object.values(info.social).filter(Boolean),
     }
+
+    // Συχνές ερωτήσεις (src/data/faq.js) ως FAQPage
+    const faqld = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: lang,
+      about: { '@id': abs('/#restaurant') },
+      mainEntity: faq[lang].map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.hours ? `${f.a} ${s.hoursLabel}: ${hoursText(lang, buildDate)}.` : f.a,
+        },
+      })),
+    }
+    const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`
 
     return [
       `<title>${esc(title)}</title>`,
@@ -87,7 +140,8 @@ export default function seoPlugin(siteUrl) {
       ...(isHome
         ? [
             `<link rel="preload" as="image" href="${first.src}" imagesrcset="${first.srcSmall} 960w, ${first.src} 1920w" imagesizes="100vw" fetchpriority="high" />`,
-            `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`,
+            ld(jsonld),
+            ld(faqld),
           ]
         : []),
     ]
@@ -112,6 +166,71 @@ export default function seoPlugin(siteUrl) {
         <p><a href="${pathOf(other, page)}">${esc(s.otherLang)}</a></p>
       </main>
     </noscript>`
+  }
+
+  // llms.txt: σύντομη περιγραφή του μαγαζιού σε απλό κείμενο για τα AI μοντέλα (https://llmstxt.org)
+  function llmsTxt() {
+    const price = (p) => (p == null ? '' : [].concat(p).map((n) => `${n.toFixed(2)} €`).join(' / '))
+    const menuLines = (lang) =>
+      menu.categories
+        .map((c) => {
+          const items = c.items
+            .map((i) => {
+              const extra = [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join('; ')
+              return `- ${i.name[lang]}${price(i.price) ? `: ${price(i.price)}` : ''}${extra ? ` (${extra})` : ''}`
+            })
+            .join('\n')
+          return `### ${c.name[lang]}${c.note ? ` (${c.note[lang]})` : ''}\n${items}`
+        })
+        .join('\n\n')
+    const faqLines = (lang) => faq[lang].map((f) => `**${f.q}**\n${f.a}`).join('\n\n')
+    const el = seo.el
+    const en = seo.en
+    return `# ${info.name}
+
+> ${el.tagline}. ${en.tagline}.
+
+${el.description}
+
+${en.description}
+
+## Στοιχεία / Details
+
+- Διεύθυνση / Address: ${info.address.el}, ${info.postalCode} ${el.locality}, ${el.region}, Ελλάδα (${info.address.en}, ${en.locality} ${info.postalCode}, ${en.region}, Greece)
+- Συντεταγμένες / Coordinates: ${info.coords.lat}, ${info.coords.lng}
+- Χάρτης / Map: ${info.mapsUrl}
+- Τηλέφωνο / Phone: ${info.phones.join(', ')}
+${info.email ? `- Email: ${info.email}\n` : ''}- Κουζίνα / Cuisine: ${cuisine.join(', ')}
+- Τιμές / Price range: ${priceRange}
+- Περιοχές / Areas: ${areaServed.el.join(', ')} (${areaServed.en.join(', ')})
+- Ωράριο: ${hoursText('el', buildDate)}
+- Opening hours: ${hoursText('en', buildDate)}
+
+## Σελίδες / Pages
+
+- [Αρχική (ελληνικά)](${abs('/')}): μενού, φωτογραφίες, τοποθεσία, ωράριο, συχνές ερωτήσεις
+- [Home (English)](${abs('/en/')}): menu, photos, location, opening hours, FAQ
+${Object.entries(info.social)
+  .filter(([, u]) => u)
+  .map(([k, u]) => `- [${k}](${u})`)
+  .join('\n')}
+
+## Μενού
+
+${menuLines('el')}
+
+## Menu
+
+${menuLines('en')}
+
+## Συχνές ερωτήσεις
+
+${faqLines('el')}
+
+## FAQ
+
+${faqLines('en')}
+`
   }
 
   return {
@@ -141,11 +260,14 @@ export default function seoPlugin(siteUrl) {
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
       })
+      // Τα AI bots αναφέρονται ρητά: έτσι φαίνεται ότι επιτρέπονται (ChatGPT, Claude, Perplexity, Gemini κ.ά.)
+      const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot']
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`,
+        source: `User-agent: *\nAllow: /\n\n${aiBots.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`,
       })
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt() })
     },
   }
 }

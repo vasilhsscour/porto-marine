@@ -77,7 +77,7 @@ export default function Footer() {
       </div>
 
       <p className="border-t border-white/15 px-5 py-5 text-center text-sm text-white/60">
-        © {new Date().getFullYear()} {info.name}. {t('footer.rights')}
+        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {info.name}. {t('footer.rights')}
         <span aria-hidden="true"> · </span>
         <a href={t('privacy.href')} className="underline underline-offset-4 hover:text-sand">
           {t('privacy.link')}

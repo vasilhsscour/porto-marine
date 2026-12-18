@@ -1,7 +1,7 @@
 // Βοηθητικά για το εποχικό ωράριο (info.schedule). Χρησιμοποιούνται στη σελίδα και στο SEO.
 import info from './info.js'
 
-const today = () => {
+export const today = () => {
   const d = new Date()
   const pad = (n) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`

@@ -39,13 +39,15 @@ const translations = {
     'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά και σουσάμι. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
     'location.title': 'Πού θα μας βρείτε στο Παλούκι',
-    'location.near': 'Βρισκόμαστε στο Παλούκι, κοντά στην παραλία της Κουρούτας και στην Αμαλιάδα.',
+    'location.near': 'Βρισκόμαστε στο Παλούκι, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας, λίγα λεπτά από την Αμαλιάδα, τη Γαστούνη και τον Πύργο.',
     'location.hours': 'Ωράριο',
     'location.directions': 'Οδηγίες διαδρομής',
     'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
 
     'video.title': 'Ζήστε την εμπειρία',
     'video.fallback': 'Ο browser σας δεν υποστηρίζει αναπαραγωγή βίντεο.',
+
+    'faq.title': 'Συχνές ερωτήσεις',
 
     'footer.tagline': 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας.',
     'footer.hours': 'Ωράριο',
@@ -96,13 +98,15 @@ const translations = {
     'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs and sesame. We cannot rule out traces of them in other dishes.',
 
     'location.title': 'Find us in Palouki',
-    'location.near': 'We are in Palouki, close to Kourouta beach and the town of Amaliada.',
+    'location.near': 'We are in Palouki, by the sea and close to Kourouta beach, a short drive from Amaliada, Gastouni and Pyrgos.',
     'location.hours': 'Opening hours',
     'location.directions': 'Get directions',
     'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
 
     'video.title': 'Live the experience',
     'video.fallback': 'Your browser does not support video playback.',
+
+    'faq.title': 'Frequently asked questions',
 
     'footer.tagline': 'Seafood taverna and restaurant by the sea in Palouki, Amaliada.',
     'footer.hours': 'Opening hours',
