@@ -30,7 +30,10 @@ export default function Footer() {
 
         <div>
           <h2 className="mb-3 font-bold text-white">{t('footer.hours')}</h2>
-          <Hours timeClassName="text-white" />
+          <Hours timeClassName="text-white" limit={1} />
+          <a href={`${lang === 'en' ? '/en/' : '/'}#location`} className={`mt-2 inline-block text-sm ${linkClass}`}>
+            {t('footer.allHours')}
+          </a>
         </div>
 
         {hasContact && (

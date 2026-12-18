@@ -44,8 +44,23 @@ const translations = {
     'location.directions': 'Οδηγίες διαδρομής',
     'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
 
-    'video.title': 'Ζήστε την εμπειρία',
-    'video.fallback': 'Ο browser σας δεν υποστηρίζει αναπαραγωγή βίντεο.',
+    'hero.book': 'Κλείστε τραπέζι',
+
+    'status.open': 'Ανοιχτά τώρα · έως τις {time}',
+    'status.opensToday': 'Κλειστά τώρα · ανοίγουμε σήμερα στις {time}',
+    'status.opensTomorrow': 'Κλειστά τώρα · ανοίγουμε αύριο στις {time}',
+    'status.opensOn': 'Κλειστά τώρα · ανοίγουμε {day} στις {time}',
+
+    'reviews.title': 'Οι κριτικές σας',
+    'reviews.text': 'Διαβάστε τι γράφουν όσοι μας επισκέφθηκαν. Αν σας άρεσε η εμπειρία, μια κριτική σας βοηθά κι άλλους να μας βρουν.',
+    'reviews.tripadvisor': 'Κριτικές στο TripAdvisor',
+    'reviews.google': 'Κριτικές στο Google',
+    'reviews.write': 'Διαβάστε ή γράψτε κριτική',
+
+    'mobile.call': 'Κλήση',
+    'mobile.directions': 'Οδηγίες',
+    'footer.allHours': 'Όλο το ωράριο',
+    'menu.scrollHint': 'Σύρετε για περισσότερες κατηγορίες',
 
     'faq.title': 'Συχνές ερωτήσεις',
 
@@ -103,8 +118,23 @@ const translations = {
     'location.directions': 'Get directions',
     'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
 
-    'video.title': 'Live the experience',
-    'video.fallback': 'Your browser does not support video playback.',
+    'hero.book': 'Book a table',
+
+    'status.open': 'Open now · until {time}',
+    'status.opensToday': 'Closed now · opening today at {time}',
+    'status.opensTomorrow': 'Closed now · opening tomorrow at {time}',
+    'status.opensOn': 'Closed now · opening {day} at {time}',
+
+    'reviews.title': 'Your reviews',
+    'reviews.text': 'Read what our guests say about us. If you enjoyed your visit, a review helps others find us too.',
+    'reviews.tripadvisor': 'Reviews on TripAdvisor',
+    'reviews.google': 'Reviews on Google',
+    'reviews.write': 'Read or write a review',
+
+    'mobile.call': 'Call',
+    'mobile.directions': 'Directions',
+    'footer.allHours': 'Full opening hours',
+    'menu.scrollHint': 'Swipe for more categories',
 
     'faq.title': 'Frequently asked questions',
 

@@ -1,10 +1,10 @@
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
 import Hours from './Hours'
+import OpenStatus from './OpenStatus'
 import SectionTitle from './SectionTitle'
 
 const { lat, lng } = info.coords
-const directions = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
 
 export default function Location() {
   const { t, lang } = useLang()
@@ -22,9 +22,10 @@ export default function Location() {
           </address>
           <p className="mb-2 text-harbor/80">{t('location.near')}</p>
           <h3 className="mb-2 font-bold">{t('location.hours')}</h3>
+          <OpenStatus className="mb-3 -ml-3 bg-harbor/5" />
           <Hours className="mb-6 text-harbor/80" timeClassName="font-medium text-harbor" />
           <a
-            href={directions}
+            href={info.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"

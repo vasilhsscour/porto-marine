@@ -30,5 +30,20 @@ const photos = [
     thumb: '/images/porto-marine-dinner-table-pasta-salad-risotto-thumb.webp',
     alt: { el: 'Τραπέζι με σαλάτα, ζυμαρικά, ριζότο και κρεμώδες πιάτο', en: 'Dinner table with salad, pasta, risotto and a creamy dish' },
   },
+  {
+    src: '/images/porto-marine-garden-sea-view-day-gallery.webp',
+    thumb: '/images/porto-marine-garden-sea-view-day-thumb.webp',
+    alt: { el: 'Ο κήπος του Porto Marine τη μέρα, με θέα την παραλία και τη θάλασσα', en: 'The Porto Marine garden by day, looking out over the beach and the sea' },
+  },
+  {
+    src: '/images/porto-marine-freddo-espresso-sea-view.webp',
+    thumb: '/images/porto-marine-freddo-espresso-sea-view-thumb.webp',
+    alt: { el: 'Freddo espresso στο μπαρ, με θέα τη θάλασσα κάτω από την καλαμωτή', en: 'Freddo espresso on the bar, with a sea view under the reed shade' },
+  },
+  {
+    src: '/images/porto-marine-sunset-beach-harbor-lights.webp',
+    thumb: '/images/porto-marine-sunset-beach-harbor-lights-thumb.webp',
+    alt: { el: 'Ηλιοβασίλεμα πάνω από την παραλία και το λιμανάκι, με αναμμένα φώτα', en: 'Sunset over the beach and the small harbour, with the lights on' },
+  },
 ]
-export default photos
+export default photos

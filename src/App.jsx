@@ -4,7 +4,8 @@ import About from './components/About'
 import Gallery from './components/Gallery'
 import Menu from './components/Menu'
 import Location from './components/Location'
-import Video from './components/Video'
+import Reviews from './components/Reviews'
+import MobileBar from './components/MobileBar'
 import Faq from './components/Faq'
 import Footer from './components/Footer'
 
@@ -17,11 +18,12 @@ export default function App() {
         <About />
         <Gallery />
         <Menu />
+        <Reviews />
         <Location />
-        <Video />
         <Faq />
       </main>
       <Footer />
+      <MobileBar />
     </>
   )
 }

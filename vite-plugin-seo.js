@@ -67,7 +67,11 @@ export default function seoPlugin(siteUrl, buildDate) {
       name: info.name,
       url,
       description: s.description,
-      image: [abs(ogImage), abs('/images/porto-marine-outdoor-dining-white-chairs.webp')],
+      image: [
+        abs(ogImage),
+        abs('/images/porto-marine-garden-sea-view-day-gallery.webp'),
+        abs('/images/porto-marine-outdoor-dining-white-chairs.webp'),
+      ],
       servesCuisine: cuisine,
       priceRange,
       hasMenu: menuSchema(lang, url),

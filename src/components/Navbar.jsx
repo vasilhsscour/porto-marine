@@ -10,8 +10,9 @@ const links = [
   { id: 'location', key: 'nav.location' },
   { id: 'contact', key: 'nav.contact' },
 ]
-// Σειρά ενοτήτων στη σελίδα (το βίντεο δεν έχει δικό του link, μετράει ως «Τοποθεσία»)
-const sectionIds = ['about', 'gallery', 'menu', 'location', 'video', 'contact']
+// Σειρά ενοτήτων στη σελίδα. Όσες δεν έχουν δικό τους link μετράνε ως η προηγούμενη ενότητα.
+const sectionIds = ['about', 'gallery', 'menu', 'reviews', 'location', 'faq', 'contact']
+const parentOf = { reviews: 'menu', faq: 'location' }
 
 export default function Navbar() {
   const { t } = useLang()
@@ -32,7 +33,7 @@ export default function Navbar() {
         if (el && el.getBoundingClientRect().top <= line) current = id
       }
       if (atBottom) current = 'contact'
-      setActive(current === 'video' ? 'location' : current)
+      setActive(parentOf[current] ?? current)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -101,4 +102,4 @@ export default function Navbar() {
       </div>
     </header>
   )
-}
+}
