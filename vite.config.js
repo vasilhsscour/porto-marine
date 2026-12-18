@@ -32,9 +32,9 @@ export default defineConfig(({ mode }) => {
           'en-menu': r('en/menu/index.html'),
           privacy: r('privacy/index.html'),
           'en-privacy': r('en/privacy/index.html'),
-          // Σελίδα 404 (το Netlify τη δείχνει μόνο του για διευθύνσεις που δεν υπάρχουν)
+          // Σελίδα 404 (το Netlify τη δείχνει μόνο του για διευθύνσεις που δεν υπάρχουν).
+          // Μία για όλες τις γλώσσες: διαλέγει γλώσσα από τον browser (src/notfound.jsx)
           notfound: r('404.html'),
-          'en-notfound': r('en/404.html'),
         },
       },
     },

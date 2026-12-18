@@ -3,11 +3,12 @@ import { useLang } from '../i18n/useLang'
 import Footer from './Footer'
 
 // Σελίδα 404: όταν κάποιος ανοίγει διεύθυνση που δεν υπάρχει (π.χ. παλιό ή λάθος link).
-// Το Netlify τη δείχνει αυτόματα (dist/404.html, και dist/en/404.html για το /en/…).
-export default function NotFoundPage() {
+// Το Netlify τη δείχνει αυτόματα (dist/404.html). Η γλώσσα βγαίνει από τη γλώσσα του browser
+// (src/notfound.jsx) και το κουμπί πάνω δεξιά την αλλάζει στην ίδια σελίδα (onSwitchLang).
+export default function NotFoundPage({ onSwitchLang }) {
   const { lang, t } = useLang()
   const home = lang === 'en' ? '/en/' : '/'
-  const other = lang === 'en' ? { href: '/', label: 'Ελληνικά', code: 'el' } : { href: '/en/', label: 'English', code: 'en' }
+  const other = lang === 'en' ? { label: 'Ελληνικά', code: 'el' } : { label: 'English', code: 'en' }
 
   const btn = 'inline-block rounded-full px-6 py-3 font-bold transition-colors'
 
@@ -18,14 +19,14 @@ export default function NotFoundPage() {
           <a href={home} className="font-head text-xl font-bold" title={t('footer.home')}>
             {info.name}
           </a>
-          <a
-            href={other.href}
-            hrefLang={other.code}
+          <button
+            type="button"
             lang={other.code}
+            onClick={onSwitchLang}
             className="rounded-full border border-white/40 px-3 py-2 text-xs font-bold hover:text-sand"
           >
             {other.label}
-          </a>
+          </button>
         </div>
       </header>
 
