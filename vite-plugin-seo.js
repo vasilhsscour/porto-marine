@@ -48,6 +48,8 @@ function menuSchema(lang, url) {
   }
 }
 
+// buildDate: η ημερομηνία του build (ΕΕΕΕ-ΜΜ-ΗΗ). Μπαίνει και ως <lastmod> στο sitemap,
+// ώστε η Google να βλέπει πότε άλλαξε τελευταία φορά η σελίδα.
 export default function seoPlugin(siteUrl, buildDate) {
   const site = siteUrl.replace(/\/+$/, '')
   const abs = (p) => site + p
@@ -298,7 +300,10 @@ ${faqLines('en')}
           .join('\n')
       const urls = pages
         .flatMap((page) =>
-          ['el', 'en'].map((l) => `  <url>\n    <loc>${abs(pathOf(l, page))}</loc>\n${alternates(page)}\n  </url>`),
+          ['el', 'en'].map(
+            (l) =>
+              `  <url>\n    <loc>${abs(pathOf(l, page))}</loc>\n    <lastmod>${buildDate}</lastmod>\n${alternates(page)}\n  </url>`,
+          ),
         )
         .join('\n')
       this.emitFile({
