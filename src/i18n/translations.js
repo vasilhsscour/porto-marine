@@ -44,8 +44,6 @@ const translations = {
     'location.directions': 'Οδηγίες διαδρομής',
     'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
 
-    'hero.book': 'Κλείστε τραπέζι',
-
     'status.open': 'Ανοιχτά τώρα · έως τις {time}',
     'status.opensToday': 'Κλειστά τώρα · ανοίγουμε σήμερα στις {time}',
     'status.opensTomorrow': 'Κλειστά τώρα · ανοίγουμε αύριο στις {time}',
@@ -117,8 +115,6 @@ const translations = {
     'location.hours': 'Opening hours',
     'location.directions': 'Get directions',
     'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
-
-    'hero.book': 'Book a table',
 
     'status.open': 'Open now · until {time}',
     'status.opensToday': 'Closed now · opening today at {time}',

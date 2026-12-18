@@ -78,22 +78,12 @@ export default function Hero() {
         </h1>
         <p className="mb-4 max-w-[32ch] text-lg md:text-xl">{pick(slides[index].caption)}</p>
         <OpenStatus className="mb-5 bg-harbor/60 text-white backdrop-blur-sm" />
-        <div className="flex flex-wrap gap-3">
-          {info.phones[0] && (
-            <a
-              href={`tel:${info.phones[0].replace(/\s/g, '')}`}
-              className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
-            >
-              {t('hero.book')}
-            </a>
-          )}
-          <a
-            href="#menu"
-            className="inline-block rounded-full border-2 border-white/80 px-6 py-2.5 font-bold text-white transition-colors hover:bg-white hover:text-harbor"
-          >
-            {t('hero.cta')}
-          </a>
-        </div>
+        <a
+          href="#menu"
+          className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
+        >
+          {t('hero.cta')}
+        </a>
       </div>
 
       <button className={`${arrow} left-5`} onClick={() => go(index - 1)} aria-label={t('hero.prev')}>
@@ -129,4 +119,4 @@ export default function Hero() {
       </svg>
     </section>
   )
-}
+}
