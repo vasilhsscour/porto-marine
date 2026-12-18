@@ -23,7 +23,7 @@ export default function MenuHighlights() {
     const range = min === max ? euro.format(min) : t('highlights.from', { price: euro.format(min) })
     return {
       key: h.item ?? h.cat,
-      eyebrow: item ? pick(cat.name) : t('highlights.category'),
+      eyebrow: item ? pick(cat.name) : null,
       title: pick(item ? item.name : cat.name),
       text: h.text ? pick(h.text) : item?.desc ? pick(item.desc) : null,
       price: h.perKilo ? `${range} ${t('highlights.perKilo')}` : range,
@@ -43,7 +43,9 @@ export default function MenuHighlights() {
               href={c.href}
               className="group flex h-full flex-col rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 transition-shadow hover:shadow-lg"
             >
-              <span className="mb-2 text-xs font-bold tracking-wider text-brass uppercase">{c.eyebrow}</span>
+              {c.eyebrow && (
+                <span className="mb-2 text-xs font-bold tracking-wider text-brass uppercase">{c.eyebrow}</span>
+              )}
               <h3 className="mb-2 font-head text-xl font-bold">{c.title}</h3>
               {c.text && <p className="mb-4 text-sm text-harbor/75">{c.text}</p>}
               <span className="mt-auto pt-2 font-bold">{c.price}</span>

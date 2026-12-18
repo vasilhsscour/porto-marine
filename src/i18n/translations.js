@@ -33,8 +33,7 @@ const translations = {
 
     'menu.title': 'Μενού – ψάρια, θαλασσινά και ψητά',
     'menuPage.intro': 'Φρέσκα ψάρια, θαλασσινά, ψητά, ζυμαρικά και ριζότο, σαλάτες και παραδοσιακά ορεκτικά, δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας.',
-    'highlights.intro': 'Μερικά από τα πιάτα που ξεχωρίζουν. Δείτε όλο το μενού με τις τιμές.',
-    'highlights.category': 'Κατηγορία',
+    'highlights.intro': 'Από φρέσκο ψάρι και θαλασσινά μέχρι ψητά και ζυμαρικά. Δείτε όλο το μενού με τις τιμές.',
     'highlights.from': 'από {price}',
     'highlights.perKilo': '/ κιλό',
     'highlights.see': 'Στο μενού',
@@ -116,8 +115,7 @@ const translations = {
 
     'menu.title': 'Menu – fish, seafood and grills',
     'menuPage.intro': 'Fresh fish, seafood, grills, pasta and risotto, salads and traditional starters, by the sea in Palouki, Amaliada.',
-    'highlights.intro': 'A few of our standout dishes. See the full menu with prices.',
-    'highlights.category': 'Category',
+    'highlights.intro': 'From fresh fish and seafood to grills and pasta. See the full menu with prices.',
     'highlights.from': 'from {price}',
     'highlights.perKilo': 'per kg',
     'highlights.see': 'See on the menu',
