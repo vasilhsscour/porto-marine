@@ -32,6 +32,12 @@ const translations = {
     'gallery.close': 'Κλείσιμο',
 
     'menu.title': 'Μενού – ψάρια, θαλασσινά και ψητά',
+    'menuPage.intro': 'Φρέσκα ψάρια, θαλασσινά, ψητά, ζυμαρικά και ριζότο, σαλάτες και παραδοσιακά ορεκτικά, δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας.',
+    'highlights.intro': 'Από φρέσκο ψάρι και θαλασσινά μέχρι ψητά και ζυμαρικά. Δείτε όλο το μενού με τις τιμές.',
+    'highlights.from': 'από {price}',
+    'highlights.perKilo': '/ κιλό',
+    'highlights.see': 'Στο μενού',
+    'highlights.all': 'Δείτε όλο το μενού',
     'menu.tabs': 'Κατηγορίες μενού',
     'menu.localTitle': 'Τοπικά προϊόντα',
     'menu.local': 'Τα προϊόντα μας είναι τοπικά, και το ελαιόλαδο που χρησιμοποιούμε προέρχεται από τον δικό μας τοπικό παραγωγό.',
@@ -44,8 +50,21 @@ const translations = {
     'location.directions': 'Οδηγίες διαδρομής',
     'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
 
-    'video.title': 'Ζήστε την εμπειρία',
-    'video.fallback': 'Ο browser σας δεν υποστηρίζει αναπαραγωγή βίντεο.',
+    'status.open': 'Ανοιχτά τώρα · έως τις {time}',
+    'status.opensToday': 'Κλειστά τώρα · ανοίγουμε σήμερα στις {time}',
+    'status.opensTomorrow': 'Κλειστά τώρα · ανοίγουμε αύριο στις {time}',
+    'status.opensOn': 'Κλειστά τώρα · ανοίγουμε {day} στις {time}',
+
+    'reviews.title': 'Οι κριτικές σας',
+    'reviews.text': 'Διαβάστε τι γράφουν όσοι μας επισκέφθηκαν. Αν σας άρεσε η εμπειρία, μια κριτική σας βοηθά κι άλλους να μας βρουν.',
+    'reviews.tripadvisor': 'Κριτικές στο TripAdvisor',
+    'reviews.google': 'Κριτικές στο Google',
+    'reviews.write': 'Διαβάστε ή γράψτε κριτική',
+
+    'mobile.call': 'Κλήση',
+    'mobile.directions': 'Οδηγίες',
+    'footer.allHours': 'Όλο το ωράριο',
+    'menu.scrollHint': 'Σύρετε για περισσότερες κατηγορίες',
 
     'faq.title': 'Συχνές ερωτήσεις',
 
@@ -55,6 +74,10 @@ const translations = {
     'footer.findUs': 'Βρείτε μας',
     'footer.rights': 'Με επιφύλαξη παντός δικαιώματος.',
     'footer.home': 'Αρχική σελίδα',
+
+    'notFound.title': 'Η σελίδα δεν βρέθηκε',
+    'notFound.text': 'Η σελίδα που ψάχνετε δεν υπάρχει ή έχει μετακινηθεί. Από την αρχική θα βρείτε το μενού, το ωράριο και πώς θα έρθετε.',
+    'notFound.home': 'Στην αρχική σελίδα',
 
     'privacy.link': 'Πολιτική απορρήτου',
     'privacy.href': '/privacy/',
@@ -91,6 +114,12 @@ const translations = {
     'gallery.close': 'Close',
 
     'menu.title': 'Menu – fish, seafood and grills',
+    'menuPage.intro': 'Fresh fish, seafood, grills, pasta and risotto, salads and traditional starters, by the sea in Palouki, Amaliada.',
+    'highlights.intro': 'From fresh fish and seafood to grills and pasta. See the full menu with prices.',
+    'highlights.from': 'from {price}',
+    'highlights.perKilo': 'per kg',
+    'highlights.see': 'See on the menu',
+    'highlights.all': 'See the full menu',
     'menu.tabs': 'Menu categories',
     'menu.localTitle': 'Local products',
     'menu.local': 'Our products are local, and the olive oil we use comes from our own local producer.',
@@ -103,8 +132,21 @@ const translations = {
     'location.directions': 'Get directions',
     'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
 
-    'video.title': 'Live the experience',
-    'video.fallback': 'Your browser does not support video playback.',
+    'status.open': 'Open now · until {time}',
+    'status.opensToday': 'Closed now · opening today at {time}',
+    'status.opensTomorrow': 'Closed now · opening tomorrow at {time}',
+    'status.opensOn': 'Closed now · opening {day} at {time}',
+
+    'reviews.title': 'Your reviews',
+    'reviews.text': 'Read what our guests say about us. If you enjoyed your visit, a review helps others find us too.',
+    'reviews.tripadvisor': 'Reviews on TripAdvisor',
+    'reviews.google': 'Reviews on Google',
+    'reviews.write': 'Read or write a review',
+
+    'mobile.call': 'Call',
+    'mobile.directions': 'Directions',
+    'footer.allHours': 'Full opening hours',
+    'menu.scrollHint': 'Swipe for more categories',
 
     'faq.title': 'Frequently asked questions',
 
@@ -114,6 +156,10 @@ const translations = {
     'footer.findUs': 'Find us',
     'footer.rights': 'All rights reserved.',
     'footer.home': 'Home page',
+
+    'notFound.title': 'Page not found',
+    'notFound.text': 'The page you are looking for does not exist or has moved. On the home page you will find our menu, opening hours and directions.',
+    'notFound.home': 'Go to the home page',
 
     'privacy.link': 'Privacy policy',
     'privacy.href': '/en/privacy/',

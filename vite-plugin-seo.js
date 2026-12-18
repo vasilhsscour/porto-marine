@@ -7,8 +7,9 @@ import { seo, ogImage, cuisine, priceRange, areaServed } from './src/seo.js'
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-// page: 'home' (/ και /en/) ή 'privacy' (/privacy/ και /en/privacy/)
-const pathOf = (lang, page = 'home') => (lang === 'en' ? '/en/' : '/') + (page === 'privacy' ? 'privacy/' : '')
+// page: 'home' (/ και /en/), 'menu' (/menu/ και /en/menu/) ή 'privacy' (/privacy/ και /en/privacy/)
+const pages = ['home', 'menu', 'privacy']
+const pathOf = (lang, page = 'home') => (lang === 'en' ? '/en/' : '/') + (page === 'home' ? '' : `${page}/`)
 const schemaTime = (t) => (t === '24:00' ? '00:00' : t)
 const DAYS = {
   daily: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -27,7 +28,7 @@ function menuSchema(lang, url) {
   return {
     '@type': 'Menu',
     '@id': `${url}#menu`,
-    url: `${url}#menu`,
+    url,
     inLanguage: lang,
     hasMenuSection: menu.categories.map((c) => ({
       '@type': 'MenuSection',
@@ -53,11 +54,26 @@ export default function seoPlugin(siteUrl, buildDate) {
 
   function head(lang, page) {
     const s = seo[lang]
+    // Σελίδα 404: δεν μπαίνει στο Google (noindex), ούτε στο sitemap
+    if (page === 'notfound') {
+      return [
+        `<title>${esc(s.notFoundTitle)}</title>`,
+        `<meta name="robots" content="noindex" />`,
+        `<meta name="theme-color" content="#0b2b3d" />`,
+        `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
+        `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
+        `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
+      ]
+        .map((l) => '    ' + l)
+        .join('\n')
+        .trimStart()
+    }
     const other = lang === 'en' ? 'el' : 'en'
     const url = abs(pathOf(lang, page))
     const isHome = page === 'home'
-    const title = isHome ? s.title : s.privacyTitle
-    const description = isHome ? s.description : s.privacyDescription
+    const title = { home: s.title, menu: s.menuTitle, privacy: s.privacyTitle }[page]
+    const description = { home: s.description, menu: s.menuDescription, privacy: s.privacyDescription }[page]
+    const menuUrl = abs(pathOf(lang, 'menu'))
     const first = slides[0]
 
     const jsonld = {
@@ -67,10 +83,14 @@ export default function seoPlugin(siteUrl, buildDate) {
       name: info.name,
       url,
       description: s.description,
-      image: [abs(ogImage), abs('/images/porto-marine-outdoor-dining-white-chairs.webp')],
+      image: [
+        abs(ogImage),
+        abs('/images/porto-marine-garden-sea-view-day-gallery.webp'),
+        abs('/images/porto-marine-outdoor-dining-white-chairs.webp'),
+      ],
       servesCuisine: cuisine,
       priceRange,
-      hasMenu: menuSchema(lang, url),
+      hasMenu: { '@id': `${menuUrl}#menu` },
       areaServed: areaServed[lang].map((name) => ({ '@type': 'Place', name })),
       hasMap: info.mapsUrl,
       geo: { '@type': 'GeoCoordinates', latitude: info.coords.lat, longitude: info.coords.lng },
@@ -144,6 +164,24 @@ export default function seoPlugin(siteUrl, buildDate) {
             ld(faqld),
           ]
         : []),
+      // Σελίδα μενού: ολόκληρο το μενού ως structured data, συνδεδεμένο με το εστιατόριο
+      ...(page === 'menu'
+        ? [
+            ld({
+              '@context': 'https://schema.org',
+              '@graph': [
+                menuSchema(lang, menuUrl),
+                {
+                  '@type': 'Restaurant',
+                  '@id': abs('/#restaurant'),
+                  name: info.name,
+                  url: abs(pathOf(lang)),
+                  hasMenu: { '@id': `${menuUrl}#menu` },
+                },
+              ],
+            }),
+          ]
+        : []),
     ]
       .map((l) => '    ' + l)
       .join('\n')
@@ -210,6 +248,8 @@ ${info.email ? `- Email: ${info.email}\n` : ''}- Κουζίνα / Cuisine: ${cui
 
 - [Αρχική (ελληνικά)](${abs('/')}): μενού, φωτογραφίες, τοποθεσία, ωράριο, συχνές ερωτήσεις
 - [Home (English)](${abs('/en/')}): menu, photos, location, opening hours, FAQ
+- [Μενού με τιμές](${abs('/menu/')})
+- [Menu with prices (English)](${abs('/en/menu/')})
 ${Object.entries(info.social)
   .filter(([, u]) => u)
   .map(([k, u]) => `- [${k}](${u})`)
@@ -240,7 +280,13 @@ ${faqLines('en')}
       handler(html, ctx) {
         const file = ctx.filename || ctx.path || ''
         const lang = /[\\/]en[\\/]/.test(file) ? 'en' : 'el'
-        const page = /[\\/]privacy[\\/]index\.html$/.test(file) ? 'privacy' : 'home'
+        const page = /[\\/]404\.html$/.test(file)
+          ? 'notfound'
+          : /[\\/]privacy[\\/]index\.html$/.test(file)
+            ? 'privacy'
+            : /[\\/]menu[\\/]index\.html$/.test(file)
+              ? 'menu'
+              : 'home'
         return html.replace('<!--seo-head-->', head(lang, page)).replace('<!--seo-body-->', noscript(lang, page))
       },
     },
@@ -250,7 +296,7 @@ ${faqLines('en')}
           .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(pathOf(l, page))}"/>`)
           .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pathOf('el', page))}"/>`)
           .join('\n')
-      const urls = ['home', 'privacy']
+      const urls = pages
         .flatMap((page) =>
           ['el', 'en'].map((l) => `  <url>\n    <loc>${abs(pathOf(l, page))}</loc>\n${alternates(page)}\n  </url>`),
         )

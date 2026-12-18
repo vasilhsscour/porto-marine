@@ -29,11 +29,12 @@ npm run dev        # τοπικός server, συνήθως στο http://localho
 ```
 index.html          Ελληνική σελίδα (/)
 en/index.html       Αγγλική σελίδα (/en/)
+menu/index.html     Σελίδα μενού (/menu/, και /en/menu/ στα αγγλικά)
 vite.config.js      Ρυθμίσεις Vite
 vite-plugin-seo.js  Φτιάχνει meta, hreflang, JSON-LD (εστιατόριο, μενού, συχνές ερωτήσεις), sitemap.xml, robots.txt, llms.txt
 scripts/prerender.js  Μετά το build βάζει το έτοιμο HTML σε κάθε σελίδα (για Google και AI bots)
 .env                Το domain της σελίδας (VITE_SITE_URL)
-public/             Αρχεία που σερβίρονται όπως είναι (φωτογραφίες, βίντεο, favicon)
+public/             Αρχεία που σερβίρονται όπως είναι (φωτογραφίες, favicon)
 src/
   components/       Τα κομμάτια της σελίδας (Navbar, Hero, Menu, Footer…)
   data/             Στοιχεία: info.js, menu.json, faq.js, slides.js, gallery.js
@@ -50,9 +51,10 @@ src/
 | Κείμενα της σελίδας (ελληνικά και αγγλικά) | `src/i18n/translations.js` |
 | Τίτλο και περιγραφή για το Google | `src/seo.js` |
 | Πιάτα και τιμές | `src/data/menu.json` |
+| Πιάτα που ξεχωρίζουν στην αρχική | `src/data/highlights.js` |
 | Συχνές ερωτήσεις | `src/data/faq.js` |
+| Φωτογραφίες (πρώτη οθόνη / γκαλερί) | `src/data/slides.js`, `src/data/gallery.js` |
 | Φωτογραφίες καρουζέλ / gallery | φωτογραφία στο `public/images/` και γραμμή στο `src/data/slides.js` ή `gallery.js` |
-| Βίντεο | αντικατάσταση του `public/video/porto-marine.mp4` |
 | Χρώματα και γραμματοσειρές | `src/index.css` |
 
 Νέο πιάτο στο `menu.json`: το `name` (και το `desc`, αν υπάρχει) γράφεται και στις δύο γλώσσες:

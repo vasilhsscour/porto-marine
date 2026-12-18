@@ -35,7 +35,7 @@ const faq = {
     },
     {
       q: 'Πόσο κοστίζει το φαγητό;',
-      a: `Ενδεικτικά: σαλάτες ${range('salades', 'el')}, θαλασσινά ${range('thalassina', 'el')}, κρεατικά ${range('kreatika', 'el')}, ζυμαρικά και ριζότο ${range('pasta', 'el')}. Τα φρέσκα ψάρια τιμολογούνται ανά κιλό (${range('psaria', 'el')}). Όλες οι τιμές είναι στο μενού παραπάνω.`,
+      a: `Ενδεικτικά: σαλάτες ${range('salades', 'el')}, θαλασσινά ${range('thalassina', 'el')}, κρεατικά ${range('kreatika', 'el')}, ζυμαρικά και ριζότο ${range('pasta', 'el')}. Τα φρέσκα ψάρια τιμολογούνται ανά κιλό (${range('psaria', 'el')}). Όλες οι τιμές είναι στη σελίδα του μενού.`,
     },
     {
       q: 'Έχετε παιδικό μενού;',
@@ -66,7 +66,7 @@ const faq = {
     },
     {
       q: 'How much does a meal cost?',
-      a: `As a guide: salads ${range('salades', 'en')}, seafood ${range('thalassina', 'en')}, meat ${range('kreatika', 'en')}, pasta and risotto ${range('pasta', 'en')}. Fresh fish is priced per kilo (${range('psaria', 'en')}). All prices are in the menu above.`,
+      a: `As a guide: salads ${range('salades', 'en')}, seafood ${range('thalassina', 'en')}, meat ${range('kreatika', 'en')}, pasta and risotto ${range('pasta', 'en')}. Fresh fish is priced per kilo (${range('psaria', 'en')}). All prices are on the menu page.`,
     },
     {
       q: 'Do you have a kids’ menu?',

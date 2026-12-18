@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import slides from '../data/slides'
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
+import OpenStatus from './OpenStatus'
 
 export default function Hero() {
-  const { t, pick } = useLang()
+  const { t, pick, lang } = useLang()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const touchX = useRef(null)
@@ -64,18 +65,21 @@ export default function Hero() {
         </figure>
       ))}
 
-      <div className="absolute inset-0 bg-linear-to-t from-harbor/85 via-harbor/15 to-harbor/35" />
+      <div className="absolute inset-0 bg-linear-to-t from-harbor/90 via-harbor/30 to-harbor/40" />
+      {/* Σκουραίνει την αριστερή πλευρά, για να διαβάζεται το κείμενο και στις φωτεινές φωτογραφίες */}
+      <div className="absolute inset-0 bg-linear-to-r from-harbor/60 via-harbor/15 to-transparent" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-40 md:pb-44">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-40 [text-shadow:0_1px_12px_rgb(11_43_61/0.6)] md:pb-44">
         <h1 className="mb-2 font-head text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-bold">
           {info.name}
           <span className="mt-3 block max-w-[36ch] font-body text-base leading-snug font-medium md:text-xl">
             {t('hero.tagline')}
           </span>
         </h1>
-        <p className="mb-6 max-w-[32ch] text-lg md:text-xl">{pick(slides[index].caption)}</p>
+        <p className="mb-4 max-w-[32ch] text-lg md:text-xl">{pick(slides[index].caption)}</p>
+        <OpenStatus className="mb-5 bg-harbor/60 text-white backdrop-blur-sm" />
         <a
-          href="#menu"
+          href={`${lang === 'en' ? '/en/' : '/'}menu/`}
           className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
         >
           {t('hero.cta')}

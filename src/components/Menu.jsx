@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import menu from '../data/menu.json'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
@@ -36,11 +36,36 @@ function NoteIcon({ name }) {
   )
 }
 
+// Η κατηγορία από τη διεύθυνση, π.χ. /menu/#thalassina ανοίγει τα «Θαλασσινά».
+// Στο prerender (build) δεν υπάρχει διεύθυνση: ξεκινά από την πρώτη κατηγορία.
+const subscribeHash = (cb) => {
+  window.addEventListener('hashchange', cb)
+  return () => window.removeEventListener('hashchange', cb)
+}
+const getHash = () => window.location.hash.slice(1)
+const noHash = () => ''
+
+// Ολόκληρο το μενού (σελίδα /menu/)
 export default function Menu() {
   const { t, pick, lang } = useLang()
   const cats = menu.categories
-  const [active, setActive] = useState(cats[0].id)
+  const hash = useSyncExternalStore(subscribeHash, getHash, noHash)
+  const [picked, setPicked] = useState(null)
+  const active = picked ?? cats.find((c) => c.id === hash)?.id ?? cats[0].id
   const tabRefs = useRef({})
+  const sectionRef = useRef(null)
+
+  // Αλλαγή κατηγορίας: η καρτέλα έρχεται σε θέα στη λίστα και, αν έχουμε κατέβει
+  // χαμηλά στο μενού, η σελίδα ανεβαίνει στην αρχή του μενού για να φαίνεται η νέα κατηγορία.
+  const select = (id) => {
+    setPicked(id)
+    // Η διεύθυνση δείχνει την κατηγορία, για να μπορεί να μοιραστεί (χωρίς να κουνηθεί η σελίδα)
+    window.history.replaceState(null, '', `#${id}`)
+    tabRefs.current[id]?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    if (sectionRef.current && sectionRef.current.getBoundingClientRect().top < 0) {
+      sectionRef.current.scrollIntoView()
+    }
+  }
 
   const formatPrice = useMemo(() => {
     const euro = new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', {
@@ -59,40 +84,53 @@ export default function Menu() {
     else return
     e.preventDefault()
     const id = cats[next].id
-    setActive(id)
+    select(id)
     tabRefs.current[id]?.focus()
   }
 
   return (
-    <section id="menu" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <SectionTitle className="mb-8">{t('menu.title')}</SectionTitle>
+    <section id="menu" ref={sectionRef} className="mx-auto max-w-6xl px-5 pt-28 pb-20 md:pt-32 md:pb-28">
+      <SectionTitle className="mb-4" as="h1">
+        {t('menu.title')}
+      </SectionTitle>
+      <p className="mb-6 max-w-prose text-harbor/80">{t('menuPage.intro')}</p>
 
-      <div
-        role="tablist"
-        aria-label={t('menu.tabs')}
-        onKeyDown={onKeyDown}
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-3 [scrollbar-width:none]"
-      >
-        {cats.map((c) => (
-          <button
-            key={c.id}
-            ref={(el) => (tabRefs.current[c.id] = el)}
-            role="tab"
-            id={`tab-${c.id}`}
-            aria-selected={c.id === active}
-            aria-controls={`menu-panel-${c.id}`}
-            tabIndex={c.id === active ? 0 : -1}
-            onClick={() => setActive(c.id)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-              c.id === active
-                ? 'border-harbor bg-harbor text-white'
-                : 'border-harbor/25 hover:border-harbor'
-            }`}
-          >
-            {pick(c.name)}
-          </button>
-        ))}
+      {/* Οι κατηγορίες μένουν κολλημένες κάτω από το navbar όσο διαβάζετε το μενού */}
+      <div className="sticky top-16 z-30 -mx-5 bg-foam/95 backdrop-blur">
+        <div
+          id="menu-tabs"
+          role="tablist"
+          aria-label={t('menu.tabs')}
+          onKeyDown={onKeyDown}
+          className="flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none]"
+        >
+          {cats.map((c) => (
+            <button
+              key={c.id}
+              ref={(el) => (tabRefs.current[c.id] = el)}
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-selected={c.id === active}
+              aria-controls={`menu-panel-${c.id}`}
+              tabIndex={c.id === active ? 0 : -1}
+              onClick={() => select(c.id)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                c.id === active
+                  ? 'border-harbor bg-harbor text-white'
+                  : 'border-harbor/25 hover:border-harbor'
+              }`}
+            >
+              {pick(c.name)}
+            </button>
+          ))}
+        </div>
+        {/* Στο κινητό: σκίαση δεξιά, για να φαίνεται ότι υπάρχουν κι άλλες κατηγορίες */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l from-foam to-transparent md:hidden"
+        />
       </div>
+      <p className="mt-1 text-xs text-harbor/60 md:hidden">{t('menu.scrollHint')} →</p>
 
       {/* Όλες οι κατηγορίες υπάρχουν στη σελίδα (για Google και AI). Φαίνεται μόνο η επιλεγμένη. */}
       {cats.map((c) => (

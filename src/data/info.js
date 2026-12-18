@@ -32,6 +32,10 @@ const info = {
   ],
   coords: { lat: 37.7540303, lng: 21.3047691 },
   mapsUrl: 'https://maps.app.goo.gl/WCZciHU7LP6ff4WL7',
+  // Οδηγίες διαδρομής στο Google Maps (από τις συντεταγμένες)
+  get directionsUrl() {
+    return `https://www.google.com/maps/dir/?api=1&destination=${this.coords.lat},${this.coords.lng}`
+  },
   social: {
     facebook: 'https://www.facebook.com/share/1FcqzQfSbz/',
     instagram: 'https://www.instagram.com/porto_marine__/',
