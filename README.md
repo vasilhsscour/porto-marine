@@ -53,7 +53,6 @@ src/
 | Συχνές ερωτήσεις | `src/data/faq.js` |
 | Φωτογραφίες (πρώτη οθόνη / γκαλερί) | `src/data/slides.js`, `src/data/gallery.js` |
 | Φωτογραφίες καρουζέλ / gallery | φωτογραφία στο `public/images/` και γραμμή στο `src/data/slides.js` ή `gallery.js` |
-| Βίντεο | αντικατάσταση του `public/video/porto-marine.mp4` |
 | Χρώματα και γραμματοσειρές | `src/index.css` |
 
 Νέο πιάτο στο `menu.json`: το `name` (και το `desc`, αν υπάρχει) γράφεται και στις δύο γλώσσες:
