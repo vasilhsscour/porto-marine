@@ -41,7 +41,6 @@ export default function Menu() {
   const cats = menu.categories
   const [active, setActive] = useState(cats[0].id)
   const tabRefs = useRef({})
-  const current = cats.find((c) => c.id === active)
 
   const formatPrice = useMemo(() => {
     const euro = new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', {
@@ -81,7 +80,7 @@ export default function Menu() {
             role="tab"
             id={`tab-${c.id}`}
             aria-selected={c.id === active}
-            aria-controls="menu-panel"
+            aria-controls={`menu-panel-${c.id}`}
             tabIndex={c.id === active ? 0 : -1}
             onClick={() => setActive(c.id)}
             className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
@@ -95,28 +94,37 @@ export default function Menu() {
         ))}
       </div>
 
-      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current.id}`}
-        className="mt-6 rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 md:p-10"
-      >
-        {current.note && <p className="mb-6 text-sm text-harbor/70 italic">{pick(current.note)}</p>}
+      {/* Όλες οι κατηγορίες υπάρχουν στη σελίδα (για Google και AI). Φαίνεται μόνο η επιλεγμένη. */}
+      {cats.map((c) => (
+        <div
+          key={c.id}
+          role="tabpanel"
+          id={`menu-panel-${c.id}`}
+          aria-labelledby={`tab-${c.id}`}
+          hidden={c.id !== active}
+          className="mt-6 rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 md:p-10"
+        >
+          <h3 className="sr-only">{pick(c.name)}</h3>
+          {c.note && <p className="mb-6 text-sm text-harbor/70 italic">{pick(c.note)}</p>}
 
-        <ul className="grid gap-x-14 gap-y-6 md:grid-cols-2">
-          {current.items.map((item) => (
-            <li key={item.name.el}>
-              <div className="flex items-baseline gap-2">
-                <h3 className="font-medium">{pick(item.name)}</h3>
-                <span
-                  aria-hidden="true"
-                  className="-translate-y-0.5 flex-1 border-b border-dotted border-harbor/30"
-                />
-                <span className="font-bold whitespace-nowrap">{formatPrice(item.price)}</span>
-              </div>
-              {item.size && <p className="text-sm font-medium text-harbor/70">{pick(item.size)}</p>}
-              {item.desc && <p className="text-sm text-harbor/70">{pick(item.desc)}</p>}
-            </li>
-          ))}
-        </ul>
-      </div>
+          <ul className="grid gap-x-14 gap-y-6 md:grid-cols-2">
+            {c.items.map((item) => (
+              <li key={item.name.el}>
+                <div className="flex items-baseline gap-2">
+                  <h4 className="font-medium">{pick(item.name)}</h4>
+                  <span
+                    aria-hidden="true"
+                    className="-translate-y-0.5 flex-1 border-b border-dotted border-harbor/30"
+                  />
+                  <span className="font-bold whitespace-nowrap">{formatPrice(item.price)}</span>
+                </div>
+                {item.size && <p className="text-sm font-medium text-harbor/70">{pick(item.size)}</p>}
+                {item.desc && <p className="text-sm text-harbor/70">{pick(item.desc)}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {notes.map((n) => (

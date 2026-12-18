@@ -21,7 +21,7 @@ npm run dev        # τοπικός server, συνήθως στο http://localho
 | Εντολή | Τι κάνει |
 |---|---|
 | `npm run dev` | Τρέχει τη σελίδα τοπικά, με άμεση ανανέωση |
-| `npm run build` | Φτιάχνει τον φάκελο `dist/` που ανεβαίνει στο hosting |
+| `npm run build` | Φτιάχνει τον φάκελο `dist/` που ανεβαίνει στο hosting, με τις σελίδες έτοιμες σε HTML (prerender) |
 | `npm run preview` | Δείχνει τοπικά τη σελίδα όπως θα είναι μετά το build |
 
 ## Δομή
@@ -30,12 +30,14 @@ npm run dev        # τοπικός server, συνήθως στο http://localho
 index.html          Ελληνική σελίδα (/)
 en/index.html       Αγγλική σελίδα (/en/)
 vite.config.js      Ρυθμίσεις Vite
-vite-plugin-seo.js  Φτιάχνει meta, hreflang, JSON-LD, sitemap.xml, robots.txt
+vite-plugin-seo.js  Φτιάχνει meta, hreflang, JSON-LD (εστιατόριο, μενού, συχνές ερωτήσεις), sitemap.xml, robots.txt, llms.txt
+scripts/prerender.js  Μετά το build βάζει το έτοιμο HTML σε κάθε σελίδα (για Google και AI bots)
 .env                Το domain της σελίδας (VITE_SITE_URL)
 public/             Αρχεία που σερβίρονται όπως είναι (φωτογραφίες, βίντεο, favicon)
 src/
   components/       Τα κομμάτια της σελίδας (Navbar, Hero, Menu, Footer…)
-  data/             Στοιχεία: info.js, menu.json, slides.js, gallery.js
+  data/             Στοιχεία: info.js, menu.json, faq.js, slides.js, gallery.js
+  entry-server.jsx  Απόδοση των σελίδων σε HTML κατά το build (prerender)
   i18n/             Μεταφράσεις EL/EN
   seo.js            Τίτλοι και περιγραφές για το Google
 ```
@@ -48,6 +50,7 @@ src/
 | Κείμενα της σελίδας (ελληνικά και αγγλικά) | `src/i18n/translations.js` |
 | Τίτλο και περιγραφή για το Google | `src/seo.js` |
 | Πιάτα και τιμές | `src/data/menu.json` |
+| Συχνές ερωτήσεις | `src/data/faq.js` |
 | Φωτογραφίες καρουζέλ / gallery | φωτογραφία στο `public/images/` και γραμμή στο `src/data/slides.js` ή `gallery.js` |
 | Βίντεο | αντικατάσταση του `public/video/porto-marine.mp4` |
 | Χρώματα και γραμματοσειρές | `src/index.css` |

@@ -5,6 +5,7 @@ import Gallery from './components/Gallery'
 import Menu from './components/Menu'
 import Location from './components/Location'
 import Video from './components/Video'
+import Faq from './components/Faq'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Menu />
         <Location />
         <Video />
+        <Faq />
       </main>
       <Footer />
     </>
