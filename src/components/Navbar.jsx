@@ -3,10 +3,11 @@ import info from '../data/info'
 import { useLang } from '../i18n/useLang'
 import LangSwitch from './LangSwitch'
 
+// Το «Μενού» ανοίγει τη δική του σελίδα (/menu/), τα υπόλοιπα είναι ενότητες της αρχικής
 const links = [
   { id: 'about', key: 'nav.about' },
   { id: 'gallery', key: 'nav.gallery' },
-  { id: 'menu', key: 'nav.menu' },
+  { id: 'menu', key: 'nav.menu', page: true },
   { id: 'location', key: 'nav.location' },
   { id: 'contact', key: 'nav.contact' },
 ]
@@ -14,13 +15,18 @@ const links = [
 const sectionIds = ['about', 'gallery', 'menu', 'reviews', 'location', 'faq', 'contact']
 const parentOf = { reviews: 'menu', faq: 'location' }
 
-export default function Navbar() {
-  const { t } = useLang()
+// page: 'home' (αρχική) ή 'menu' (σελίδα μενού: σταθερό σκούρο φόντο, links προς την αρχική)
+export default function Navbar({ page = 'home' }) {
+  const { t, lang } = useLang()
+  const home = lang === 'en' ? '/en/' : '/'
+  const isHome = page === 'home'
+  const hrefOf = (l) => (l.page ? `${home}menu/` : isHome ? `#${l.id}` : `${home}#${l.id}`)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState(null)
 
   useEffect(() => {
+    if (!isHome) return
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
 
@@ -42,16 +48,16 @@ export default function Navbar() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [isHome])
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${
-        scrolled || open ? 'bg-harbor shadow-md' : 'bg-transparent'
+        scrolled || open || !isHome ? 'bg-harbor shadow-md' : 'bg-transparent'
       }`}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#top" className="font-head text-xl font-bold">
+        <a href={isHome ? '#top' : home} className="font-head text-xl font-bold">
           {info.name}
         </a>
 
@@ -75,11 +81,11 @@ export default function Navbar() {
           className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-16 flex-col gap-1 bg-harbor px-5 pb-5 shadow-md md:static md:flex md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0 md:shadow-none`}
         >
           {links.map((l) => {
-            const isActive = active === l.id
+            const isActive = isHome ? active === l.id : l.id === page
             return (
               <a
                 key={l.id}
-                href={`#${l.id}`}
+                href={hrefOf(l)}
                 onClick={() => setOpen(false)}
                 aria-current={isActive ? 'true' : undefined}
                 className={`rounded-lg border px-4 py-3 font-medium transition-colors md:rounded-full md:py-1.5 ${

@@ -10,6 +10,8 @@ const { render } = await import(pathToFileURL(r('dist-ssr/entry-server.js')).hre
 const pages = [
   { file: 'dist/index.html', lang: 'el', page: 'home' },
   { file: 'dist/en/index.html', lang: 'en', page: 'home' },
+  { file: 'dist/menu/index.html', lang: 'el', page: 'menu' },
+  { file: 'dist/en/menu/index.html', lang: 'en', page: 'menu' },
   { file: 'dist/privacy/index.html', lang: 'el', page: 'privacy' },
   { file: 'dist/en/privacy/index.html', lang: 'en', page: 'privacy' },
   { file: 'dist/404.html', lang: 'el', page: 'notfound' },

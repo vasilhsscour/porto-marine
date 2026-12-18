@@ -39,7 +39,7 @@ export default function NotFoundPage() {
           <a href={home} className={`${btn} bg-brass text-white hover:bg-[#9d7a2e]`}>
             {t('notFound.home')}
           </a>
-          <a href={`${home}#menu`} className={`${btn} border-2 border-harbor/70 px-6 py-2.5 hover:bg-harbor hover:text-white`}>
+          <a href={`${home}menu/`} className={`${btn} border-2 border-harbor/70 px-6 py-2.5 hover:bg-harbor hover:text-white`}>
             {t('nav.menu')}
           </a>
           {info.phones[0] && (

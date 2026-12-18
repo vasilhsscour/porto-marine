@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import menu from '../data/menu.json'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
@@ -36,17 +36,31 @@ function NoteIcon({ name }) {
   )
 }
 
+// Η κατηγορία από τη διεύθυνση, π.χ. /menu/#thalassina ανοίγει τα «Θαλασσινά».
+// Στο prerender (build) δεν υπάρχει διεύθυνση: ξεκινά από την πρώτη κατηγορία.
+const subscribeHash = (cb) => {
+  window.addEventListener('hashchange', cb)
+  return () => window.removeEventListener('hashchange', cb)
+}
+const getHash = () => window.location.hash.slice(1)
+const noHash = () => ''
+
+// Ολόκληρο το μενού (σελίδα /menu/)
 export default function Menu() {
   const { t, pick, lang } = useLang()
   const cats = menu.categories
-  const [active, setActive] = useState(cats[0].id)
+  const hash = useSyncExternalStore(subscribeHash, getHash, noHash)
+  const [picked, setPicked] = useState(null)
+  const active = picked ?? cats.find((c) => c.id === hash)?.id ?? cats[0].id
   const tabRefs = useRef({})
   const sectionRef = useRef(null)
 
   // Αλλαγή κατηγορίας: η καρτέλα έρχεται σε θέα στη λίστα και, αν έχουμε κατέβει
   // χαμηλά στο μενού, η σελίδα ανεβαίνει στην αρχή του μενού για να φαίνεται η νέα κατηγορία.
   const select = (id) => {
-    setActive(id)
+    setPicked(id)
+    // Η διεύθυνση δείχνει την κατηγορία, για να μπορεί να μοιραστεί (χωρίς να κουνηθεί η σελίδα)
+    window.history.replaceState(null, '', `#${id}`)
     tabRefs.current[id]?.scrollIntoView({ block: 'nearest', inline: 'center' })
     if (sectionRef.current && sectionRef.current.getBoundingClientRect().top < 0) {
       sectionRef.current.scrollIntoView()
@@ -75,8 +89,11 @@ export default function Menu() {
   }
 
   return (
-    <section id="menu" ref={sectionRef} className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <SectionTitle className="mb-6">{t('menu.title')}</SectionTitle>
+    <section id="menu" ref={sectionRef} className="mx-auto max-w-6xl px-5 pt-28 pb-20 md:pt-32 md:pb-28">
+      <SectionTitle className="mb-4" as="h1">
+        {t('menu.title')}
+      </SectionTitle>
+      <p className="mb-6 max-w-prose text-harbor/80">{t('menuPage.intro')}</p>
 
       {/* Οι κατηγορίες μένουν κολλημένες κάτω από το navbar όσο διαβάζετε το μενού */}
       <div className="sticky top-16 z-30 -mx-5 bg-foam/95 backdrop-blur">
