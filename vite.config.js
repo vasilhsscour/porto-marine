@@ -23,13 +23,16 @@ export default defineConfig(({ mode }) => {
     define: { 'import.meta.env.VITE_BUILD_DATE': JSON.stringify(buildDate) },
     plugins: [react(), tailwindcss(), seoPlugin(siteUrl, buildDate)],
     build: {
-      // Σελίδες: / (ελληνικά), /en/ (αγγλικά) και η πολιτική απορρήτου στις δύο γλώσσες
+      // Σελίδες: / (ελληνικά), /en/ (αγγλικά), η πολιτική απορρήτου και η σελίδα 404 στις δύο γλώσσες
       rollupOptions: {
         input: {
           main: r('index.html'),
           en: r('en/index.html'),
           privacy: r('privacy/index.html'),
           'en-privacy': r('en/privacy/index.html'),
+          // Σελίδα 404 (το Netlify τη δείχνει μόνο του για διευθύνσεις που δεν υπάρχουν)
+          notfound: r('404.html'),
+          'en-notfound': r('en/404.html'),
         },
       },
     },

@@ -53,6 +53,20 @@ export default function seoPlugin(siteUrl, buildDate) {
 
   function head(lang, page) {
     const s = seo[lang]
+    // Σελίδα 404: δεν μπαίνει στο Google (noindex), ούτε στο sitemap
+    if (page === 'notfound') {
+      return [
+        `<title>${esc(s.notFoundTitle)}</title>`,
+        `<meta name="robots" content="noindex" />`,
+        `<meta name="theme-color" content="#0b2b3d" />`,
+        `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
+        `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
+        `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
+      ]
+        .map((l) => '    ' + l)
+        .join('\n')
+        .trimStart()
+    }
     const other = lang === 'en' ? 'el' : 'en'
     const url = abs(pathOf(lang, page))
     const isHome = page === 'home'
@@ -244,7 +258,11 @@ ${faqLines('en')}
       handler(html, ctx) {
         const file = ctx.filename || ctx.path || ''
         const lang = /[\\/]en[\\/]/.test(file) ? 'en' : 'el'
-        const page = /[\\/]privacy[\\/]index\.html$/.test(file) ? 'privacy' : 'home'
+        const page = /[\\/]404\.html$/.test(file)
+          ? 'notfound'
+          : /[\\/]privacy[\\/]index\.html$/.test(file)
+            ? 'privacy'
+            : 'home'
         return html.replace('<!--seo-head-->', head(lang, page)).replace('<!--seo-body-->', noscript(lang, page))
       },
     },

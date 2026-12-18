@@ -12,6 +12,8 @@ const pages = [
   { file: 'dist/en/index.html', lang: 'en', page: 'home' },
   { file: 'dist/privacy/index.html', lang: 'el', page: 'privacy' },
   { file: 'dist/en/privacy/index.html', lang: 'en', page: 'privacy' },
+  { file: 'dist/404.html', lang: 'el', page: 'notfound' },
+  { file: 'dist/en/404.html', lang: 'en', page: 'notfound' },
 ]
 
 for (const { file, lang, page } of pages) {

@@ -69,6 +69,10 @@ const translations = {
     'footer.rights': 'Με επιφύλαξη παντός δικαιώματος.',
     'footer.home': 'Αρχική σελίδα',
 
+    'notFound.title': 'Η σελίδα δεν βρέθηκε',
+    'notFound.text': 'Η σελίδα που ψάχνετε δεν υπάρχει ή έχει μετακινηθεί. Από την αρχική θα βρείτε το μενού, το ωράριο και πώς θα έρθετε.',
+    'notFound.home': 'Στην αρχική σελίδα',
+
     'privacy.link': 'Πολιτική απορρήτου',
     'privacy.href': '/privacy/',
   },
@@ -140,6 +144,10 @@ const translations = {
     'footer.findUs': 'Find us',
     'footer.rights': 'All rights reserved.',
     'footer.home': 'Home page',
+
+    'notFound.title': 'Page not found',
+    'notFound.text': 'The page you are looking for does not exist or has moved. On the home page you will find our menu, opening hours and directions.',
+    'notFound.home': 'Go to the home page',
 
     'privacy.link': 'Privacy policy',
     'privacy.href': '/en/privacy/',
