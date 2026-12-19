@@ -31,7 +31,7 @@ const info = {
     },
   ],
   coords: { lat: 37.7540303, lng: 21.3047691 },
-  mapsUrl: 'https://maps.app.goo.gl/WCZciHU7LP6ff4WL7',
+  mapsUrl: 'https://maps.app.goo.gl/PruBgkdv1yaiabcLA',
   // Οδηγίες διαδρομής στο Google Maps (από τις συντεταγμένες)
   get directionsUrl() {
     return `https://www.google.com/maps/dir/?api=1&destination=${this.coords.lat},${this.coords.lng}`
@@ -39,7 +39,7 @@ const info = {
   social: {
     facebook: 'https://www.facebook.com/share/1FcqzQfSbz/',
     instagram: 'https://www.instagram.com/porto_marine__/',
-    google: 'https://share.google/oB9eJ0uvtf0VoX8GO',
+    google: 'https://maps.app.goo.gl/PruBgkdv1yaiabcLA',
     tripadvisor:
       'https://www.tripadvisor.com/Restaurant_Review-g8115427-d10427494-Reviews-Porto_Marine-Palouki_Elis_Region_West_Greece.html',
   },
