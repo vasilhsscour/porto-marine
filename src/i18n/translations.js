@@ -22,7 +22,7 @@ const translations = {
     'hero.goto': 'Φωτογραφία {n} από {total}',
 
     'about.title': 'Καλώς ήρθατε στο Porto Marine',
-    'about.p1': 'Από το 2014, ως οικογενειακή επιχείρηση, στην παραλία του Παλουκιού, μόλις 10 λεπτά από την Αμαλιάδα και δίπλα στην Κουρούτα, έχουμε δημιουργήσει έναν χώρο όπου η ελληνική φιλοξενία συναντά τις γεύσεις της θάλασσας.',
+    'about.p1': 'Από το 2014, ως οικογενειακή επιχείρηση, στην παραλία του Παλουκιού, δίπλα στην Κουρούτα, έχουμε δημιουργήσει έναν χώρο όπου η ελληνική φιλοξενία συναντά τις γεύσεις της θάλασσας. Θα μας βρείτε μόλις 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο.',
     'about.p2': 'Με αγάπη για την καλή κουζίνα και σεβασμό στην ελληνική παράδοση, στο εστιατόριό μας θα βρείτε φρέσκα ψάρια και θαλασσινά, ψητά της ώρας, μακαρονάδες και ριζότο, σαλάτες και αγαπημένα ελληνικά ορεκτικά. Το καλοκαίρι λειτουργούν επίσης το σουβλατζίδικό μας και η παραλία μας, όπου σας περιμένουμε από το πρωί για καφέ δίπλα στο κύμα.',
     'about.p3': 'Ιδιαίτερη σημασία δίνουμε στην ποιότητα και την προέλευση των πρώτων υλών. Συνεργαζόμαστε με τοπικούς ψαράδες του Κόλπου του Χελωνίτη και το ελαιόλαδό μας προέρχεται από δικό μας τοπικό παραγωγό. Έτσι στηρίζουμε την τοπική παραγωγή και φέρνουμε στο τραπέζι σας τη φρεσκάδα της θάλασσάς μας.',
     'about.p4': 'Το Porto Marine είναι ένας χώρος για να χαλαρώσετε και να μοιραστείτε ένα όμορφο τραπέζι με την οικογένεια και τους φίλους σας, με ποιοτικό φαγητό και ζεστή εξυπηρέτηση.',
@@ -107,7 +107,7 @@ const translations = {
     'hero.goto': 'Photo {n} of {total}',
 
     'about.title': 'Welcome to Porto Marine',
-    'about.p1': 'Since 2014, as a family business on the beach of Palouki, just 10 minutes from Amaliada and next to Kourouta, we have created a place where Greek hospitality meets the flavours of the sea.',
+    'about.p1': 'Since 2014, as a family business on the beach of Palouki, next to Kourouta, we have created a place where Greek hospitality meets the flavours of the sea. We are just 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos.',
     'about.p2': 'With a love for good food and respect for Greek tradition, our restaurant serves fresh fish and seafood, grilled dishes, pasta and risotto, salads and favourite Greek starters. In summer our souvlaki grill and our beach are open too, where we welcome you from the morning for coffee by the waves.',
     'about.p3': 'We care about the quality and origin of our ingredients. We work with local fishermen from the Gulf of Chelonitis, and our olive oil comes from our own local producer. This way we support local production and bring the freshness of our sea to your table.',
     'about.p4': 'Porto Marine is a place to relax and share a good table with family and friends, with quality food and warm service.',
