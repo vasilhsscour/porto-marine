@@ -379,7 +379,12 @@
       "el": "Παϊδάκια προβατίνας",
       "en": "Mutton Chops"
      },
-     "price": 28
+     "price": 28,
+     "perKilo": true,
+     "size": {
+      "el": "ανά κιλό",
+      "en": "per kilo"
+     }
     },
     {
      "name": {
