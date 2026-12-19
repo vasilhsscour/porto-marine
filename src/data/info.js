@@ -30,6 +30,7 @@ const info = {
       label: { el: 'Από το Πάσχα (02/05): καθημερινά', en: 'From Easter (2 May): every day' },
     },
   ],
+  foundingYear: '2014', // έτος έναρξης λειτουργίας (οικογενειακή επιχείρηση)
   coords: { lat: 37.7540303, lng: 21.3047691 },
   mapsUrl: 'https://maps.app.goo.gl/PruBgkdv1yaiabcLA',
   // Οδηγίες διαδρομής στο Google Maps (από τις συντεταγμένες)
