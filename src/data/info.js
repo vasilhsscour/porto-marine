@@ -37,7 +37,7 @@ const info = {
     return `https://www.google.com/maps/dir/?api=1&destination=${this.coords.lat},${this.coords.lng}`
   },
   social: {
-    facebook: 'https://www.facebook.com/share/1FcqzQfSbz/',
+    facebook: 'https://www.facebook.com/portomarine2014/',
     instagram: 'https://www.instagram.com/porto_marine__/',
     google: 'https://maps.app.goo.gl/PruBgkdv1yaiabcLA',
     tripadvisor:

@@ -92,6 +92,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       name: info.name,
       url,
       description: s.description,
+      logo: abs('/icon-512.png'),
       image: [
         abs(ogImage),
         abs('/images/porto-marine-garden-sea-view-day-gallery.webp'),
@@ -145,6 +146,8 @@ export default function seoPlugin(siteUrl, buildDate) {
     return [
       `<title>${esc(title)}</title>`,
       `<meta name="description" content="${esc(description)}" />`,
+      // Επιτρέπει στη Google να δείχνει μεγάλη φωτογραφία δίπλα στο αποτέλεσμα
+      `<meta name="robots" content="max-image-preview:large" />`,
       `<link rel="canonical" href="${url}" />`,
       `<link rel="alternate" hreflang="el" href="${abs(pathOf('el', page))}" />`,
       `<link rel="alternate" hreflang="en" href="${abs(pathOf('en', page))}" />`,
@@ -152,6 +155,8 @@ export default function seoPlugin(siteUrl, buildDate) {
       `<meta name="theme-color" content="#0b2b3d" />`,
       `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
       `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
+      // Η Google προτιμά εικονίδιο τουλάχιστον 48x48 (πολλαπλάσιο του 48) για το αποτέλεσμα αναζήτησης
+      `<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />`,
       `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
       `<link rel="manifest" href="/site.webmanifest" />`,
       ...fontPreloads,
