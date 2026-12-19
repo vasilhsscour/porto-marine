@@ -14,7 +14,8 @@ export default function OpenStatus({ className = '' }) {
   const { t, lang } = useLang()
   const raw = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
   const s = raw && JSON.parse(raw)
-  if (!s) return null
+  // Πριν υπολογιστεί η ώρα, κρατάμε τον χώρο της ένδειξης κενό, για να μη «πηδάει» η σελίδα όταν εμφανιστεί
+  if (!s) return <p aria-hidden="true" className={`h-7 ${className} invisible`} />
 
   let text
   if (s.open) text = t('status.open', { time: s.until })

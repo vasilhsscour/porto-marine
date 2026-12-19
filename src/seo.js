@@ -11,7 +11,7 @@ export const areaServed = {
 export const seo = {
   el: {
     locale: 'el_GR',
-    title: 'Porto Marine – Ψαροταβέρνα στο Παλούκι Αμαλιάδας, Ηλεία',
+    title: 'Porto Marine – Ψαροταβέρνα & Εστιατόριο στο Παλούκι Αμαλιάδας',
     description: `Ψαροταβέρνα δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας, κοντά στην Κουρούτα, Πύργο και Γαστούνη. Φρέσκο ψάρι, θαλασσινά, ψητά. Μενού, ωράριο, χάρτης.`,
     tagline: 'Ψαροταβέρνα και εστιατόριο δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας, Ηλεία',
     locality: 'Παλούκι Αμαλιάδας',
@@ -27,7 +27,7 @@ export const seo = {
   },
   en: {
     locale: 'en_US',
-    title: 'Porto Marine – Seafood Taverna by the Sea in Palouki, Ilia',
+    title: 'Porto Marine – Seafood Taverna & Restaurant in Palouki, Amaliada',
     description: `Seafood taverna by the sea in Palouki, Amaliada, near Kourouta beach, Pyrgos and Gastouni (Ilia). Fresh fish, seafood, grills. Menu, hours and map.`,
     tagline: 'Seafood taverna and restaurant by the sea in Palouki, Amaliada, Ilia',
     locality: 'Palouki, Amaliada',
