@@ -21,15 +21,15 @@ const highlights = [
   {
     cat: 'kreatika',
     text: {
-      el: 'Χοιρινή και μοσχαρίσια μπριζόλα, πανσέτα, φιλέτο κοτόπουλο, λουκάνικο, κεμπάπ και μπιφτέκι μόσχου.',
-      en: 'Pork chop, beef steak, pork belly, chicken fillet, sausage, kebab and veal bifteki.',
+      el: 'Αρνίσια παϊδάκια, χοιρινή και μοσχαρίσια μπριζόλα, πανσέτα, φιλέτο κοτόπουλο, κεμπάπ, λουκάνικο και μπιφτέκι.',
+      en: 'Lamb chops, pork chop, beef steak, pork belly, chicken fillet, kebab, sausage and bifteki.',
     },
   },
   {
     cat: 'pasta',
     text: {
-      el: 'Καρμπονάρα, ναπολιτέν, μπολονέζ, πένες με κοτόπουλο και ριζότο μανιταριών, λαχανικών ή κοτόπουλο.',
-      en: 'Carbonara, napoletana, bolognese, penne with chicken, and mushroom, vegetable or chicken risotto.',
+      el: 'Καρμπονάρα, πένες με κοτόπουλο, κοτόπουλο α λα κρεμ με νιόκι, ριζότο μανιταριών ή κοτόπουλο και ψαρονέφρι σοτέ.',
+      en: 'Carbonara, penne with chicken, chicken à la crème with gnocchi, mushroom or chicken risotto and sautéed pork tenderloin.',
     },
   },
 ]

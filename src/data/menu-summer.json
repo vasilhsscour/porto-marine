@@ -1,0 +1,691 @@
+{
+ "categories": [
+  {
+   "id": "salades",
+   "name": {
+    "el": "Σαλάτες",
+    "en": "Salads"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Porto Marine",
+      "en": "Porto Marine"
+     },
+     "price": 9.5,
+     "desc": {
+      "el": "ανάμεικτα σαλατικά, κρουτόν, ντοματίνια, ανθότυρο και dressing γλυκιάς μουστάρδας",
+      "en": "mixed greens, croutons, cherry tomatoes, anthotyro cheese and sweet mustard dressing"
+     }
+    },
+    {
+     "name": {
+      "el": "Caesar's",
+      "en": "Caesar's"
+     },
+     "price": 9.5,
+     "desc": {
+      "el": "ανάμεικτα σαλατικά, κρουτόν, κοτόπουλο, μπέικον, παρμεζάνα και dressing",
+      "en": "mixed greens, croutons, chicken, bacon, parmesan and dressing"
+     }
+    },
+    {
+     "name": {
+      "el": "Ντάκος",
+      "en": "Dakos"
+     },
+     "price": 9,
+     "desc": {
+      "el": "παξιμάδι, ντοματίνια, κρεμμύδι, πιπεριά, κάπαρη, ελιές, φέτα",
+      "en": "barley rusk, cherry tomatoes, onion, pepper, capers, olives, feta"
+     }
+    },
+    {
+     "name": {
+      "el": "Μπουράτα",
+      "en": "Burrata"
+     },
+     "price": 9,
+     "desc": {
+      "el": "ντοματίνια, ελιές, ρόκα, βασιλικός, μοτσαρέλα, ελαιόλαδο",
+      "en": "cherry tomatoes, olives, arugula, basil, mozzarella, olive oil"
+     }
+    },
+    {
+     "name": {
+      "el": "Ελληνική Παραδοσιακή Χωριάτικη",
+      "en": "Traditional Greek Salad"
+     },
+     "price": 9.5,
+     "desc": {
+      "el": "ντομάτα, αγγούρι, κρεμμύδι, πιπεριά πράσινη, πιπεριές τουρσί, κάπαρη, ελιές, φέτα",
+      "en": "tomato, cucumber, onion, green pepper, pickled peppers, capers, olives, feta"
+     }
+    },
+    {
+     "name": {
+      "el": "Παντζάρια",
+      "en": "Beetroot"
+     },
+     "price": 6,
+     "desc": {
+      "el": "μαϊντανός, σκόρδο, ξύδι",
+      "en": "parsley, garlic, vinegar"
+     }
+    },
+    {
+     "name": {
+      "el": "Φρέσκα Χόρτα Εποχής",
+      "en": "Fresh Seasonal Greens"
+     },
+     "price": 5.5
+    }
+   ]
+  },
+  {
+   "id": "orektika",
+   "name": {
+    "el": "Ορεκτικά",
+    "en": "Starters"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Φρέσκες τηγανιτές πατάτες",
+      "en": "Fresh Fried Potatoes"
+     },
+     "price": 4.5
+    },
+    {
+     "name": {
+      "el": "Πλατό τυριών",
+      "en": "Cheese Platter"
+     },
+     "price": 10,
+     "desc": {
+      "el": "κασέρι, γραβιέρα, ζαμπόν, σαλάμι",
+      "en": "kasseri, graviera, ham, salami"
+     }
+    },
+    {
+     "name": {
+      "el": "Φέτα λαδορίγανη",
+      "en": "Feta with Olive Oil & Oregano"
+     },
+     "price": 5
+    },
+    {
+     "name": {
+      "el": "Φέτα ψητή",
+      "en": "Grilled Feta"
+     },
+     "price": 6.5
+    },
+    {
+     "name": {
+      "el": "Σαγανάκι",
+      "en": "Saganaki"
+     },
+     "price": 5
+    },
+    {
+     "name": {
+      "el": "Τυροπιτάκια (4 τεμ)",
+      "en": "Mini Cheese Pies (4 pcs)"
+     },
+     "price": 6,
+     "desc": {
+      "el": "μέλι, σουσάμι",
+      "en": "honey, sesame"
+     }
+    },
+    {
+     "name": {
+      "el": "Φλογέρες (4 τεμ)",
+      "en": "Ham & Cheese Rolls (4 pcs)"
+     },
+     "price": 6,
+     "desc": {
+      "el": "ζαμπόν, τυρί",
+      "en": "ham, cheese"
+     }
+    },
+    {
+     "name": {
+      "el": "Κολοκυθοκεφτέδες με sour cream (4 τεμ)",
+      "en": "Zucchini Fritters with Sour Cream (4 pcs)"
+     },
+     "price": 6
+    },
+    {
+     "name": {
+      "el": "Ψητά λαχανικά",
+      "en": "Grilled Vegetables"
+     },
+     "price": 8,
+     "desc": {
+      "el": "πιπεριές, κολοκύθι, μελιτζάνα, κρεμμύδι",
+      "en": "peppers, zucchini, eggplant, onion"
+     }
+    },
+    {
+     "name": {
+      "el": "Μανιτάρια Πλευρώτους σχάρας",
+      "en": "Grilled Oyster Mushrooms"
+     },
+     "price": 7,
+     "desc": {
+      "el": "βαλσάμικο ή λεμόνι",
+      "en": "balsamic or lemon"
+     }
+    },
+    {
+     "name": {
+      "el": "Γαύρος Μαρινάτος",
+      "en": "Marinated Anchovies"
+     },
+     "price": 7
+    },
+    {
+     "name": {
+      "el": "Χταπόδι ξυδάτο",
+      "en": "Octopus in Vinegar"
+     },
+     "price": 8.5
+    },
+    {
+     "name": {
+      "el": "Ρέγγα",
+      "en": "Smoked Herring"
+     },
+     "price": 4.5
+    },
+    {
+     "name": {
+      "el": "Σκουμπρί",
+      "en": "Mackerel"
+     },
+     "price": 4.5
+    }
+   ]
+  },
+  {
+   "id": "aloifes",
+   "name": {
+    "el": "Αλοιφές",
+    "en": "Dips & Spreads"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Τζατζίκι",
+      "en": "Tzatziki"
+     },
+     "price": 4.5
+    },
+    {
+     "name": {
+      "el": "Τυροκαυτερή",
+      "en": "Spicy Cheese Dip"
+     },
+     "price": 5
+    },
+    {
+     "name": {
+      "el": "Ταραμοσαλάτα",
+      "en": "Taramosalata"
+     },
+     "price": 5
+    },
+    {
+     "name": {
+      "el": "Μελιτζανοσαλάτα",
+      "en": "Eggplant Dip"
+     },
+     "price": 4.5
+    },
+    {
+     "name": {
+      "el": "Σκορδαλιά",
+      "en": "Garlic Dip (Skordalia)"
+     },
+     "price": 5
+    },
+    {
+     "name": {
+      "el": "Φάβα",
+      "en": "Fava"
+     },
+     "price": 5
+    }
+   ]
+  },
+  {
+   "id": "thalassina",
+   "name": {
+    "el": "Θαλασσινά",
+    "en": "Seafood"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Βακαλάος σκορδαλιά",
+      "en": "Cod with Garlic Dip"
+     },
+     "price": 13
+    },
+    {
+     "name": {
+      "el": "Γαύρος τηγανητός",
+      "en": "Fried Anchovies"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Καλαμαράκια τηγανητά",
+      "en": "Fried Calamari"
+     },
+     "price": 10
+    },
+    {
+     "name": {
+      "el": "Γαρίδες τηγανητές",
+      "en": "Fried Shrimp"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Σαρδέλες φιλέτο σχάρας",
+      "en": "Grilled Sardine Fillets"
+     },
+     "price": 10,
+     "desc": {
+      "el": "μαϊντανός, κρεμμύδι",
+      "en": "parsley, onion"
+     }
+    },
+    {
+     "name": {
+      "el": "Χταπόδι ψητό με φάβα",
+      "en": "Grilled Octopus with Fava"
+     },
+     "price": 15
+    },
+    {
+     "name": {
+      "el": "Θράψαλο σχάρας",
+      "en": "Grilled Thrapsalo (Large Squid)"
+     },
+     "price": 12
+    },
+    {
+     "name": {
+      "el": "Γαρίδες ψητές (5 τεμ)",
+      "en": "Grilled Shrimp (5 pcs)"
+     },
+     "price": 12
+    },
+    {
+     "name": {
+      "el": "Γαρίδες σαγανάκι",
+      "en": "Shrimp Saganaki"
+     },
+     "price": 12
+    },
+    {
+     "name": {
+      "el": "Μύδια αχνιστά",
+      "en": "Steamed Mussels"
+     },
+     "price": 10
+    },
+    {
+     "name": {
+      "el": "Γαριδομακαρονάδα",
+      "en": "Shrimp Pasta"
+     },
+     "price": 14
+    },
+    {
+     "name": {
+      "el": "Μακαρονάδα Θαλασσινών",
+      "en": "Seafood Pasta"
+     },
+     "price": 16,
+     "desc": {
+      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, κρόκος Κοζάνης (λευκή)",
+      "en": "mussels, shrimp, calamari, octopus, Kozani saffron (white sauce)"
+     }
+    },
+    {
+     "name": {
+      "el": "Ριζότο Θαλασσινών",
+      "en": "Seafood Risotto"
+     },
+     "price": 15,
+     "desc": {
+      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
+      "en": "mussels, shrimp, calamari, octopus, tomato sauce"
+     }
+    },
+    {
+     "name": {
+      "el": "Κριθαρότο Θαλασσινών",
+      "en": "Seafood Orzotto"
+     },
+     "price": 15,
+     "desc": {
+      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
+      "en": "mussels, shrimp, calamari, octopus, tomato sauce"
+     }
+    },
+    {
+     "name": {
+      "el": "Κριθαρότο Γαρίδας",
+      "en": "Shrimp Orzotto"
+     },
+     "price": 13
+    },
+    {
+     "name": {
+      "el": "Κριθαρότο Μύδια",
+      "en": "Mussel Orzotto"
+     },
+     "price": 11
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "name": {
+    "el": "Πάστα - Ρύζι",
+    "en": "Pasta & Rice"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Καρμπονάρα",
+      "en": "Carbonara"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Ναπολιτέν",
+      "en": "Napoletana"
+     },
+     "price": 6.5
+    },
+    {
+     "name": {
+      "el": "Μπολονέζ",
+      "en": "Bolognese"
+     },
+     "price": 8
+    },
+    {
+     "name": {
+      "el": "Πένες με κοτόπουλο, σάλτσα ντομάτας και λαχανικά",
+      "en": "Penne with Chicken, Tomato Sauce and Vegetables"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Ριζότο Μανιταριών",
+      "en": "Mushroom Risotto"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Ριζότο Λαχανικών",
+      "en": "Vegetable Risotto"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Ριζότο Κοτόπουλο",
+      "en": "Chicken Risotto"
+     },
+     "price": 9.5
+    }
+   ]
+  },
+  {
+   "id": "kreatika",
+   "name": {
+    "el": "Κρεατικά",
+    "en": "Meat"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Χοιρινή Μπριζόλα",
+      "en": "Pork Chop"
+     },
+     "price": 12
+    },
+    {
+     "name": {
+      "el": "Μοσχαρίσια Μπριζόλα",
+      "en": "Beef Steak"
+     },
+     "price": 18
+    },
+    {
+     "name": {
+      "el": "Πανσέτα",
+      "en": "Grilled Pork Belly"
+     },
+     "price": 8.5,
+     "desc": {
+      "el": "ντομάτα, κρεμμύδι, τζατζίκι, πιτόφυλλο",
+      "en": "tomato, onion, tzatziki, pita bread"
+     }
+    },
+    {
+     "name": {
+      "el": "Φιλέτο Κοτόπουλο",
+      "en": "Chicken Fillet"
+     },
+     "price": 9.5
+    },
+    {
+     "name": {
+      "el": "Λουκάνικο",
+      "en": "Sausage"
+     },
+     "price": 8
+    },
+    {
+     "name": {
+      "el": "Κεμπάπ",
+      "en": "Kebab"
+     },
+     "price": 8,
+     "desc": {
+      "el": "ντομάτα, κρεμμύδι, τζατζίκι, πιτόφυλλο",
+      "en": "tomato, onion, tzatziki, pita bread"
+     }
+    },
+    {
+     "name": {
+      "el": "Μπιφτέκι μόσχου",
+      "en": "Veal Patty (Bifteki)"
+     },
+     "price": 11
+    }
+   ]
+  },
+  {
+   "id": "poikilies",
+   "name": {
+    "el": "Ποικιλίες",
+    "en": "Platters"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Ποικιλία Κρεατικών",
+      "en": "Meat Platter"
+     },
+     "price": [
+      25,
+      45
+     ],
+     "desc": {
+      "el": "πανσέτα, λουκάνικο, κεμπάπ, φιλέτο κοτόπουλο, πατάτες, τζατζίκι, πιτόφυλλο",
+      "en": "pork belly, sausage, kebab, chicken fillet, potatoes, tzatziki, pita bread"
+     },
+     "size": {
+      "el": "2 ατόμων / 4 ατόμων",
+      "en": "2 people / 4 people"
+     }
+    },
+    {
+     "name": {
+      "el": "Ποικιλία Ψαρικών τηγανητά",
+      "en": "Fried Seafood Platter"
+     },
+     "price": [
+      25,
+      45
+     ],
+     "desc": {
+      "el": "καλαμάρι, γαύρος, γαρίδες, μικρά ψαράκια, πατάτες, ταραμοσαλάτα",
+      "en": "calamari, anchovies, shrimp, small fish, potatoes, taramosalata"
+     },
+     "size": {
+      "el": "2 ατόμων / 4 ατόμων",
+      "en": "2 people / 4 people"
+     }
+    },
+    {
+     "name": {
+      "el": "Ποικιλία Ψαρικών ψητά",
+      "en": "Grilled Seafood Platter"
+     },
+     "price": 50,
+     "desc": {
+      "el": "σαρδέλα, γαρίδες, θράψαλο, χταπόδι, πατάτες",
+      "en": "sardine, shrimp, thrapsalo squid, octopus, potatoes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "paidiko",
+   "name": {
+    "el": "Παιδικό μενού",
+    "en": "Kids' Menu"
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Κεφτεδάκια με πατάτες",
+      "en": "Meatballs with Fries"
+     },
+     "price": 6.5
+    },
+    {
+     "name": {
+      "el": "Ναπολιτέν",
+      "en": "Napoletana"
+     },
+     "price": 6.5
+    },
+    {
+     "name": {
+      "el": "Μπολονέζ",
+      "en": "Bolognese"
+     },
+     "price": 8
+    },
+    {
+     "name": {
+      "el": "Κοτομπουκιές",
+      "en": "Chicken Nuggets"
+     },
+     "price": 6.5
+    },
+    {
+     "name": {
+      "el": "Ψαροκροκέτες",
+      "en": "Fish Fingers"
+     },
+     "price": 6.5
+    },
+    {
+     "name": {
+      "el": "Μακαρόνια βουτύρου",
+      "en": "Buttered Pasta"
+     },
+     "price": 4
+    },
+    {
+     "name": {
+      "el": "Ρύζι",
+      "en": "Rice"
+     },
+     "price": 4
+    }
+   ]
+  },
+  {
+   "id": "psaria",
+   "name": {
+    "el": "Φρέσκα Ψάρια",
+    "en": "Fresh Fish"
+   },
+   "note": {
+    "el": "Οι τιμές αναφέρονται στο κιλό.",
+    "en": "Prices are per kilo."
+   },
+   "items": [
+    {
+     "name": {
+      "el": "Πρώτα Ψάρια",
+      "en": "Premium Fish"
+     },
+     "price": 70,
+     "desc": {
+      "el": "Συναγρίδα, Φαγκρί, Τσιπούρα, Σφυρίδα, Στήρα, Σαργός, Γλώσσα",
+      "en": "Common dentex, red porgy, sea bream, grouper, stira, white seabream, sole"
+     }
+    },
+    {
+     "name": {
+      "el": "Μπαρμπούνια / Κουτσομούρες",
+      "en": "Red Mullet / Koutsomoures"
+     },
+     "price": 50
+    },
+    {
+     "name": {
+      "el": "Τσιπούρα Ιχθυοτροφείου",
+      "en": "Farmed Sea Bream"
+     },
+     "price": 40
+    },
+    {
+     "name": {
+      "el": "Λαβράκι Ιχθυοτροφείου",
+      "en": "Farmed Sea Bass"
+     },
+     "price": 40
+    },
+    {
+     "name": {
+      "el": "Τηγανιτά Δεύτερα Ψάρια",
+      "en": "Fried Fish (Second Category)"
+     },
+     "price": 30
+    }
+   ]
+  }
+ ]
+}
