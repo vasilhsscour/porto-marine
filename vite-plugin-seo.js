@@ -50,6 +50,12 @@ function menuSchema(lang, url) {
 
 // buildDate: η ημερομηνία του build (ΕΕΕΕ-ΜΜ-ΗΗ). Μπαίνει και ως <lastmod> στο sitemap,
 // ώστε η Google να βλέπει πότε άλλαξε τελευταία φορά η σελίδα.
+// Οι γραμματοσειρές που χρειάζεται η πρώτη οθόνη φορτώνουν αμέσως (preload),
+// για να μην αλλάζει το κείμενο μέγεθος όταν έρθουν. Το Vite βάζει τα τελικά ονόματα αρχείων.
+const fontPreloads = ['literata-greek', 'literata-latin', 'manrope-greek', 'manrope-latin'].map(
+  (f) => `<link rel="preload" href="/src/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`,
+)
+
 export default function seoPlugin(siteUrl, buildDate) {
   const site = siteUrl.replace(/\/+$/, '')
   const abs = (p) => site + p
@@ -61,6 +67,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       return [
         `<title>${esc(s.notFoundTitle)}</title>`,
         `<meta name="robots" content="noindex" />`,
+        ...fontPreloads,
         `<meta name="theme-color" content="#0b2b3d" />`,
         `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
         `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
@@ -147,6 +154,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
       `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
       `<link rel="manifest" href="/site.webmanifest" />`,
+      ...fontPreloads,
       `<meta property="og:type" content="website" />`,
       `<meta property="og:site_name" content="${esc(info.name)}" />`,
       `<meta property="og:title" content="${esc(title)}" />`,

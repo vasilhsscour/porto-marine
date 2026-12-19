@@ -92,7 +92,9 @@ export default function Hero() {
           </span>
         </h1>
         <p className="mb-4 max-w-[32ch] text-lg md:text-xl">{pick(slides[index].caption)}</p>
-        <OpenStatus className="mb-5 bg-harbor/60 text-white backdrop-blur-sm" />
+        <div className="mb-5">
+          <OpenStatus className="bg-harbor/60 text-white backdrop-blur-sm" />
+        </div>
         <a
           href={`${lang === 'en' ? '/en/' : '/'}menu/`}
           className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
