@@ -8,15 +8,26 @@ export default function Hero() {
   const { t, pick, lang } = useLang()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  // Αν έχει αλλάξει έστω μία φορά η φωτογραφία (για να φορτώνεται και η προηγούμενη, που σβήνει σιγά σιγά)
+  const [moved, setMoved] = useState(false)
   const touchX = useRef(null)
   const count = slides.length
 
-  const go = useCallback((i) => setIndex((i + count) % count), [count])
+  const go = useCallback(
+    (i) => {
+      setIndex((i + count) % count)
+      setMoved(true)
+    },
+    [count],
+  )
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (paused || reduce) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % count), 6000)
+    const id = setInterval(() => {
+      setIndex((i) => (i + 1) % count)
+      setMoved(true)
+    }, 6000)
     return () => clearInterval(id)
   }, [paused, count])
 
@@ -54,14 +65,18 @@ export default function Hero() {
             i === index ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <img
-            src={s.src}
-            srcSet={`${s.srcSmall} 960w, ${s.src} 1920w`}
-            sizes="100vw"
-            alt={pick(s.alt)}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            className="size-full object-cover"
-          />
+          {/* Φορτώνονται μόνο η τρέχουσα, η επόμενη και (μετά την πρώτη αλλαγή) η προηγούμενη φωτογραφία,
+              όχι και οι 5 μαζί: η σελίδα ανοίγει πιο γρήγορα */}
+          {(i === index || i === (index + 1) % count || (moved && i === (index - 1 + count) % count)) && (
+            <img
+              src={s.src}
+              srcSet={`${s.srcSmall} 960w, ${s.src} 1920w`}
+              sizes="100vw"
+              alt={pick(s.alt)}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              className="size-full object-cover"
+            />
+          )}
         </figure>
       ))}
 
