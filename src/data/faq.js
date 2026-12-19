@@ -7,10 +7,11 @@ import menu from './menu.json' with { type: 'json' }
 
 const [phone1, phone2] = info.phones
 
-// Εύρος τιμών μιας κατηγορίας του μενού, π.χ. «9,50 € – 16,00 €» (υπολογίζεται από το menu.json)
+// Εύρος τιμών μιας κατηγορίας του μενού, π.χ. «9,50 € – 16,00 €» (υπολογίζεται από το menu.json).
+// Πιάτα με "perKilo": true (π.χ. παϊδάκια ανά κιλό) δεν μετράνε, για να μη φαίνεται η μερίδα ακριβότερη απ' ό,τι είναι.
 function range(id, lang) {
   const cat = menu.categories.find((c) => c.id === id)
-  const prices = cat.items.flatMap((i) => [].concat(i.price ?? []))
+  const prices = cat.items.filter((i) => !i.perKilo).flatMap((i) => [].concat(i.price ?? []))
   const euro = new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', { style: 'currency', currency: 'EUR' })
   return `${euro.format(Math.min(...prices))} – ${euro.format(Math.max(...prices))}`
 }
