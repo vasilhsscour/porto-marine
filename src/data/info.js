@@ -30,6 +30,7 @@ const info = {
       label: { el: 'Από το Πάσχα (02/05): καθημερινά', en: 'From Easter (2 May): every day' },
     },
   ],
+  foundingYear: '2014', // έτος έναρξης λειτουργίας (οικογενειακή επιχείρηση)
   coords: { lat: 37.7540303, lng: 21.3047691 },
   // Το προφίλ μας στο Google Maps (αναζήτηση με το όνομα, ώστε να ανοίγει η επιχείρηση και όχι οδηγίες από κάποιο σημείο)
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Porto%20Marine%2C%20Palouki%2C%20Amaliada',

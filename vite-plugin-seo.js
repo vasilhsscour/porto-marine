@@ -4,6 +4,7 @@ import { periods, upcomingPeriods } from './src/data/schedule.js'
 import faq from './src/data/faq.js'
 import menu from './src/data/menu.json' with { type: 'json' }
 import { seo, ogImage, cuisine, priceRange, areaServed } from './src/seo.js'
+import translations from './src/i18n/translations.js'
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -93,6 +94,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       url,
       description: s.description,
       logo: abs('/icon-512.png'),
+      foundingDate: info.foundingYear,
       image: [
         abs(ogImage),
         abs('/images/porto-marine-garden-sea-view-day-gallery.webp'),
@@ -236,6 +238,8 @@ export default function seoPlugin(siteUrl, buildDate) {
           return `### ${c.name[lang]}${c.note ? ` (${c.note[lang]})` : ''}\n${items}`
         })
         .join('\n\n')
+    const aboutText = (lang) =>
+      ['about.p1', 'about.p2', 'about.p3', 'about.p4'].map((k) => translations[lang][k]).join('\n\n')
     const faqLines = (lang) => faq[lang].map((f) => `**${f.q}**\n${f.a}`).join('\n\n')
     const el = seo.el
     const en = seo.en
@@ -246,6 +250,14 @@ export default function seoPlugin(siteUrl, buildDate) {
 ${el.description}
 
 ${en.description}
+
+## Σχετικά
+
+${aboutText('el')}
+
+## About
+
+${aboutText('en')}
 
 ## Στοιχεία / Details
 

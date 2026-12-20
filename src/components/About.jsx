@@ -11,9 +11,13 @@ export default function About() {
     >
       <div>
         <SectionTitle className="mb-6">{t('about.title')}</SectionTitle>
-        {/* TODO: αντικατέστησε τα κείμενα στο src/i18n/translations.js (about.p1, about.p2) */}
-        <p className="mb-4 max-w-prose">{t('about.p1')}</p>
-        <p className="max-w-prose">{t('about.p2')}</p>
+        {/* Τα κείμενα είναι στο src/i18n/translations.js (about.p1 – about.p4, about.slogan) */}
+        {['about.p1', 'about.p2', 'about.p3', 'about.p4'].map((k) => (
+          <p key={k} className="mb-4 max-w-prose">
+            {t(k)}
+          </p>
+        ))}
+        <p className="mt-6 max-w-prose font-head text-lg text-brass italic">{t('about.slogan')}</p>
       </div>
 
       <div className="relative">

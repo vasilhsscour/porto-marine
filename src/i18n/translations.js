@@ -21,9 +21,12 @@ const translations = {
     'hero.next': 'Επόμενη φωτογραφία',
     'hero.goto': 'Φωτογραφία {n} από {total}',
 
-    'about.title': 'Φρέσκο ψάρι δίπλα στη θάλασσα, στο Παλούκι',
-    'about.p1': 'Το Porto Marine είναι ψαροταβέρνα και εστιατόριο στο Παλούκι Αμαλιάδας, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας. Στον κατάλογό μας θα βρείτε φρέσκα ψάρια (ανά κιλό), θαλασσινά, ψητά στη σχάρα, μακαρονάδες και ριζότο, σαλάτες και παραδοσιακά ορεκτικά.',
-    'about.p2': 'Δουλεύουμε με τοπικά προϊόντα και με ελαιόλαδο από δικό μας τοπικό παραγωγό. Σας περιμένουμε για μεσημεριανό ή βραδινό δίπλα στη θάλασσα. Το ωράριό μας είναι εποχικό: δείτε το παρακάτω.',
+    'about.title': 'Καλώς ήρθατε στο Porto Marine',
+    'about.p1': 'Από το 2014, ως οικογενειακή επιχείρηση, στην παραλία του Παλουκιού, δίπλα στην Κουρούτα, έχουμε δημιουργήσει έναν χώρο όπου η ελληνική φιλοξενία συναντά τις γεύσεις της θάλασσας. Θα μας βρείτε μόλις 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο.',
+    'about.p2': 'Με αγάπη για την καλή κουζίνα και σεβασμό στην ελληνική παράδοση, στο εστιατόριό μας θα βρείτε φρέσκα ψάρια και θαλασσινά, ψητά της ώρας, μακαρονάδες και ριζότο, σαλάτες και αγαπημένα ελληνικά ορεκτικά. Το καλοκαίρι λειτουργούν επίσης το σουβλατζίδικό μας και η παραλία μας, όπου σας περιμένουμε από το πρωί για καφέ δίπλα στο κύμα.',
+    'about.p3': 'Ιδιαίτερη σημασία δίνουμε στην ποιότητα και την προέλευση των πρώτων υλών. Συνεργαζόμαστε με τοπικούς ψαράδες του Κόλπου του Χελωνίτη και το ελαιόλαδό μας προέρχεται από δικό μας τοπικό παραγωγό. Έτσι στηρίζουμε την τοπική παραγωγή και φέρνουμε στο τραπέζι σας τη φρεσκάδα της θάλασσάς μας.',
+    'about.p4': 'Το Porto Marine είναι ένας χώρος για να χαλαρώσετε και να μοιραστείτε ένα όμορφο τραπέζι με την οικογένεια και τους φίλους σας, με ποιοτικό φαγητό και ζεστή εξυπηρέτηση.',
+    'about.slogan': 'Porto Marine – Εκεί που η γεύση συναντά τη θάλασσα!',
     'about.imgAlt': 'Τραπέζια με λευκές καρέκλες και μπλε τραπεζομάντηλα στον κήπο του Porto Marine το βράδυ',
 
     'gallery.title': 'Τα πιάτα και ο χώρος μας',
@@ -103,9 +106,12 @@ const translations = {
     'hero.next': 'Next photo',
     'hero.goto': 'Photo {n} of {total}',
 
-    'about.title': 'Fresh fish by the sea, in Palouki',
-    'about.p1': 'Porto Marine is a seafood taverna and restaurant in Palouki, Amaliada, right by the sea and close to Kourouta beach. Our menu includes fresh fish (priced per kilo), seafood, grilled dishes, pasta and risotto, salads and traditional starters.',
-    'about.p2': 'We work with local products and olive oil from our own local producer. Join us for lunch or dinner by the sea. Our opening hours are seasonal: see them below.',
+    'about.title': 'Welcome to Porto Marine',
+    'about.p1': 'Since 2014, as a family business on the beach of Palouki, next to Kourouta, we have created a place where Greek hospitality meets the flavours of the sea. We are just 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos.',
+    'about.p2': 'With a love for good food and respect for Greek tradition, our restaurant serves fresh fish and seafood, grilled dishes, pasta and risotto, salads and favourite Greek starters. In summer our souvlaki grill and our beach are open too, where we welcome you from the morning for coffee by the waves.',
+    'about.p3': 'We care about the quality and origin of our ingredients. We work with local fishermen from the Gulf of Chelonitis, and our olive oil comes from our own local producer. This way we support local production and bring the freshness of our sea to your table.',
+    'about.p4': 'Porto Marine is a place to relax and share a good table with family and friends, with quality food and warm service.',
+    'about.slogan': 'Porto Marine – Where flavour meets the sea!',
     'about.imgAlt': 'Tables with white chairs and blue tablecloths in the Porto Marine garden at night',
 
     'gallery.title': 'Our dishes and our place',
