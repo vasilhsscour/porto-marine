@@ -31,13 +31,13 @@ export default function NotFoundPage({ onSwitchLang }) {
       </header>
 
       <main className="mx-auto max-w-3xl px-5 py-20 text-center md:py-28">
-        <p className="font-head text-7xl font-bold text-brass md:text-8xl">404</p>
+        <p className="font-head text-7xl font-bold text-brass-deep md:text-8xl">404</p>
         <h1 className="mt-4 font-head text-3xl font-bold md:text-4xl">{t('notFound.title')}</h1>
         <span aria-hidden="true" className="mx-auto mt-4 mb-6 block h-0.5 w-14 bg-brass" />
         <p className="mx-auto mb-10 max-w-prose text-harbor/80">{t('notFound.text')}</p>
 
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={home} className={`${btn} bg-brass text-white hover:bg-[#9d7a2e]`}>
+          <a href={home} className={`${btn} bg-brass-deep text-white hover:bg-[#6e521a]`}>
             {t('notFound.home')}
           </a>
           <a href={`${home}menu/`} className={`${btn} border-2 border-harbor/70 px-6 py-2.5 hover:bg-harbor hover:text-white`}>

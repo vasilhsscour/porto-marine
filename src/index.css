@@ -42,6 +42,7 @@
   --color-seaglass: #5fa8a0; /* θαλασσί */
   --color-sand: #d9c9a3;     /* άμμος */
   --color-brass: #b8903a;    /* ορείχαλκος, ο μοναδικός τόνος έμφασης */
+  --color-brass-deep: #876620; /* σκούρος ορείχαλκος για κουμπιά και κείμενο σε ανοιχτό φόντο (αντίθεση ≥ 4,5:1) */
   --font-head: 'Literata', Georgia, serif;
   --font-body: 'Manrope', system-ui, sans-serif;
 }

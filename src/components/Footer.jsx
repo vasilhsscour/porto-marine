@@ -10,7 +10,8 @@ const socials = [
   { name: 'google', label: 'Google', href: info.social.google },
 ].filter((s) => s.href) // όσα links είναι κενά δεν εμφανίζονται
 
-const linkClass = 'underline underline-offset-4 hover:text-sand'
+// inline-block + py-1: μεγαλύτερη περιοχή για το δάχτυλο στο κινητό
+const linkClass = 'inline-block py-1 underline underline-offset-4 hover:text-sand'
 
 export default function Footer() {
   const { t, lang } = useLang()
@@ -31,7 +32,7 @@ export default function Footer() {
         <div>
           <h2 className="mb-3 font-bold text-white">{t('footer.hours')}</h2>
           <Hours timeClassName="text-white" limit={1} />
-          <a href={`${lang === 'en' ? '/en/' : '/'}#location`} className={`mt-2 inline-block text-sm ${linkClass}`}>
+          <a href={`${lang === 'en' ? '/en/' : '/'}#location`} className={`mt-1 text-sm ${linkClass}`}>
             {t('footer.allHours')}
           </a>
         </div>
@@ -42,7 +43,7 @@ export default function Footer() {
             <ul className="space-y-1">
               {info.phones.map((p) => (
                 <li key={p}>
-                  <a href={`tel:${p.replace(/\s/g, '')}`} className={linkClass}>
+                  <a href={`tel:${p.replace(/\s/g, '')}`} className={`${linkClass} whitespace-nowrap`}>
                     {p}
                   </a>
                 </li>
@@ -82,7 +83,7 @@ export default function Footer() {
       <p className="border-t border-white/15 px-5 py-5 text-center text-sm text-white/60">
         © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {info.name}. {t('footer.rights')}
         <span aria-hidden="true"> · </span>
-        <a href={t('privacy.href')} className="underline underline-offset-4 hover:text-sand">
+        <a href={t('privacy.href')} className="inline-block py-1 underline underline-offset-4 hover:text-sand">
           {t('privacy.link')}
         </a>
       </p>

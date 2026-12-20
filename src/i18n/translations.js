@@ -64,6 +64,7 @@ const translations = {
     'reviews.google': 'Κριτικές στο Google',
     'reviews.write': 'Διαβάστε ή γράψτε κριτική',
 
+    'mobile.label': 'Γρήγορη επικοινωνία',
     'mobile.call': 'Κλήση',
     'mobile.directions': 'Οδηγίες',
     'footer.allHours': 'Όλο το ωράριο',
@@ -149,6 +150,7 @@ const translations = {
     'reviews.google': 'Reviews on Google',
     'reviews.write': 'Read or write a review',
 
+    'mobile.label': 'Quick contact',
     'mobile.call': 'Call',
     'mobile.directions': 'Directions',
     'footer.allHours': 'Full opening hours',

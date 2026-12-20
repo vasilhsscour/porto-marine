@@ -95,6 +95,8 @@ export default function seoPlugin(siteUrl, buildDate) {
       description: s.description,
       logo: abs('/icon-512.png'),
       foundingDate: info.foundingYear,
+      // Κρατήσεις γίνονται τηλεφωνικά
+      acceptsReservations: true,
       image: [
         abs(ogImage),
         abs('/images/porto-marine-garden-sea-view-day-gallery.webp'),

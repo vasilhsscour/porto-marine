@@ -25,6 +25,14 @@ export default function Navbar({ page = 'home' }) {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState(null)
 
+  // Το μενού του κινητού κλείνει και με το πλήκτρο Esc
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
   useEffect(() => {
     if (!isHome) return
     const onScroll = () => {
@@ -99,7 +107,7 @@ export default function Navbar({ page = 'home' }) {
           {info.phones[0] && (
             <a
               href={`tel:${info.phones[0].replace(/\s/g, '')}`}
-              className="mt-2 rounded-full bg-brass px-4 py-2.5 text-center font-medium text-white transition-colors hover:bg-[#9d7a2e] md:mt-0 md:ml-2 md:py-2"
+              className="mt-2 rounded-full bg-brass-deep px-4 py-2.5 text-center font-medium text-white transition-colors hover:bg-[#6e521a] md:mt-0 md:ml-2 md:py-2"
             >
               {t('nav.call')}
             </a>

@@ -44,7 +44,7 @@ export default function MenuHighlights() {
               className="group flex h-full flex-col rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 transition-shadow hover:shadow-lg"
             >
               {c.eyebrow && (
-                <span className="mb-2 text-xs font-bold tracking-wider text-brass uppercase">{c.eyebrow}</span>
+                <span className="mb-2 text-xs font-bold tracking-wider text-brass-deep uppercase">{c.eyebrow}</span>
               )}
               <h3 className="mb-2 font-head text-xl font-bold">{c.title}</h3>
               {c.text && <p className="mb-4 text-sm text-harbor/75">{c.text}</p>}
@@ -60,7 +60,7 @@ export default function MenuHighlights() {
       <div className="mt-10 text-center">
         <a
           href={menuHref}
-          className="inline-block rounded-full bg-brass px-8 py-3.5 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
+          className="inline-block rounded-full bg-brass-deep px-8 py-3.5 font-bold text-white transition-colors hover:bg-[#6e521a]"
         >
           {t('highlights.all')}
         </a>
