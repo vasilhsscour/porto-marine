@@ -31,7 +31,8 @@ const info = {
     },
   ],
   coords: { lat: 37.7540303, lng: 21.3047691 },
-  mapsUrl: 'https://maps.app.goo.gl/PruBgkdv1yaiabcLA',
+  // Το προφίλ μας στο Google Maps (αναζήτηση με το όνομα, ώστε να ανοίγει η επιχείρηση και όχι οδηγίες από κάποιο σημείο)
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Porto%20Marine%2C%20Palouki%2C%20Amaliada',
   // Οδηγίες διαδρομής στο Google Maps (από τις συντεταγμένες)
   get directionsUrl() {
     return `https://www.google.com/maps/dir/?api=1&destination=${this.coords.lat},${this.coords.lng}`
@@ -39,7 +40,7 @@ const info = {
   social: {
     facebook: 'https://www.facebook.com/portomarine2014/',
     instagram: 'https://www.instagram.com/porto_marine__/',
-    google: 'https://maps.app.goo.gl/PruBgkdv1yaiabcLA',
+    google: 'https://www.google.com/maps/search/?api=1&query=Porto%20Marine%2C%20Palouki%2C%20Amaliada',
     tripadvisor:
       'https://www.tripadvisor.com/Restaurant_Review-g8115427-d10427494-Reviews-Porto_Marine-Palouki_Elis_Region_West_Greece.html',
   },
