@@ -21,7 +21,7 @@ export default function Reviews() {
           <SectionTitle className="mb-5">{t('reviews.title')}</SectionTitle>
           <p className="max-w-prose text-white/80">{t('reviews.text')}</p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:max-w-md lg:justify-self-end">
           {sources.map((s) => (
             <li key={s.name}>
               <a

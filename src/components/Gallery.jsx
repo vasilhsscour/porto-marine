@@ -38,14 +38,14 @@ export default function Gallery() {
               onClick={() => setActive(i)}
               aria-label={t('gallery.zoom', { alt: pick(p.alt) })}
               className={`overflow-hidden rounded-xl bg-harbor/10 shadow-md ${
-                i === 0 ? 'aspect-square md:col-span-2 md:row-span-2 md:aspect-auto' : 'aspect-square'
+                i === 0 ? 'col-span-2 aspect-3/2 md:row-span-2 md:aspect-auto' : 'aspect-square'
               }`}
             >
               <img
                 src={i === 0 ? p.src : p.thumb}
-                // Μικρότερη έκδοση (480px) για κινητά: λιγότερα δεδομένα, ίδια ποιότητα στην οθόνη
-                srcSet={`${p.thumb.replace('-thumb.webp', '-480.webp')} 480w, ${p.thumb} 900w${i === 0 ? `, ${p.src} 1600w` : ''}`}
-                sizes={i === 0 ? '(min-width: 768px) 740px, 50vw' : '(min-width: 768px) 360px, 50vw'}
+                // Μικρότερη έκδοση (small, 480px) για κινητά, αν υπάρχει: λιγότερα δεδομένα, ίδια ποιότητα στην οθόνη
+                srcSet={[p.small && `${p.small} 480w`, `${p.thumb} 900w`, i === 0 && `${p.src} 1600w`].filter(Boolean).join(', ')}
+                sizes={i === 0 ? '(min-width: 768px) 740px, 100vw' : '(min-width: 768px) 360px, 50vw'}
                 alt={pick(p.alt)}
                 loading="lazy"
                 className="size-full object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none"
