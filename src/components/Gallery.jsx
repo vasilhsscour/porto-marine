@@ -3,6 +3,16 @@ import photos from '../data/gallery'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
 
+// Πλακίδια της γκαλερί: η πρώτη φωτογραφία είναι μεγάλη (όλο το πλάτος στο κινητό, 2×2 στον υπολογιστή).
+// Η τελευταία απλώνεται όσο χρειάζεται για να μη μείνει κενό στην τελευταία σειρά, όσες φωτογραφίες κι αν υπάρχουν.
+function tileClass(i, n) {
+  if (i === 0) return 'col-span-2 aspect-3/2 md:row-span-2 md:aspect-auto'
+  if (i !== n - 1) return 'aspect-square'
+  const mobile = (n - 1) % 2 === 1 ? 'col-span-2 aspect-2/1' : 'aspect-square'
+  const desktop = { 1: 'md:col-span-3 md:aspect-3/1', 2: 'md:col-span-2 md:aspect-2/1' }[(n - 3) % 3]
+  return `${mobile} ${desktop ?? 'md:col-span-1 md:aspect-square'}`
+}
+
 export default function Gallery() {
   const { t, pick } = useLang()
   const [active, setActive] = useState(null)
@@ -32,26 +42,27 @@ export default function Gallery() {
         <SectionTitle>{t('gallery.title')}</SectionTitle>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {photos.map((p, i) => (
-            <button
-              key={p.src}
-              onClick={() => setActive(i)}
-              aria-label={t('gallery.zoom', { alt: pick(p.alt) })}
-              className={`overflow-hidden rounded-xl bg-harbor/10 shadow-md ${
-                i === 0 ? 'col-span-2 aspect-3/2 md:row-span-2 md:aspect-auto' : 'aspect-square'
-              }`}
-            >
-              <img
-                src={i === 0 ? p.src : p.thumb}
-                // Μικρότερη έκδοση (small, 480px) για κινητά, αν υπάρχει: λιγότερα δεδομένα, ίδια ποιότητα στην οθόνη
-                srcSet={[p.small && `${p.small} 480w`, `${p.thumb} 900w`, i === 0 && `${p.src} 1600w`].filter(Boolean).join(', ')}
-                sizes={i === 0 ? '(min-width: 768px) 740px, 100vw' : '(min-width: 768px) 360px, 50vw'}
-                alt={pick(p.alt)}
-                loading="lazy"
-                className="size-full object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none"
-              />
-            </button>
-          ))}
+          {photos.map((p, i) => {
+            const hero = i === 0
+            return (
+              <button
+                key={p.src}
+                onClick={() => setActive(i)}
+                aria-label={t('gallery.zoom', { alt: pick(p.alt) })}
+                className={`overflow-hidden rounded-xl bg-harbor/10 shadow-md ${tileClass(i, count)}`}
+              >
+                <img
+                  src={hero ? p.src : p.thumb}
+                  // Μικρότερη έκδοση (small, 480px) για κινητά, αν υπάρχει: λιγότερα δεδομένα, ίδια ποιότητα στην οθόνη
+                  srcSet={[p.small && `${p.small} 480w`, `${p.thumb} 900w`, hero && `${p.src} 1600w`].filter(Boolean).join(', ')}
+                  sizes={hero ? '(min-width: 768px) 740px, calc(100vw - 2.5rem)' : '(min-width: 768px) 360px, 50vw'}
+                  alt={pick(p.alt)}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none"
+                />
+              </button>
+            )
+          })}
         </div>
       </div>
 
