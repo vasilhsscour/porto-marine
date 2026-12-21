@@ -130,7 +130,7 @@ export default function Menu() {
           className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l from-foam to-transparent md:hidden"
         />
       </div>
-      <p className="mt-1 text-xs text-harbor/60 md:hidden">{t('menu.scrollHint')} →</p>
+      <p className="mt-1 text-xs text-harbor/75 md:hidden">{t('menu.scrollHint')} →</p>
 
       {/* Όλες οι κατηγορίες υπάρχουν στη σελίδα (για Google και AI). Φαίνεται μόνο η επιλεγμένη. */}
       {cats.map((c) => (
@@ -142,14 +142,14 @@ export default function Menu() {
           hidden={c.id !== active}
           className="mt-6 rounded-md border-t-4 border-brass bg-paper p-6 shadow-md ring-1 ring-harbor/10 md:p-10"
         >
-          <h3 className="sr-only">{pick(c.name)}</h3>
+          <h2 className="sr-only">{pick(c.name)}</h2>
           {c.note && <p className="mb-6 text-sm text-harbor/70 italic">{pick(c.note)}</p>}
 
           <ul className="grid gap-x-14 gap-y-6 md:grid-cols-2">
             {c.items.map((item) => (
               <li key={item.name.el}>
                 <div className="flex items-baseline gap-2">
-                  <h4 className="font-medium">{pick(item.name)}</h4>
+                  <h3 className="font-medium">{pick(item.name)}</h3>
                   <span
                     aria-hidden="true"
                     className="-translate-y-0.5 flex-1 border-b border-dotted border-harbor/30"
@@ -174,7 +174,7 @@ export default function Menu() {
               <NoteIcon name={n.icon} />
             </span>
             <div>
-              <h3 className="mb-1 font-head font-bold">{t(n.title)}</h3>
+              <h2 className="mb-1 font-head font-bold">{t(n.title)}</h2>
               <p className="text-sm text-harbor/80">{t(n.text)}</p>
             </div>
           </div>

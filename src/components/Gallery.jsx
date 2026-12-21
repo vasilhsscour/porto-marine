@@ -43,6 +43,9 @@ export default function Gallery() {
             >
               <img
                 src={i === 0 ? p.src : p.thumb}
+                // Μικρότερη έκδοση (480px) για κινητά: λιγότερα δεδομένα, ίδια ποιότητα στην οθόνη
+                srcSet={`${p.thumb.replace('-thumb.webp', '-480.webp')} 480w, ${p.thumb} 900w${i === 0 ? `, ${p.src} 1600w` : ''}`}
+                sizes={i === 0 ? '(min-width: 768px) 740px, 50vw' : '(min-width: 768px) 360px, 50vw'}
                 alt={pick(p.alt)}
                 loading="lazy"
                 className="size-full object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none"

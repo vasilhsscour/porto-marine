@@ -1,2 +1,17 @@
 /site.webmanifest
   Content-Type: application/manifest+json
+
+# Ασφάλεια: βασικά headers για όλες τις σελίδες
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+
+# Αρχεία του build (js, css, γραμματοσειρές) έχουν hash στο όνομα: αποθηκεύονται στον browser για 1 χρόνο
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Φωτογραφίες: 1 μέρα, και μετά ανανεώνονται στο παρασκήνιο για έως 1 εβδομάδα
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

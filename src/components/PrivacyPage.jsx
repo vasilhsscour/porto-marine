@@ -4,7 +4,7 @@ import { useLang } from '../i18n/useLang'
 import Footer from './Footer'
 import LangSwitch from './LangSwitch'
 
-const linkClass = 'underline underline-offset-4 hover:text-brass'
+const linkClass = 'underline underline-offset-4 hover:text-brass-deep'
 
 export default function PrivacyPage() {
   const { lang, t } = useLang()
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
 
         <a
           href={home}
-          className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
+          className="inline-block rounded-full bg-brass-deep px-6 py-3 font-bold text-white transition-colors hover:bg-[#6e521a]"
         >
           ← {t('footer.home')}
         </a>

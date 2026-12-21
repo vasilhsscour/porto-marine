@@ -97,7 +97,7 @@ export default function Hero() {
         </div>
         <a
           href={`${lang === 'en' ? '/en/' : '/'}menu/`}
-          className="inline-block rounded-full bg-brass px-6 py-3 font-bold text-white transition-colors hover:bg-[#9d7a2e]"
+          className="inline-block rounded-full bg-brass-deep px-6 py-3 font-bold text-white transition-colors hover:bg-[#6e521a]"
         >
           {t('hero.cta')}
         </a>

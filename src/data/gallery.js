@@ -1,4 +1,5 @@
 // src: 1600px (μεγέθυνση/lightbox), thumb: 900px (grid). Στο public/images/
+// Για κάθε thumb υπάρχει και έκδοση 480px με κατάληξη -480.webp αντί για -thumb.webp (για κινητά).
 const photos = [
   {
     src: '/images/porto-marine-risotto-mussels-shrimp.webp',

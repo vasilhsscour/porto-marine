@@ -17,7 +17,7 @@ export default function About() {
             {t(k)}
           </p>
         ))}
-        <p className="mt-6 max-w-prose font-head text-lg text-brass italic">{t('about.slogan')}</p>
+        <p className="mt-6 max-w-prose font-head text-lg text-brass-deep italic">{t('about.slogan')}</p>
       </div>
 
       <div className="relative">
@@ -27,6 +27,8 @@ export default function About() {
         />
         <img
           src="/images/porto-marine-outdoor-dining-white-chairs.webp"
+          srcSet="/images/porto-marine-outdoor-dining-white-chairs-600.webp 600w, /images/porto-marine-outdoor-dining-white-chairs.webp 1200w"
+          sizes="(min-width: 768px) 540px, 100vw"
           alt={t('about.imgAlt')}
           loading="lazy"
           className="relative aspect-4/3 w-full rounded-2xl bg-harbor/10 object-cover shadow-xl"
