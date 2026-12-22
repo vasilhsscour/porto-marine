@@ -33,6 +33,9 @@ const translations = {
     'gallery.zoom': 'Μεγέθυνση: {alt}',
     'gallery.dialog': 'Προβολή φωτογραφίας',
     'gallery.close': 'Κλείσιμο',
+    'gallery.videoTitle': 'Από την κουζίνα στο τραπέζι',
+    'gallery.videoText': 'Η ποικιλία μας ετοιμάζεται στην κουζίνα και φτάνει ζεστή στο τραπέζι σας, κάτω από την καλαμωτή, με θέα τη θάλασσα.',
+    'gallery.videoLabel': 'Βίντεο: ο σερβιτόρος φέρνει ποικιλία ψαριών από την κουζίνα σε τραπέζι δίπλα στη θάλασσα',
 
     'menu.title': 'Μενού – ψάρια, θαλασσινά και ψητά',
     'menuPage.intro': 'Φρέσκα ψάρια, θαλασσινά, ψητά, ζυμαρικά και ριζότο, σαλάτες και παραδοσιακά ορεκτικά, δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας.',
@@ -119,6 +122,9 @@ const translations = {
     'gallery.zoom': 'Enlarge: {alt}',
     'gallery.dialog': 'Photo viewer',
     'gallery.close': 'Close',
+    'gallery.videoTitle': 'From our kitchen to your table',
+    'gallery.videoText': 'Our platter is prepared in our kitchen and arrives hot at your table, under the reed shade, looking out over the sea.',
+    'gallery.videoLabel': 'Video: a waiter carries a fish platter from the kitchen to a table by the sea',
 
     'menu.title': 'Menu – fish, seafood and grills',
     'menuPage.intro': 'Fresh fish, seafood, grills, pasta and risotto, salads and traditional starters, by the sea in Palouki, Amaliada.',

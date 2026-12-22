@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import photos from '../data/gallery'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
+import GalleryVideo from './GalleryVideo'
 
 // Πλακίδια της γκαλερί: η πρώτη φωτογραφία είναι μεγάλη (όλο το πλάτος στο κινητό, 2×2 στον υπολογιστή).
 // Η τελευταία απλώνεται όσο χρειάζεται για να μη μείνει κενό στην τελευταία σειρά, όσες φωτογραφίες κι αν υπάρχουν.
@@ -64,6 +65,8 @@ export default function Gallery() {
             )
           })}
         </div>
+
+        <GalleryVideo />
       </div>
 
       {active !== null && (

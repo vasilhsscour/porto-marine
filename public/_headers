@@ -15,3 +15,7 @@
 # Φωτογραφίες: 1 μέρα, και μετά ανανεώνονται στο παρασκήνιο για έως 1 εβδομάδα
 /images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Βίντεο: όπως οι φωτογραφίες
+/videos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
