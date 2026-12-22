@@ -40,11 +40,19 @@ const faq = {
     },
     {
       q: 'Έρχομαι από το Κατάκολο ή την Αρχαία Ολυμπία. Πόσο απέχετε;',
-      a: 'Από το λιμάνι του Κατακόλου είμαστε περίπου 40 λεπτά με το αυτοκίνητο ή ταξί, και από την Αρχαία Ολυμπία περίπου 50 λεπτά. Είμαστε δίπλα στην παραλία της Κουρούτας, οπότε μπορείτε να συνδυάσετε θάλασσα και φαγητό με θέα το κύμα.',
+      a: 'Είμαστε 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο. Από το λιμάνι του Κατακόλου είμαστε περίπου 40 λεπτά με το αυτοκίνητο ή ταξί, και από την Αρχαία Ολυμπία περίπου 50 λεπτά. Είμαστε δίπλα στην παραλία της Κουρούτας, οπότε μπορείτε να συνδυάσετε θάλασσα και φαγητό με θέα το κύμα.',
     },
     {
       q: 'Έχετε beach bar και καφέ στην παραλία;',
-      a: 'Ναι. Το καλοκαίρι λειτουργεί η παραλία μας, όπου σας περιμένουμε από το πρωί για καφέ και δροσιστικά δίπλα στο κύμα, καθώς και το σουβλατζίδικό μας. Το εστιατόριο είναι ανοιχτό και τον χειμώνα, σύμφωνα με το ωράριο.',
+      a: 'Ναι. Το καλοκαίρι λειτουργεί η παραλία μας, με ξαπλώστρες και ομπρέλες, όπου σας περιμένουμε από το πρωί για καφέ και δροσιστικά δίπλα στο κύμα, καθώς και το σουβλατζίδικό μας. Το εστιατόριο είναι ανοιχτό και τον χειμώνα, σύμφωνα με το ωράριο.',
+    },
+    {
+      q: 'Υπάρχει πάρκινγκ;',
+      a: 'Ναι, υπάρχει χώρος στάθμευσης για τους πελάτες μας.',
+    },
+    {
+      q: 'Δέχεστε κάρτες;',
+      a: 'Ναι. Δεχόμαστε χρεωστικές και πιστωτικές κάρτες (Visa, Mastercard κ.ά.) και ανέπαφες πληρωμές, καθώς και μετρητά.',
     },
     {
       q: 'Έχετε παιδικό μενού;',
@@ -79,11 +87,19 @@ const faq = {
     },
     {
       q: 'I’m visiting from Katakolo port or Ancient Olympia. How far are you?',
-      a: 'We are about 40 minutes by car or taxi from Katakolo cruise port and about 50 minutes from Ancient Olympia. We are right next to Kourouta beach, so you can combine a swim with a seafood lunch by the sea.',
+      a: 'We are 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos, about 40 minutes by car or taxi from Katakolo cruise port and about 50 minutes from Ancient Olympia. We are right next to Kourouta beach, so you can combine a swim with a seafood lunch by the sea.',
     },
     {
       q: 'Do you have a beach bar and coffee on the beach?',
-      a: 'Yes. In summer our beach is open, where we serve coffee and refreshments from the morning, right by the waves, and our souvlaki grill is open too. The fish taverna itself is also open in winter, according to our opening hours.',
+      a: 'Yes. In summer our beach is open, with sunbeds and umbrellas, where we serve coffee and refreshments from the morning, right by the waves, and our souvlaki grill is open too. The fish taverna itself is also open in winter, according to our opening hours.',
+    },
+    {
+      q: 'Is there parking?',
+      a: 'Yes, there is parking for our guests.',
+    },
+    {
+      q: 'Do you accept cards?',
+      a: 'Yes. We accept debit and credit cards (Visa, Mastercard and others) and contactless payments, as well as cash.',
     },
     {
       q: 'Do you have a kids’ menu?',
