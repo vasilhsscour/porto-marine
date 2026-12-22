@@ -26,10 +26,10 @@ const photos = [
     alt: { el: 'Κριθαρότο θαλασσινών με γαρίδες και μύδια', en: 'Seafood orzo with prawns and mussels' },
   },
   {
-    src: '/images/porto-marine-waiter-cocktails-beach.webp',
-    thumb: '/images/porto-marine-waiter-cocktails-beach-thumb.webp',
-    small: '/images/porto-marine-waiter-cocktails-beach-480.webp',
-    alt: { el: 'Σερβιτόρος του Porto Marine με κοκτέιλ, με θέα την παραλία', en: 'A Porto Marine waiter carrying cocktails, looking out over the beach' },
+    src: '/images/porto-marine-red-mullet-fried.webp',
+    thumb: '/images/porto-marine-red-mullet-fried-thumb.webp',
+    small: '/images/porto-marine-red-mullet-fried-480.webp',
+    alt: { el: 'Τηγανητά μπαρμπούνια', en: 'Fried red mullet' },
   },
   {
     src: '/images/porto-marine-pita-wrap-fries-tzatziki.webp',
