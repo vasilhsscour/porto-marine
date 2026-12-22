@@ -39,6 +39,14 @@ const faq = {
       a: `Ενδεικτικά: σαλάτες ${range('salades', 'el')}, θαλασσινά ${range('thalassina', 'el')}, κρεατικά ${range('kreatika', 'el')}, ζυμαρικά και ριζότο ${range('pasta', 'el')}. Τα φρέσκα ψάρια τιμολογούνται ανά κιλό (${range('psaria', 'el')}). Όλες οι τιμές είναι στη σελίδα του μενού.`,
     },
     {
+      q: 'Έρχομαι από το Κατάκολο ή την Αρχαία Ολυμπία. Πόσο απέχετε;',
+      a: 'Από το λιμάνι του Κατακόλου είμαστε περίπου 40 λεπτά με το αυτοκίνητο ή ταξί, και από την Αρχαία Ολυμπία περίπου 50 λεπτά. Είμαστε δίπλα στην παραλία της Κουρούτας, οπότε μπορείτε να συνδυάσετε θάλασσα και φαγητό με θέα το κύμα.',
+    },
+    {
+      q: 'Έχετε beach bar και καφέ στην παραλία;',
+      a: 'Ναι. Το καλοκαίρι λειτουργεί η παραλία μας, όπου σας περιμένουμε από το πρωί για καφέ και δροσιστικά δίπλα στο κύμα, καθώς και το σουβλατζίδικό μας. Το εστιατόριο είναι ανοιχτό και τον χειμώνα, σύμφωνα με το ωράριο.',
+    },
+    {
       q: 'Έχετε παιδικό μενού;',
       a: `Ναι, έχουμε παιδικό μενού με κεφτεδάκια, κοτομπουκιές, ψαροκροκέτες και μακαρόνια (${range('paidiko', 'el')}).`,
     },
@@ -68,6 +76,14 @@ const faq = {
     {
       q: 'How much does a meal cost?',
       a: `As a guide: salads ${range('salades', 'en')}, seafood ${range('thalassina', 'en')}, meat ${range('kreatika', 'en')}, pasta and risotto ${range('pasta', 'en')}. Fresh fish is priced per kilo (${range('psaria', 'en')}). All prices are on the menu page.`,
+    },
+    {
+      q: 'I’m visiting from Katakolo port or Ancient Olympia. How far are you?',
+      a: 'We are about 40 minutes by car or taxi from Katakolo cruise port and about 50 minutes from Ancient Olympia. We are right next to Kourouta beach, so you can combine a swim with a seafood lunch by the sea.',
+    },
+    {
+      q: 'Do you have a beach bar and coffee on the beach?',
+      a: 'Yes. In summer our beach is open, where we serve coffee and refreshments from the morning, right by the waves, and our souvlaki grill is open too. The fish taverna itself is also open in winter, according to our opening hours.',
     },
     {
       q: 'Do you have a kids’ menu?',

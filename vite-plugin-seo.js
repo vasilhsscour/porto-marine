@@ -95,6 +95,8 @@ export default function seoPlugin(siteUrl, buildDate) {
       description: s.description,
       logo: abs('/icon-512.png'),
       foundingDate: info.foundingYear,
+      // Άλλες ονομασίες με τις οποίες εμφανίζεται το μαγαζί (βοηθούν να μη μπερδεύεται με ομώνυμες επιχειρήσεις)
+      alternateName: ['Porto Marine Palouki', 'Porto Marine Restaurant'],
       // Κρατήσεις γίνονται τηλεφωνικά
       acceptsReservations: true,
       image: [

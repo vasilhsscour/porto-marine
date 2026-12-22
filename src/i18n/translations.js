@@ -51,7 +51,7 @@ const translations = {
     'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά και σουσάμι. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
     'location.title': 'Πού θα μας βρείτε στο Παλούκι',
-    'location.near': 'Βρισκόμαστε στο Παλούκι, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας, λίγα λεπτά από την Αμαλιάδα, τη Γαστούνη και τον Πύργο.',
+    'location.near': 'Βρισκόμαστε στο Παλούκι, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας, λίγα λεπτά από την Αμαλιάδα, τη Γαστούνη και τον Πύργο, και περίπου 40 λεπτά από το λιμάνι του Κατακόλου και 50 λεπτά από την Αρχαία Ολυμπία.',
     'location.hours': 'Ωράριο',
     'location.directions': 'Οδηγίες διαδρομής',
     'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
@@ -140,7 +140,7 @@ const translations = {
     'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs and sesame. We cannot rule out traces of them in other dishes.',
 
     'location.title': 'Find us in Palouki',
-    'location.near': 'We are in Palouki, by the sea and close to Kourouta beach, a short drive from Amaliada, Gastouni and Pyrgos.',
+    'location.near': 'Our fish taverna is in Palouki, by the sea next to Kourouta beach, a short drive from Amaliada, Gastouni and Pyrgos, and about 40 minutes from Katakolo cruise port and 50 minutes from Ancient Olympia.',
     'location.hours': 'Opening hours',
     'location.directions': 'Get directions',
     'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
