@@ -52,7 +52,7 @@ const faq = {
     },
     {
       q: 'Δέχεστε κάρτες;',
-      a: 'Ναι. Δεχόμαστε χρεωστικές και πιστωτικές κάρτες (Visa, Mastercard κ.ά.) και ανέπαφες πληρωμές, καθώς και μετρητά.',
+      a: 'Ναι. Δεχόμαστε χρεωστικές και πιστωτικές κάρτες (Visa, Mastercard κ.ά.), ανέπαφες πληρωμές, Apple Pay και Google Pay, καθώς και μετρητά.',
     },
     {
       q: 'Έχετε παιδικό μενού;',
@@ -99,7 +99,7 @@ const faq = {
     },
     {
       q: 'Do you accept cards?',
-      a: 'Yes. We accept debit and credit cards (Visa, Mastercard and others) and contactless payments, as well as cash.',
+      a: 'Yes. We accept debit and credit cards (Visa, Mastercard and others), contactless payments, Apple Pay and Google Pay, as well as cash.',
     },
     {
       q: 'Do you have a kids’ menu?',

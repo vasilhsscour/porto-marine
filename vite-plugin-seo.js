@@ -97,7 +97,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       foundingDate: info.foundingYear,
       // Άλλες ονομασίες με τις οποίες εμφανίζεται το μαγαζί (βοηθούν να μη μπερδεύεται με ομώνυμες επιχειρήσεις)
       alternateName: ['Porto Marine Palouki', 'Porto Marine Restaurant'],
-      paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless',
+      paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless, Apple Pay, Google Pay',
       amenityFeature: [
         ['Parking', 'Πάρκινγκ'],
         ['Sunbeds and umbrellas (summer)', 'Ξαπλώστρες και ομπρέλες (καλοκαίρι)'],
