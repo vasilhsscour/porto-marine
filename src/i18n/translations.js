@@ -46,7 +46,7 @@ const translations = {
     'highlights.all': 'Δείτε όλο το μενού',
     'menu.tabs': 'Κατηγορίες μενού',
     'menu.localTitle': 'Τοπικά προϊόντα',
-    'menu.local': 'Προτιμάμε τοπικά προϊόντα, και το ελαιόλαδο που χρησιμοποιούμε προέρχεται από τον δικό μας τοπικό παραγωγό.',
+    'menu.local': 'Προτιμάμε τοπικά προϊόντα. Τυριά όπως η φέτα και το ταλαγάνι είναι από ντόπιους προμηθευτές, και το ελαιόλαδο που χρησιμοποιούμε προέρχεται από τον δικό μας τοπικό παραγωγό.',
     'menu.allergyTitle': 'Αλλεργίες και δυσανεξίες',
     'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά, σουσάμι και μουστάρδα. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
@@ -138,7 +138,7 @@ const translations = {
     'highlights.all': 'See the full menu',
     'menu.tabs': 'Menu categories',
     'menu.localTitle': 'Local products',
-    'menu.local': 'We prefer local products, and the olive oil we use comes from our own local producer.',
+    'menu.local': 'We prefer local products. Cheeses such as feta and talagani come from local suppliers, and the olive oil we use comes from our own local producer.',
     'menu.allergyTitle': 'Allergies and intolerances',
     'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs, sesame and mustard. We cannot rule out traces of them in other dishes.',
 
