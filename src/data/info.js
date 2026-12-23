@@ -39,6 +39,8 @@ const info = {
   get directionsUrl() {
     return `https://www.google.com/maps/dir/?api=1&destination=${this.coords.lat},${this.coords.lng}`
   },
+  // Σύνδεσμος «Ζητήστε κριτικές» από το Google Business Profile: ανοίγει κατευθείαν τα αστέρια
+  reviewUrl: 'https://g.page/r/CWcNaTDPy-cgEBM/review',
   social: {
     facebook: 'https://www.facebook.com/portomarine2014/',
     instagram: 'https://www.instagram.com/porto_marine__/',

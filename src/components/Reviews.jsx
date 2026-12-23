@@ -40,6 +40,18 @@ export default function Reviews() {
               </a>
             </li>
           ))}
+          {info.reviewUrl && (
+            <li className="sm:col-span-2 md:col-span-1">
+              <a
+                href={info.reviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-sand px-6 py-3 font-bold text-harbor transition-colors hover:bg-white"
+              >
+                <span aria-hidden="true">★</span> {t('reviews.leaveGoogle')}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </section>

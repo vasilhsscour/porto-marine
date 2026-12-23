@@ -66,6 +66,7 @@ const translations = {
     'reviews.tripadvisor': 'Κριτικές στο TripAdvisor',
     'reviews.google': 'Κριτικές στο Google',
     'reviews.write': 'Διαβάστε ή γράψτε κριτική',
+    'reviews.leaveGoogle': 'Αφήστε μας κριτική στο Google',
 
     'mobile.label': 'Γρήγορη επικοινωνία',
     'mobile.call': 'Κλήση',
@@ -155,6 +156,7 @@ const translations = {
     'reviews.tripadvisor': 'Reviews on TripAdvisor',
     'reviews.google': 'Reviews on Google',
     'reviews.write': 'Read or write a review',
+    'reviews.leaveGoogle': 'Leave us a Google review',
 
     'mobile.label': 'Quick contact',
     'mobile.call': 'Call',
