@@ -13,7 +13,7 @@ const contact = (lang) =>
 const privacy = {
   el: {
     title: 'Πολιτική απορρήτου',
-    updated: 'Τελευταία ενημέρωση: 19 Δεκεμβρίου 2026',
+    updated: 'Τελευταία ενημέρωση: 23 Δεκεμβρίου 2026',
     intro:
       'Σεβόμαστε την ιδιωτικότητά σας. Εδώ εξηγούμε ποια προσωπικά δεδομένα επεξεργάζεται αυτή η ιστοσελίδα, γιατί, και ποια δικαιώματα έχετε σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΕΕ) 2016/679 (GDPR) και την ελληνική νομοθεσία.',
     sections: [
@@ -37,7 +37,7 @@ const privacy = {
       {
         title: 'Υπηρεσίες τρίτων',
         text: [
-          'Google Maps: ο χάρτης στην ενότητα «Τοποθεσία» φορτώνεται από την Google, που μπορεί να λάβει τη διεύθυνση IP σας και να χρησιμοποιήσει cookies σύμφωνα με τη δική της πολιτική.',
+          'Google Maps: ο χάρτης στην ενότητα «Τοποθεσία» φορτώνεται μόνο αν πατήσετε «Εμφάνιση χάρτη». Τότε η Google μπορεί να λάβει τη διεύθυνση IP σας και να χρησιμοποιήσει cookies σύμφωνα με τη δική της πολιτική.',
           'Οι σύνδεσμοι προς Facebook, Instagram, TripAdvisor και Google ανοίγουν τις σελίδες αυτών των υπηρεσιών, που εφαρμόζουν τις δικές τους πολιτικές απορρήτου.',
           'Η Google και η Netlify μπορεί να επεξεργάζονται δεδομένα και εκτός Ευρωπαϊκής Ένωσης, με τις εγγυήσεις που προβλέπει ο GDPR (π.χ. τυποποιημένες συμβατικές ρήτρες).',
         ],
@@ -70,7 +70,7 @@ const privacy = {
 
   en: {
     title: 'Privacy policy',
-    updated: 'Last updated: 19 December 2026',
+    updated: 'Last updated: 23 December 2026',
     intro:
       'We respect your privacy. This page explains what personal data this website processes, why, and what rights you have under the EU General Data Protection Regulation 2016/679 (GDPR) and Greek law.',
     sections: [
@@ -94,7 +94,7 @@ const privacy = {
       {
         title: 'Third-party services',
         text: [
-          'Google Maps: the map in the "Location" section is loaded from Google, which may receive your IP address and use cookies under its own policy.',
+          'Google Maps: the map in the "Location" section loads only if you press "Show map". Google may then receive your IP address and use cookies under its own policy.',
           'Links to Facebook, Instagram, TripAdvisor and Google open those services, which apply their own privacy policies.',
           'Google and Netlify may process data outside the European Union, with the safeguards the GDPR provides for (such as standard contractual clauses).',
         ],

@@ -209,7 +209,7 @@ export default function seoPlugin(siteUrl, buildDate) {
               thumbnailUrl: abs('/videos/porto-marine-kitchen-to-table-poster.webp'),
               contentUrl: abs('/videos/porto-marine-kitchen-to-table.mp4'),
               uploadDate: '2026-12-22',
-              duration: 'PT23S',
+              duration: 'PT19S',
               inLanguage: lang,
               publisher: { '@id': abs('/#restaurant') },
             }),
