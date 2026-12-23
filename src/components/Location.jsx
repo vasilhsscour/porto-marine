@@ -4,12 +4,11 @@ import Hours from './Hours'
 import OpenStatus from './OpenStatus'
 import SectionTitle from './SectionTitle'
 
-const { lat, lng } = info.coords
-
 export default function Location() {
   const { t, lang } = useLang()
-  // Το hl κάνει τον χάρτη να εμφανίζεται στη γλώσσα της σελίδας
-  const embedSrc = `https://www.google.com/maps?q=${lat},${lng}&z=16&hl=${lang}&output=embed`
+  // Ο χάρτης δείχνει την καρτέλα του μαγαζιού (όνομα, βαθμολογία), όχι σκέτο σημείο.
+  // Το hl κάνει τον χάρτη να εμφανίζεται στη γλώσσα της σελίδας.
+  const embedSrc = `${info.mapsUrl}&hl=${lang}&output=embed`
 
   return (
     <section id="location" className="bg-sand/25 py-20 md:py-28">

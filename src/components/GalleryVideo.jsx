@@ -18,8 +18,6 @@ export default function GalleryVideo() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          // Το αρχείο ορίζεται εδώ (όχι στο JSX), ώστε να υπάρχει πριν από το play()
-          if (!v.getAttribute('src')) v.src = SRC
           if (!still) v.play().catch(() => {})
         } else {
           v.pause()
@@ -38,6 +36,7 @@ export default function GalleryVideo() {
         <p className="max-w-prose">{t('gallery.videoText')}</p>
       </div>
       <video
+        src={SRC}
         ref={ref}
         poster={POSTER}
         muted
