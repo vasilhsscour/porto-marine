@@ -134,6 +134,14 @@ export default function seoPlugin(siteUrl, buildDate) {
           validFrom: p.from,
           ...(p.to ? { validThrough: p.to } : {}),
         },
+        // Επιπλέον μέρες που ανοίγουμε (αργίες)
+        ...(p.extra ?? []).map((date) => ({
+          '@type': 'OpeningHoursSpecification',
+          opens: p.open,
+          closes: schemaTime(p.close),
+          validFrom: date,
+          validThrough: date,
+        })),
         // Μέρες που είμαστε κλειστά: 00:00–00:00, όπως το ζητά η Google
         ...(p.closed ?? []).map((date) => ({
           '@type': 'OpeningHoursSpecification',
