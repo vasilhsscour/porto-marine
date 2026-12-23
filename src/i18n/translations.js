@@ -23,7 +23,7 @@ const translations = {
 
     'about.title': 'Καλώς ήρθατε στο Porto Marine',
     'about.p1': 'Από το 2014, ως οικογενειακή επιχείρηση, στην παραλία του Παλουκιού, κοντά στην Κουρούτα, έχουμε δημιουργήσει έναν χώρο όπου η ελληνική φιλοξενία συναντά τις γεύσεις της θάλασσας. Θα μας βρείτε μόλις 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο.',
-    'about.p2': 'Με αγάπη για την καλή κουζίνα και σεβασμό στην ελληνική παράδοση, στο εστιατόριό μας θα βρείτε φρέσκα ψάρια, θαλασσινά, ψητά της ώρας, μακαρονάδες και ριζότο, σαλάτες και αγαπημένα ελληνικά ορεκτικά. Το καλοκαίρι λειτουργούν επίσης το σουβλατζίδικό μας και η παραλία μας, όπου σας περιμένουμε από το πρωί για καφέ δίπλα στο κύμα.',
+    'about.p2': 'Με αγάπη για την καλή κουζίνα και σεβασμό στην ελληνική παράδοση, στο εστιατόριό μας θα βρείτε φρέσκα ψάρια, θαλασσινά, ψητά της ώρας, μακαρονάδες και ριζότο, σαλάτες και σπιτικά ορεκτικά. Το καλοκαίρι λειτουργούν επίσης το σουβλατζίδικό μας και η παραλία μας, όπου σας περιμένουμε από το πρωί για καφέ δίπλα στο κύμα.',
     'about.p3': 'Δίνουμε σημασία στην ποιότητα και την προέλευση των πρώτων υλών: συνεργαζόμαστε με τοπικούς ψαράδες του Κόλπου του Χελωνίτη και το ελαιόλαδό μας προέρχεται από δικό μας τοπικό παραγωγό.',
     'about.p4': 'Ελάτε να χαλαρώσετε με την οικογένεια και τους φίλους σας, με θέα στο ηλιοβασίλεμα πάνω από τη θάλασσα της δυτικής Πελοποννήσου.',
     'about.slogan': 'Porto Marine – Εκεί που η γεύση συναντά τη θάλασσα!',
@@ -115,7 +115,7 @@ const translations = {
 
     'about.title': 'Welcome to Porto Marine',
     'about.p1': 'Since 2014, as a family business on the beach of Palouki, close to Kourouta, we have created a place where Greek hospitality meets the flavours of the sea. We are just 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos.',
-    'about.p2': 'With a love for good food and respect for Greek tradition, our restaurant serves fresh fish, seafood, grilled dishes, pasta and risotto, salads and favourite Greek starters. In summer our souvlaki grill and our beach are open too, where we welcome you from the morning for coffee by the waves.',
+    'about.p2': 'With a love for good food and respect for Greek tradition, our restaurant serves fresh fish, seafood, grilled dishes, pasta and risotto, salads and homemade starters. In summer our souvlaki grill and our beach are open too, where we welcome you from the morning for coffee by the waves.',
     'about.p3': 'We care about the quality and origin of our ingredients. We work with local fishermen from the Gulf of Chelonitis, and our olive oil comes from our own local producer.',
     'about.p4': 'Come and relax with family and friends, with sunset views over the sea on the west coast of the Peloponnese.',
     'about.slogan': 'Porto Marine – Where flavour meets the sea!',

@@ -88,6 +88,10 @@
     "el": "Ορεκτικά",
     "en": "Starters"
    },
+   "note": {
+    "el": "Σπιτικά, φτιαγμένα από εμάς: κολοκυθοκεφτέδες, τυροπιτάκια και φλογέρες.",
+    "en": "Homemade by us: zucchini fritters, mini cheese pies and ham & cheese rolls."
+   },
    "items": [
     {
      "name": {
@@ -214,6 +218,10 @@
    "name": {
     "el": "Αλοιφές",
     "en": "Dips & Spreads"
+   },
+   "note": {
+    "el": "Σπιτικές, φτιαγμένες από εμάς.",
+    "en": "Homemade by us."
    },
    "items": [
     {

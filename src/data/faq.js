@@ -32,7 +32,7 @@ const faq = {
     },
     {
       q: 'Τι φαγητό σερβίρετε;',
-      a: 'Είμαστε ψαροταβέρνα: φρέσκα ψάρια (τιμή ανά κιλό), θαλασσινά όπως χταπόδι, καλαμαράκια, γαρίδες και μύδια, γαριδομακαρονάδα και κριθαρότο θαλασσινών. Έχουμε επίσης ψητά κρεατικά, σαλάτες, παραδοσιακά ορεκτικά και αλοιφές. Δουλεύουμε με τοπικά προϊόντα και ελαιόλαδο από δικό μας τοπικό παραγωγό.',
+      a: 'Είμαστε ψαροταβέρνα: φρέσκα ψάρια (τιμή ανά κιλό), θαλασσινά όπως χταπόδι, καλαμαράκια, γαρίδες και μύδια, γαριδομακαρονάδα και κριθαρότο θαλασσινών. Έχουμε επίσης ψητά κρεατικά, σαλάτες και σπιτικά ορεκτικά που φτιάχνουμε εμείς: κολοκυθοκεφτέδες, τυροπιτάκια, φλογέρες και αλοιφές. Προτιμάμε τοπικά προϊόντα, και το ελαιόλαδό μας είναι από δικό μας τοπικό παραγωγό.',
     },
     {
       q: 'Πόσο κοστίζει το φαγητό;',
@@ -79,7 +79,7 @@ const faq = {
     },
     {
       q: 'What kind of food do you serve?',
-      a: 'We are a seafood taverna: fresh fish (priced per kilo), seafood such as octopus, calamari, shrimp and mussels, shrimp pasta and seafood orzotto. We also serve grilled meat, salads, traditional Greek starters and dips. We use local products and olive oil from our own local producer.',
+      a: 'We are a seafood taverna: fresh fish (priced per kilo), seafood such as octopus, calamari, shrimp and mussels, shrimp pasta and seafood orzotto. We also serve grilled meat, salads and homemade starters: zucchini fritters, mini cheese pies, ham & cheese rolls and dips. We prefer local products, and our olive oil comes from our own local producer.',
     },
     {
       q: 'How much does a meal cost?',
