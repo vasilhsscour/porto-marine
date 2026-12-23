@@ -125,14 +125,24 @@ export default function seoPlugin(siteUrl, buildDate) {
         postalCode: info.postalCode,
         addressCountry: 'GR',
       },
-      openingHoursSpecification: periods.map((p) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: DAYS[p.days],
-        opens: p.open,
-        closes: schemaTime(p.close),
-        validFrom: p.from,
-        ...(p.to ? { validThrough: p.to } : {}),
-      })),
+      openingHoursSpecification: periods.flatMap((p) => [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: DAYS[p.days],
+          opens: p.open,
+          closes: schemaTime(p.close),
+          validFrom: p.from,
+          ...(p.to ? { validThrough: p.to } : {}),
+        },
+        // Μέρες που είμαστε κλειστά: 00:00–00:00, όπως το ζητά η Google
+        ...(p.closed ?? []).map((date) => ({
+          '@type': 'OpeningHoursSpecification',
+          opens: '00:00',
+          closes: '00:00',
+          validFrom: date,
+          validThrough: date,
+        })),
+      ]),
       ...(info.phones[0] ? { telephone: info.phones[0] } : {}),
       // Όλα τα τηλέφωνα (σταθερό και κινητό), για κρατήσεις
       contactPoint: info.phones.map((telephone) => ({

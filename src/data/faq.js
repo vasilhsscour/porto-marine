@@ -27,7 +27,7 @@ const faq = {
     },
     {
       q: 'Είστε ανοιχτά τον χειμώνα;',
-      a: 'Ναι. Το ωράριό μας είναι εποχικό: τις γιορτές και από το Πάσχα και μετά είμαστε ανοιχτά καθημερινά, ενώ τον χειμώνα ανοίγουμε τα Σαββατοκύριακα.',
+      a: 'Ναι. Το ωράριό μας είναι εποχικό: τις γιορτές (εκτός από την 1η Ιανουαρίου) και από το Πάσχα και μετά είμαστε ανοιχτά καθημερινά, ενώ τον χειμώνα ανοίγουμε τα Σαββατοκύριακα.',
       hours: true,
     },
     {
@@ -74,7 +74,7 @@ const faq = {
     },
     {
       q: 'Are you open in winter?',
-      a: 'Yes. Our opening hours are seasonal: we are open every day over the holidays and from Easter onwards, and at weekends during the winter.',
+      a: 'Yes. Our opening hours are seasonal: we are open every day over the holidays (except 1 January) and from Easter onwards, and at weekends during the winter.',
       hours: true,
     },
     {

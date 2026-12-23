@@ -37,7 +37,7 @@ function addDays(date, offset) {
 // Η περίοδος που ισχύει μια μέρα, αν το μαγαζί είναι ανοιχτό εκείνη την ημέρα της εβδομάδας
 function periodOn(day) {
   return periods.find(
-    (p) => p.from <= day.date && (!p.to || day.date <= p.to) && DAYS[p.days].includes(day.weekday),
+    (p) => p.from <= day.date && (!p.to || day.date <= p.to) && DAYS[p.days].includes(day.weekday) && !p.closed?.includes(day.date),
   )
 }
 
