@@ -38,8 +38,8 @@ function menuSchema(lang, url) {
       hasMenuItem: c.items.map((i) => ({
         '@type': 'MenuItem',
         name: i.name[lang],
-        ...(i.desc || i.size
-          ? { description: [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join(' · ') }
+        ...(i.desc || i.size || i.frozen
+          ? { description: [i.size?.[lang], i.desc?.[lang], i.frozen?.[lang]].filter(Boolean).join(' · ') }
           : {}),
         ...(i.price == null
           ? {}
@@ -283,7 +283,7 @@ export default function seoPlugin(siteUrl, buildDate) {
         .map((c) => {
           const items = c.items
             .map((i) => {
-              const extra = [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join('; ')
+              const extra = [i.size?.[lang], i.desc?.[lang], i.frozen?.[lang]].filter(Boolean).join('; ')
               return `- ${i.name[lang]}${price(i.price) ? `: ${price(i.price)}` : ''}${extra ? ` (${extra})` : ''}`
             })
             .join('\n')

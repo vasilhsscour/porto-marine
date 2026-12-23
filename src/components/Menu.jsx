@@ -158,6 +158,7 @@ export default function Menu() {
                 </div>
                 {item.size && <p className="text-sm font-medium text-harbor/70">{pick(item.size)}</p>}
                 {item.desc && <p className="text-sm text-harbor/70">{pick(item.desc)}</p>}
+                {item.frozen && <p className="text-sm text-harbor/70 italic">({pick(item.frozen)})</p>}
               </li>
             ))}
           </ul>

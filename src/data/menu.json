@@ -186,6 +186,7 @@
       "el": "Καλαμαράκια τηγανητά",
       "en": "Fried Calamari"
      },
+     "frozen": { "el": "φρεσκοκατεψυγμένα", "en": "fresh-frozen" },
      "price": 10
     },
     {
@@ -193,6 +194,7 @@
       "el": "Γαρίδες τηγανητές",
       "en": "Fried Shrimp"
      },
+     "frozen": { "el": "κατεψυγμένες", "en": "frozen" },
      "price": 9.5
     },
     {
@@ -218,6 +220,7 @@
       "el": "Θράψαλο σχάρας",
       "en": "Grilled Thrapsalo (Large Squid)"
      },
+     "frozen": { "el": "φρεσκοκατεψυγμένο", "en": "fresh-frozen" },
      "price": 12
     },
     {
@@ -225,6 +228,7 @@
       "el": "Γαρίδες ψητές (5 τεμ)",
       "en": "Grilled Shrimp (5 pcs)"
      },
+     "frozen": { "el": "κατεψυγμένες", "en": "frozen" },
      "price": 12
     },
     {
@@ -232,6 +236,7 @@
       "el": "Γαρίδες σαγανάκι",
       "en": "Shrimp Saganaki"
      },
+     "frozen": { "el": "κατεψυγμένες", "en": "frozen" },
      "price": 12
     },
     {
@@ -239,6 +244,7 @@
       "el": "Μύδια αχνιστά",
       "en": "Steamed Mussels"
      },
+     "frozen": { "el": "κατεψυγμένα", "en": "frozen" },
      "price": 10
     },
     {
@@ -246,6 +252,7 @@
       "el": "Γαριδομακαρονάδα",
       "en": "Shrimp Pasta"
      },
+     "frozen": { "el": "γαρίδες κατεψυγμένες", "en": "frozen shrimp" },
      "price": 14
     },
     {
@@ -253,6 +260,7 @@
       "el": "Μακαρονάδα Θαλασσινών",
       "en": "Seafood Pasta"
      },
+     "frozen": { "el": "γαρίδες, μύδια: κατεψυγμένα · καλαμάρι: φρεσκοκατεψυγμένο", "en": "shrimp, mussels: frozen · calamari: fresh-frozen" },
      "price": 16,
      "desc": {
       "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, κρόκος Κοζάνης (λευκή)",
@@ -264,6 +272,7 @@
       "el": "Ριζότο Θαλασσινών",
       "en": "Seafood Risotto"
      },
+     "frozen": { "el": "γαρίδες, μύδια: κατεψυγμένα · καλαμάρι: φρεσκοκατεψυγμένο", "en": "shrimp, mussels: frozen · calamari: fresh-frozen" },
      "price": 15,
      "desc": {
       "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
@@ -275,6 +284,7 @@
       "el": "Κριθαρότο Θαλασσινών",
       "en": "Seafood Orzotto"
      },
+     "frozen": { "el": "γαρίδες, μύδια: κατεψυγμένα · καλαμάρι: φρεσκοκατεψυγμένο", "en": "shrimp, mussels: frozen · calamari: fresh-frozen" },
      "price": 15,
      "desc": {
       "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
@@ -286,6 +296,7 @@
       "el": "Κριθαρότο Γαρίδας",
       "en": "Shrimp Orzotto"
      },
+     "frozen": { "el": "γαρίδες κατεψυγμένες", "en": "frozen shrimp" },
      "price": 13
     },
     {
@@ -293,6 +304,7 @@
       "el": "Κριθαρότο Μύδια",
       "en": "Mussel Orzotto"
      },
+     "frozen": { "el": "μύδια κατεψυγμένα", "en": "frozen mussels" },
      "price": 11
     }
    ]
