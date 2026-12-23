@@ -21,7 +21,7 @@ export default function Reviews() {
           <SectionTitle className="mb-5">{t('reviews.title')}</SectionTitle>
           <p className="max-w-prose text-white/80">{t('reviews.text')}</p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:max-w-md lg:justify-self-end">
           {sources.map((s) => (
             <li key={s.name}>
               <a
@@ -40,6 +40,18 @@ export default function Reviews() {
               </a>
             </li>
           ))}
+          {info.reviewUrl && (
+            <li className="sm:col-span-2 md:col-span-1">
+              <a
+                href={info.reviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-sand px-6 py-3 font-bold text-harbor transition-colors hover:bg-white"
+              >
+                <span aria-hidden="true">★</span> {t('reviews.leaveGoogle')}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </section>

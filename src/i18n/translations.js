@@ -33,6 +33,9 @@ const translations = {
     'gallery.zoom': 'Μεγέθυνση: {alt}',
     'gallery.dialog': 'Προβολή φωτογραφίας',
     'gallery.close': 'Κλείσιμο',
+    'gallery.videoTitle': 'Από την κουζίνα στο τραπέζι',
+    'gallery.videoText': 'Η ποικιλία μας ετοιμάζεται στην κουζίνα και φτάνει ζεστή στο τραπέζι σας, κάτω από την καλαμωτή, με θέα τη θάλασσα.',
+    'gallery.videoLabel': 'Βίντεο: ο σερβιτόρος φέρνει ποικιλία ψαριών από την κουζίνα σε τραπέζι δίπλα στη θάλασσα',
 
     'menu.title': 'Μενού – ψάρια, θαλασσινά και ψητά',
     'menuPage.intro': 'Φρέσκα ψάρια, θαλασσινά, ψητά, ζυμαρικά και ριζότο, σαλάτες και παραδοσιακά ορεκτικά, δίπλα στη θάλασσα στο Παλούκι Αμαλιάδας.',
@@ -48,7 +51,7 @@ const translations = {
     'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά και σουσάμι. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
     'location.title': 'Πού θα μας βρείτε στο Παλούκι',
-    'location.near': 'Βρισκόμαστε στο Παλούκι, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας, λίγα λεπτά από την Αμαλιάδα, τη Γαστούνη και τον Πύργο.',
+    'location.near': 'Βρισκόμαστε στο Παλούκι, δίπλα στη θάλασσα και κοντά στην παραλία της Κουρούτας, 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο, και περίπου 40 λεπτά από το λιμάνι του Κατακόλου και 50 λεπτά από την Αρχαία Ολυμπία.',
     'location.hours': 'Ωράριο',
     'location.directions': 'Οδηγίες διαδρομής',
     'location.mapTitle': 'Χάρτης με την τοποθεσία του Porto Marine στο Παλούκι Αμαλιάδας',
@@ -63,6 +66,7 @@ const translations = {
     'reviews.tripadvisor': 'Κριτικές στο TripAdvisor',
     'reviews.google': 'Κριτικές στο Google',
     'reviews.write': 'Διαβάστε ή γράψτε κριτική',
+    'reviews.leaveGoogle': 'Αφήστε μας κριτική στο Google',
 
     'mobile.label': 'Γρήγορη επικοινωνία',
     'mobile.call': 'Κλήση',
@@ -119,6 +123,9 @@ const translations = {
     'gallery.zoom': 'Enlarge: {alt}',
     'gallery.dialog': 'Photo viewer',
     'gallery.close': 'Close',
+    'gallery.videoTitle': 'From our kitchen to your table',
+    'gallery.videoText': 'Our platter is prepared in our kitchen and arrives hot at your table, under the reed shade, looking out over the sea.',
+    'gallery.videoLabel': 'Video: a waiter carries a fish platter from the kitchen to a table by the sea',
 
     'menu.title': 'Menu – fish, seafood and grills',
     'menuPage.intro': 'Fresh fish, seafood, grills, pasta and risotto, salads and traditional starters, by the sea in Palouki, Amaliada.',
@@ -134,7 +141,7 @@ const translations = {
     'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs and sesame. We cannot rule out traces of them in other dishes.',
 
     'location.title': 'Find us in Palouki',
-    'location.near': 'We are in Palouki, by the sea and close to Kourouta beach, a short drive from Amaliada, Gastouni and Pyrgos.',
+    'location.near': 'Our fish taverna is in Palouki, by the sea next to Kourouta beach, 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos, and about 40 minutes from Katakolo cruise port and 50 minutes from Ancient Olympia.',
     'location.hours': 'Opening hours',
     'location.directions': 'Get directions',
     'location.mapTitle': 'Map showing the location of Porto Marine in Palouki, Amaliada',
@@ -149,6 +156,7 @@ const translations = {
     'reviews.tripadvisor': 'Reviews on TripAdvisor',
     'reviews.google': 'Reviews on Google',
     'reviews.write': 'Read or write a review',
+    'reviews.leaveGoogle': 'Leave us a Google review',
 
     'mobile.label': 'Quick contact',
     'mobile.call': 'Call',

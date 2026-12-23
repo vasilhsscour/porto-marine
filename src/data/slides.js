@@ -10,6 +10,15 @@ const slides = [
     caption: { el: 'Από το πρωί, με θέα τη θάλασσα', en: 'From the morning on, with a view of the sea' },
   },
   {
+    src: '/images/porto-marine-sunset-beach-clouds.webp',
+    srcSmall: '/images/porto-marine-sunset-beach-clouds-small.webp',
+    alt: {
+      el: 'Ηλιοβασίλεμα με σύννεφα πάνω από την αμμουδιά του Παλουκιού',
+      en: 'Sunset with clouds over the sandy beach at Palouki',
+    },
+    caption: { el: 'Ηλιοβασιλέματα δίπλα στη θάλασσα', en: 'Sunsets by the sea' },
+  },
+  {
     src: '/images/porto-marine-beach-straw-umbrellas-night.webp',
     srcSmall: '/images/porto-marine-beach-straw-umbrellas-night-small.webp',
     alt: {
@@ -26,15 +35,6 @@ const slides = [
       en: 'The chef finishing a plate of rice with mussels and shrimp',
     },
     caption: { el: 'Φρέσκα θαλασσινά, φτιαγμένα με φροντίδα', en: 'Fresh seafood, made with care' },
-  },
-  {
-    src: '/images/porto-marine-sunset-harbor-palm-trees.webp',
-    srcSmall: '/images/porto-marine-sunset-harbor-palm-trees-small.webp',
-    alt: {
-      el: 'Ηλιοβασίλεμα πάνω από τη θάλασσα και το λιμανάκι, με φοίνικες και φανοστάτες',
-      en: 'Sunset over the sea and the small harbour, with palm trees and street lamps',
-    },
-    caption: { el: 'Ηλιοβασιλέματα δίπλα στη θάλασσα', en: 'Sunsets by the sea' },
   },
   {
     src: '/images/porto-marine-restaurant-exterior-palm-trees-night.webp',

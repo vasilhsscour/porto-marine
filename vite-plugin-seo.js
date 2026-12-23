@@ -95,6 +95,15 @@ export default function seoPlugin(siteUrl, buildDate) {
       description: s.description,
       logo: abs('/icon-512.png'),
       foundingDate: info.foundingYear,
+      // Άλλες ονομασίες με τις οποίες εμφανίζεται το μαγαζί (βοηθούν να μη μπερδεύεται με ομώνυμες επιχειρήσεις)
+      alternateName: ['Porto Marine Palouki', 'Porto Marine Restaurant'],
+      paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless, Apple Pay, Google Pay',
+      amenityFeature: [
+        ['Parking', 'Πάρκινγκ'],
+        ['Sunbeds and umbrellas (summer)', 'Ξαπλώστρες και ομπρέλες (καλοκαίρι)'],
+        ['Beach bar (summer)', 'Beach bar (καλοκαίρι)'],
+        ['Outdoor seating by the sea', 'Τραπέζια έξω δίπλα στη θάλασσα'],
+      ].map(([en, el]) => ({ '@type': 'LocationFeatureSpecification', name: lang === 'el' ? el : en, value: true })),
       // Κρατήσεις γίνονται τηλεφωνικά
       acceptsReservations: true,
       image: [
