@@ -1,15 +1,17 @@
+import { useState } from 'react'
 import info from '../data/info'
 import { useLang } from '../i18n/useLang'
 import Hours from './Hours'
 import OpenStatus from './OpenStatus'
 import SectionTitle from './SectionTitle'
 
-const { lat, lng } = info.coords
-
 export default function Location() {
   const { t, lang } = useLang()
-  // Το hl κάνει τον χάρτη να εμφανίζεται στη γλώσσα της σελίδας
-  const embedSrc = `https://www.google.com/maps?q=${lat},${lng}&z=16&hl=${lang}&output=embed`
+  // Ο χάρτης της Google φορτώνει μόνο με πάτημα: πριν από αυτό δεν στέλνεται τίποτα στην Google
+  const [showMap, setShowMap] = useState(false)
+  // Ο χάρτης δείχνει την καρτέλα του μαγαζιού (όνομα, βαθμολογία), όχι σκέτο σημείο.
+  // Το hl κάνει τον χάρτη να εμφανίζεται στη γλώσσα της σελίδας.
+  const embedSrc = `${info.mapsUrl}&hl=${lang}&output=embed`
 
   return (
     <section id="location" className="bg-sand/25 py-20 md:py-28">
@@ -34,15 +36,32 @@ export default function Location() {
           </a>
         </div>
 
-        <iframe
-          key={lang}
-          title={t('location.mapTitle')}
-          src={embedSrc}
-          loading="lazy"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-80 w-full rounded-2xl border-0 bg-harbor/10 shadow-xl md:col-span-3 md:h-112"
-        />
+        <div className="h-80 overflow-hidden rounded-2xl bg-harbor shadow-xl md:col-span-3 md:h-112">
+          {showMap ? (
+            <iframe
+              key={lang}
+              title={t('location.mapTitle')}
+              src={embedSrc}
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              // Το κουμπί εξαφανίζεται μόλις πατηθεί, οπότε η εστίαση περνά στον χάρτη
+              ref={(el) => el?.focus()}
+              tabIndex={0}
+              className="size-full border-0"
+            />
+          ) : (
+            <div className="grid size-full place-content-center justify-items-center gap-4 px-6 text-center text-white">
+              <button
+                type="button"
+                onClick={() => setShowMap(true)}
+                className="cursor-pointer rounded-full bg-sand px-6 py-3 font-bold text-harbor transition-colors hover:bg-white"
+              >
+                {t('location.mapShow')}
+              </button>
+              <p className="max-w-xs text-sm text-white/80">{t('location.mapNote')}</p>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

@@ -26,12 +26,6 @@ const photos = [
     alt: { el: 'Κριθαρότο θαλασσινών με γαρίδες και μύδια', en: 'Seafood orzo with prawns and mussels' },
   },
   {
-    src: '/images/porto-marine-grilled-whole-fish-olive-oil.webp',
-    thumb: '/images/porto-marine-grilled-whole-fish-olive-oil-thumb.webp',
-    small: '/images/porto-marine-grilled-whole-fish-olive-oil-480.webp',
-    alt: { el: 'Ολόκληρο ψητό ψάρι με λαδολέμονο σε μεταλλική πιατέλα', en: 'A whole grilled fish with olive oil and lemon on a metal platter' },
-  },
-  {
     src: '/images/porto-marine-pita-wrap-fries-tzatziki.webp',
     thumb: '/images/porto-marine-pita-wrap-fries-tzatziki-thumb.webp',
     small: '/images/porto-marine-pita-wrap-fries-tzatziki-480.webp',

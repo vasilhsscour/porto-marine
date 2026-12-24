@@ -38,8 +38,8 @@ function menuSchema(lang, url) {
       hasMenuItem: c.items.map((i) => ({
         '@type': 'MenuItem',
         name: i.name[lang],
-        ...(i.desc || i.size
-          ? { description: [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join(' · ') }
+        ...(i.desc || i.size || i.frozen
+          ? { description: [i.size?.[lang], i.desc?.[lang], i.frozen?.[lang]].filter(Boolean).join(' · ') }
           : {}),
         ...(i.price == null
           ? {}
@@ -125,15 +125,40 @@ export default function seoPlugin(siteUrl, buildDate) {
         postalCode: info.postalCode,
         addressCountry: 'GR',
       },
-      openingHoursSpecification: periods.map((p) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: DAYS[p.days],
-        opens: p.open,
-        closes: schemaTime(p.close),
-        validFrom: p.from,
-        ...(p.to ? { validThrough: p.to } : {}),
-      })),
+      openingHoursSpecification: periods.flatMap((p) => [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: DAYS[p.days],
+          opens: p.open,
+          closes: schemaTime(p.close),
+          validFrom: p.from,
+          ...(p.to ? { validThrough: p.to } : {}),
+        },
+        // Επιπλέον μέρες που ανοίγουμε (αργίες)
+        ...(p.extra ?? []).map((date) => ({
+          '@type': 'OpeningHoursSpecification',
+          opens: p.open,
+          closes: schemaTime(p.close),
+          validFrom: date,
+          validThrough: date,
+        })),
+        // Μέρες που είμαστε κλειστά: 00:00–00:00, όπως το ζητά η Google
+        ...(p.closed ?? []).map((date) => ({
+          '@type': 'OpeningHoursSpecification',
+          opens: '00:00',
+          closes: '00:00',
+          validFrom: date,
+          validThrough: date,
+        })),
+      ]),
       ...(info.phones[0] ? { telephone: info.phones[0] } : {}),
+      // Όλα τα τηλέφωνα (σταθερό και κινητό), για κρατήσεις
+      contactPoint: info.phones.map((telephone) => ({
+        '@type': 'ContactPoint',
+        telephone,
+        contactType: 'reservations',
+        availableLanguage: ['el', 'en'],
+      })),
       ...(info.email ? { email: info.email } : {}),
       sameAs: Object.values(info.social).filter(Boolean),
     }
@@ -190,6 +215,22 @@ export default function seoPlugin(siteUrl, buildDate) {
             `<link rel="preload" as="image" href="${first.src}" imagesrcset="${first.srcSmall} 960w, ${first.src} 1920w" imagesizes="100vw" fetchpriority="high" />`,
             ld(jsonld),
             ld(faqld),
+            // Το βίντεο «Από την κουζίνα στο τραπέζι», ώστε να το βρίσκουν οι μηχανές αναζήτησης
+            ld({
+              '@context': 'https://schema.org',
+              '@type': 'VideoObject',
+              name: lang === 'el' ? 'Από την κουζίνα στο τραπέζι – Porto Marine' : 'From our kitchen to your table – Porto Marine',
+              description:
+                lang === 'el'
+                  ? 'Η ποικιλία ψαριών του Porto Marine ετοιμάζεται στην κουζίνα και σερβίρεται σε τραπέζι δίπλα στη θάλασσα, στο Παλούκι Αμαλιάδας.'
+                  : 'The Porto Marine fish platter is prepared in the kitchen and served at a table by the sea in Palouki, Amaliada.',
+              thumbnailUrl: abs('/videos/porto-marine-kitchen-to-table-poster.webp'),
+              contentUrl: abs('/videos/porto-marine-kitchen-to-table.mp4'),
+              uploadDate: '2026-12-22',
+              duration: 'PT19S',
+              inLanguage: lang,
+              publisher: { '@id': abs('/#restaurant') },
+            }),
           ]
         : []),
       // Σελίδα μενού: ολόκληρο το μενού ως structured data, συνδεδεμένο με το εστιατόριο
@@ -242,7 +283,7 @@ export default function seoPlugin(siteUrl, buildDate) {
         .map((c) => {
           const items = c.items
             .map((i) => {
-              const extra = [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join('; ')
+              const extra = [i.size?.[lang], i.desc?.[lang], i.frozen?.[lang]].filter(Boolean).join('; ')
               return `- ${i.name[lang]}${price(i.price) ? `: ${price(i.price)}` : ''}${extra ? ` (${extra})` : ''}`
             })
             .join('\n')
