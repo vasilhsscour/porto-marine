@@ -4,8 +4,8 @@ import { useLang } from '../i18n/useLang'
 // Βίντεο κάτω από τη γκαλερί: φορτώνει μόνο όταν ο επισκέπτης φτάσει εκεί,
 // παίζει χωρίς ήχο σε επανάληψη και σταματά όταν βγει από την οθόνη.
 // Με «λιγότερη κίνηση» στις ρυθμίσεις της συσκευής δεν ξεκινά μόνο του.
-const SRC = '/videos/porto-marine-kitchen-to-table.mp4'
-const POSTER = '/videos/porto-marine-kitchen-to-table-poster.webp'
+const SRC = '/videos/porto-marine-waiter-fish-platter.mp4'
+const POSTER = '/videos/porto-marine-waiter-fish-platter-poster.webp'
 
 export default function GalleryVideo() {
   const { t } = useLang()

@@ -5,6 +5,7 @@ import info from './info.js'
 
 const contact = (lang) =>
   [
+    `${info.legal.name[lang]}, ${lang === 'el' ? 'ΑΦΜ' : 'VAT No.'} ${info.legal.vat}`,
     `${info.name}, ${info.address[lang]}, ${lang === 'el' ? '272 00 Παλούκι Αμαλιάδας, Ηλεία' : 'Palouki, Amaliada 272 00, Ilia, Greece'}`,
     `${lang === 'el' ? 'Τηλέφωνο' : 'Phone'}: ${info.phones.join(', ')}`,
     `Email: ${info.email}`,
@@ -13,7 +14,7 @@ const contact = (lang) =>
 const privacy = {
   el: {
     title: 'Πολιτική απορρήτου',
-    updated: 'Τελευταία ενημέρωση: 23 Δεκεμβρίου 2026',
+    updated: 'Τελευταία ενημέρωση: 26 Δεκεμβρίου 2026',
     intro:
       'Σεβόμαστε την ιδιωτικότητά σας. Εδώ εξηγούμε ποια προσωπικά δεδομένα επεξεργάζεται αυτή η ιστοσελίδα, γιατί, και ποια δικαιώματα έχετε σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΕΕ) 2016/679 (GDPR) και την ελληνική νομοθεσία.',
     sections: [
@@ -70,7 +71,7 @@ const privacy = {
 
   en: {
     title: 'Privacy policy',
-    updated: 'Last updated: 23 December 2026',
+    updated: 'Last updated: 26 December 2026',
     intro:
       'We respect your privacy. This page explains what personal data this website processes, why, and what rights you have under the EU General Data Protection Regulation 2016/679 (GDPR) and Greek law.',
     sections: [

@@ -80,7 +80,16 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="border-t border-white/15 px-5 py-5 text-center text-sm text-white/60">
+      <p className="border-t border-white/15 px-5 pt-5 text-center text-sm text-white/70">
+        {[
+          info.legal.name[lang],
+          `${t('footer.vat')} ${info.legal.vat}`,
+          info.legal.gemi && `${t('footer.gemi')} ${info.legal.gemi}`,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+      </p>
+      <p className="px-5 pt-1 pb-5 text-center text-sm text-white/70">
         © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {info.name}. {t('footer.rights')}
         <span aria-hidden="true"> · </span>
         <a href={t('privacy.href')} className="inline-block py-1 underline underline-offset-4 hover:text-sand">

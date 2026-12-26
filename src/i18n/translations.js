@@ -47,6 +47,10 @@ const translations = {
     'menu.tabs': 'Κατηγορίες μενού',
     'menu.localTitle': 'Τοπικά προϊόντα',
     'menu.local': 'Προτιμάμε τοπικά προϊόντα. Τυριά όπως η φέτα και το ταλαγάνι είναι από προμηθευτές της Ηλείας, και το ελαιόλαδο που χρησιμοποιούμε προέρχεται από τον δικό μας τοπικό παραγωγό.',
+    'menu.legal1': 'Οι τιμές περιλαμβάνουν όλες τις νόμιμες επιβαρύνσεις.',
+    'menu.legal2': 'Ο καταναλωτής δεν έχει υποχρέωση να πληρώσει εάν δεν λάβει το νόμιμο παραστατικό στοιχείο (απόδειξη ή τιμολόγιο).',
+    'menu.legal3': 'Το κατάστημα διαθέτει υποχρεωτικά φύλλα διαμαρτυρίας για τους πελάτες, σε ειδική θέση δίπλα στην έξοδο.',
+    'menu.legalResponsible': 'Αγορανομικός υπεύθυνος',
     'menu.allergyTitle': 'Αλλεργίες και δυσανεξίες',
     'menu.allergy': 'Αν εσείς ή κάποιος από την παρέα σας έχετε αλλεργία ή δυσανεξία, ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά, σουσάμι και μουστάρδα. Δεν μπορούμε να αποκλείσουμε την παρουσία ιχνών τους και σε άλλα πιάτα.',
 
@@ -82,6 +86,8 @@ const translations = {
     'footer.hours': 'Ωράριο',
     'footer.contact': 'Επικοινωνία',
     'footer.findUs': 'Βρείτε μας',
+    'footer.vat': 'ΑΦΜ',
+    'footer.gemi': 'Αρ. ΓΕΜΗ',
     'footer.rights': 'Με επιφύλαξη παντός δικαιώματος.',
     'footer.home': 'Αρχική σελίδα',
 
@@ -139,6 +145,10 @@ const translations = {
     'menu.tabs': 'Menu categories',
     'menu.localTitle': 'Local products',
     'menu.local': 'We prefer local products. Cheeses such as feta and talagani come from suppliers here in Ilia, and the olive oil we use comes from our own local producer.',
+    'menu.legal1': 'Prices include all legal charges.',
+    'menu.legal2': 'Customers are not obliged to pay if they do not receive a receipt or invoice.',
+    'menu.legal3': 'Complaint forms are available to customers in a designated place next to the exit.',
+    'menu.legalResponsible': 'Person responsible for market regulations',
     'menu.allergyTitle': 'Allergies and intolerances',
     'menu.allergy': 'If you or anyone in your party has an allergy or intolerance, please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs, sesame and mustard. We cannot rule out traces of them in other dishes.',
 
@@ -174,6 +184,8 @@ const translations = {
     'footer.hours': 'Opening hours',
     'footer.contact': 'Contact',
     'footer.findUs': 'Find us',
+    'footer.vat': 'VAT No.',
+    'footer.gemi': 'GEMI No.',
     'footer.rights': 'All rights reserved.',
     'footer.home': 'Home page',
 

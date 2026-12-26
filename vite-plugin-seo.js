@@ -95,6 +95,8 @@ export default function seoPlugin(siteUrl, buildDate) {
       description: s.description,
       logo: abs('/icon-512.png'),
       foundingDate: info.foundingYear,
+      legalName: info.legal.name[lang],
+      vatID: `EL${info.legal.vat}`,
       // Άλλες ονομασίες με τις οποίες εμφανίζεται το μαγαζί (βοηθούν να μη μπερδεύεται με ομώνυμες επιχειρήσεις)
       alternateName: ['Porto Marine Palouki', 'Porto Marine Restaurant'],
       paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless, Apple Pay, Google Pay',
@@ -224,10 +226,10 @@ export default function seoPlugin(siteUrl, buildDate) {
                 lang === 'el'
                   ? 'Η ποικιλία ψαριών του Porto Marine ετοιμάζεται στην κουζίνα και σερβίρεται σε τραπέζι δίπλα στη θάλασσα, στο Παλούκι Αμαλιάδας.'
                   : 'The Porto Marine fish platter is prepared in the kitchen and served at a table by the sea in Palouki, Amaliada.',
-              thumbnailUrl: abs('/videos/porto-marine-kitchen-to-table-poster.webp'),
-              contentUrl: abs('/videos/porto-marine-kitchen-to-table.mp4'),
+              thumbnailUrl: abs('/videos/porto-marine-waiter-fish-platter-poster.webp'),
+              contentUrl: abs('/videos/porto-marine-waiter-fish-platter.mp4'),
               uploadDate: '2026-12-22',
-              duration: 'PT19S',
+              duration: 'PT12S',
               inLanguage: lang,
               publisher: { '@id': abs('/#restaurant') },
             }),

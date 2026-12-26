@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import info from '../data/info'
 import menu from '../data/menu.json'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
@@ -180,6 +181,16 @@ export default function Menu() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Υποχρεωτικές σημειώσεις, όπως στον τυπωμένο κατάλογο */}
+      <div className="mt-8 space-y-1 text-sm text-harbor/75">
+        <p>{t('menu.legal1')}</p>
+        <p>{t('menu.legal2')}</p>
+        <p>{t('menu.legal3')}</p>
+        <p>
+          {t('menu.legalResponsible')}: {info.legal.name[lang]}, {info.phones.join(', ')}
+        </p>
       </div>
     </section>
   )
