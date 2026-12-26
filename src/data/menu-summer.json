@@ -360,7 +360,7 @@
       "el": "Γαριδομακαρονάδα",
       "en": "Shrimp Pasta"
      },
-     "frozen": { "el": "γαρίδες κατεψυγμένες", "en": "frozen shrimp" },
+     "desc": { "el": "με φρέσκιες γάμπαρες", "en": "with fresh gambari prawns" },
      "price": 14
     },
     {
@@ -380,11 +380,11 @@
       "el": "Ριζότο Θαλασσινών",
       "en": "Seafood Risotto"
      },
-     "frozen": { "el": "γαρίδες, μύδια: κατεψυγμένα · καλαμάρι: φρεσκοκατεψυγμένο", "en": "shrimp, mussels: frozen · calamari: fresh-frozen" },
+     "frozen": { "el": "μύδια: κατεψυγμένα · καλαμάρι: φρεσκοκατεψυγμένο", "en": "mussels: frozen · calamari: fresh-frozen" },
      "price": 15,
      "desc": {
-      "el": "μύδια, γαρίδες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
-      "en": "mussels, shrimp, calamari, octopus, tomato sauce"
+      "el": "μύδια, φρέσκιες γάμπαρες, καλαμάρι, χταπόδι, σάλτσα ντομάτας",
+      "en": "mussels, fresh gambari prawns, calamari, octopus, tomato sauce"
      }
     },
     {
