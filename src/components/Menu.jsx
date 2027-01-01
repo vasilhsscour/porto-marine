@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import info from '../data/info'
 import menu from '../data/menu.json'
 import { useLang } from '../i18n/useLang'
 import SectionTitle from './SectionTitle'
@@ -158,6 +159,7 @@ export default function Menu() {
                 </div>
                 {item.size && <p className="text-sm font-medium text-harbor/70">{pick(item.size)}</p>}
                 {item.desc && <p className="text-sm text-harbor/70">{pick(item.desc)}</p>}
+                {item.frozen && <p className="text-sm text-harbor/70 italic">({pick(item.frozen)})</p>}
               </li>
             ))}
           </ul>
@@ -179,6 +181,16 @@ export default function Menu() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Υποχρεωτικές σημειώσεις, όπως στον τυπωμένο κατάλογο */}
+      <div className="mt-8 space-y-1 text-sm text-harbor/75">
+        <p>{t('menu.legal1')}</p>
+        <p>{t('menu.legal2')}</p>
+        <p>{t('menu.legal3')}</p>
+        <p>
+          {t('menu.legalResponsible')}: {pick(info.legal.name)}, {info.phones.join(', ')}
+        </p>
       </div>
     </section>
   )

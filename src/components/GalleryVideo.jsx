@@ -1,12 +1,10 @@
 import { useEffect, useRef } from 'react'
+import video from '../data/video'
 import { useLang } from '../i18n/useLang'
 
 // Βίντεο κάτω από τη γκαλερί: φορτώνει μόνο όταν ο επισκέπτης φτάσει εκεί,
 // παίζει χωρίς ήχο σε επανάληψη και σταματά όταν βγει από την οθόνη.
 // Με «λιγότερη κίνηση» στις ρυθμίσεις της συσκευής δεν ξεκινά μόνο του.
-const SRC = '/videos/porto-marine-kitchen-to-table.mp4'
-const POSTER = '/videos/porto-marine-kitchen-to-table-poster.webp'
-
 export default function GalleryVideo() {
   const { t } = useLang()
   const ref = useRef(null)
@@ -18,8 +16,6 @@ export default function GalleryVideo() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          // Το αρχείο ορίζεται εδώ (όχι στο JSX), ώστε να υπάρχει πριν από το play()
-          if (!v.getAttribute('src')) v.src = SRC
           if (!still) v.play().catch(() => {})
         } else {
           v.pause()
@@ -38,8 +34,9 @@ export default function GalleryVideo() {
         <p className="max-w-prose">{t('gallery.videoText')}</p>
       </div>
       <video
+        src={video.src}
         ref={ref}
-        poster={POSTER}
+        poster={video.poster}
         muted
         loop
         playsInline

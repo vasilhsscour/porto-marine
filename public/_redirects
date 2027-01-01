@@ -1,0 +1,3 @@
+# Χωρίς www → με www σε ένα βήμα (και από http)
+http://portomarine.gr/*   https://www.portomarine.gr/:splat  301!
+https://portomarine.gr/*  https://www.portomarine.gr/:splat  301!

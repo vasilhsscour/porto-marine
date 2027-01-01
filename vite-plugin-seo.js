@@ -1,6 +1,7 @@
 import info from './src/data/info.js'
 import slides from './src/data/slides.js'
-import { periods, upcomingPeriods } from './src/data/schedule.js'
+import { DAYS, periods, upcomingPeriods } from './src/data/schedule.js'
+import video from './src/data/video.js'
 import faq from './src/data/faq.js'
 import menu from './src/data/menu.json' with { type: 'json' }
 import { seo, ogImage, cuisine, priceRange, areaServed } from './src/seo.js'
@@ -12,10 +13,17 @@ const esc = (s) =>
 const pages = ['home', 'menu', 'privacy']
 const pathOf = (lang, page = 'home') => (lang === 'en' ? '/en/' : '/') + (page === 'home' ? '' : `${page}/`)
 const schemaTime = (t) => (t === '24:00' ? '00:00' : t)
-const DAYS = {
-  daily: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  weekends: ['Saturday', 'Sunday'],
-}
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const hoursSpec = (opens, closes, from, to, days) => ({
+  '@type': 'OpeningHoursSpecification',
+  ...(days ? { dayOfWeek: DAYS[days].map((d) => WEEKDAYS[d]) } : {}),
+  opens,
+  closes: schemaTime(closes),
+  validFrom: from,
+  ...(to ? { validThrough: to } : {}),
+})
+// Οι σημειώσεις κάτω από ένα πιάτο: μερίδα, περιγραφή, κατεψυγμένα
+const itemNotes = (i, lang) => [i.size, i.desc, i.frozen].filter(Boolean).map((v) => v[lang])
 
 // Το εποχικό ωράριο σε μία γραμμή, π.χ. «Γιορτές (19/12 – 10/01): καθημερινά, 08:00–24:00; …»
 const hoursText = (lang, date) =>
@@ -38,9 +46,7 @@ function menuSchema(lang, url) {
       hasMenuItem: c.items.map((i) => ({
         '@type': 'MenuItem',
         name: i.name[lang],
-        ...(i.desc || i.size
-          ? { description: [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join(' · ') }
-          : {}),
+        description: itemNotes(i, lang).join(' · ') || undefined,
         ...(i.price == null
           ? {}
           : { offers: Array.isArray(i.price) ? i.price.map(offer) : offer(i.price) }),
@@ -95,6 +101,8 @@ export default function seoPlugin(siteUrl, buildDate) {
       description: s.description,
       logo: abs('/icon-512.png'),
       foundingDate: info.foundingYear,
+      legalName: info.legal.name[lang],
+      vatID: `EL${info.legal.vat}`,
       // Άλλες ονομασίες με τις οποίες εμφανίζεται το μαγαζί (βοηθούν να μη μπερδεύεται με ομώνυμες επιχειρήσεις)
       alternateName: ['Porto Marine Palouki', 'Porto Marine Restaurant'],
       paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless, Apple Pay, Google Pay',
@@ -125,15 +133,21 @@ export default function seoPlugin(siteUrl, buildDate) {
         postalCode: info.postalCode,
         addressCountry: 'GR',
       },
-      openingHoursSpecification: periods.map((p) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: DAYS[p.days],
-        opens: p.open,
-        closes: schemaTime(p.close),
-        validFrom: p.from,
-        ...(p.to ? { validThrough: p.to } : {}),
-      })),
+      openingHoursSpecification: periods.flatMap((p) => [
+        hoursSpec(p.open, p.close, p.from, p.to, p.days),
+        // Επιπλέον μέρες που ανοίγουμε (αργίες)
+        ...(p.extra ?? []).map((date) => hoursSpec(p.open, p.close, date, date)),
+        // Μέρες που είμαστε κλειστά: 00:00–00:00, όπως το ζητά η Google
+        ...(p.closed ?? []).map((date) => hoursSpec('00:00', '00:00', date, date)),
+      ]),
       ...(info.phones[0] ? { telephone: info.phones[0] } : {}),
+      // Όλα τα τηλέφωνα (σταθερό και κινητό), για κρατήσεις
+      contactPoint: info.phones.map((telephone) => ({
+        '@type': 'ContactPoint',
+        telephone,
+        contactType: 'reservations',
+        availableLanguage: ['el', 'en'],
+      })),
       ...(info.email ? { email: info.email } : {}),
       sameAs: Object.values(info.social).filter(Boolean),
     }
@@ -190,6 +204,19 @@ export default function seoPlugin(siteUrl, buildDate) {
             `<link rel="preload" as="image" href="${first.src}" imagesrcset="${first.srcSmall} 960w, ${first.src} 1920w" imagesizes="100vw" fetchpriority="high" />`,
             ld(jsonld),
             ld(faqld),
+            // Το βίντεο «Από την κουζίνα στο τραπέζι», ώστε να το βρίσκουν οι μηχανές αναζήτησης
+            ld({
+              '@context': 'https://schema.org',
+              '@type': 'VideoObject',
+              name: `${translations[lang]['gallery.videoTitle']} – ${info.name}`,
+              description: video.description[lang],
+              thumbnailUrl: abs(video.poster),
+              contentUrl: abs(video.src),
+              uploadDate: video.uploadDate,
+              duration: video.duration,
+              inLanguage: lang,
+              publisher: { '@id': abs('/#restaurant') },
+            }),
           ]
         : []),
       // Σελίδα μενού: ολόκληρο το μενού ως structured data, συνδεδεμένο με το εστιατόριο
@@ -242,7 +269,7 @@ export default function seoPlugin(siteUrl, buildDate) {
         .map((c) => {
           const items = c.items
             .map((i) => {
-              const extra = [i.size?.[lang], i.desc?.[lang]].filter(Boolean).join('; ')
+              const extra = itemNotes(i, lang).join('; ')
               return `- ${i.name[lang]}${price(i.price) ? `: ${price(i.price)}` : ''}${extra ? ` (${extra})` : ''}`
             })
             .join('\n')
