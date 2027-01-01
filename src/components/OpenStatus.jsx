@@ -15,7 +15,7 @@ export default function OpenStatus({ className = '' }) {
   const raw = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
   const s = raw && JSON.parse(raw)
   // Πριν υπολογιστεί η ώρα, κρατάμε τον χώρο της ένδειξης κενό, για να μη «πηδάει» η σελίδα όταν εμφανιστεί
-  if (!s) return <p aria-hidden="true" className={`h-7 ${className} invisible`} />
+  if (!s) return <p aria-hidden="true" className={`h-8 ${className} invisible`} />
 
   let text
   if (s.open) text = t('status.open', { time: s.until })
@@ -32,7 +32,7 @@ export default function OpenStatus({ className = '' }) {
   }
 
   return (
-    <p className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium ${className}`}>
+    <p className={`inline-flex items-center gap-2 rounded-md px-3 py-1 text-base font-semibold ${className}`}>
       <span
         aria-hidden="true"
         className={`size-2.5 rounded-full ${s.open ? 'bg-emerald-400' : 'bg-amber-400'}`}

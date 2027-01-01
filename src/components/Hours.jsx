@@ -8,8 +8,9 @@ import { useLang } from '../i18n/useLang'
 const buildDate = import.meta.env.VITE_BUILD_DATE
 const noSubscribe = () => () => {}
 
-// Λίστα με το εποχικό ωράριο: η τρέχουσα περίοδος και όσες ακολουθούν
-export default function Hours({ className = '', timeClassName = '', limit }) {
+// Λίστα με το εποχικό ωράριο: η τρέχουσα περίοδος και όσες ακολουθούν.
+// inline: περίοδος και ώρες στην ίδια γραμμή (λωρίδα κάτω από την πρώτη οθόνη)
+export default function Hours({ className = '', timeClassName = '', limit, inline = false }) {
   const { pick } = useLang()
   const date = useSyncExternalStore(noSubscribe, today, () => buildDate ?? today())
 
@@ -17,8 +18,8 @@ export default function Hours({ className = '', timeClassName = '', limit }) {
     <ul className={`space-y-2 ${className}`}>
       {upcomingPeriods(date).slice(0, limit).map((p) => (
         <li key={p.from}>
-          <span className="block">{pick(p.label)}</span>
-          <span className={`block ${timeClassName}`}>
+          <span className={inline ? '' : 'block'}>{pick(p.label)}{inline && ', '}</span>
+          <span className={`${inline ? 'whitespace-nowrap' : 'block'} ${timeClassName}`}>
             {p.open} – {p.close}
           </span>
         </li>

@@ -35,11 +35,11 @@ export default function Gallery() {
   }, [active, count])
 
   const ctrl =
-    'absolute z-10 size-11 rounded-full border border-white/50 bg-harbor/60 text-2xl leading-none text-white hover:bg-harbor'
+    'absolute z-10 size-11 cursor-pointer rounded-md bg-lemon text-2xl leading-none text-ink hover:bg-white'
 
   return (
-    <section id="gallery" className="bg-paper py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="gallery" className="bg-mist py-14 md:py-24">
+      <div className="wrap">
         <SectionTitle>{t('gallery.title')}</SectionTitle>
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -50,7 +50,7 @@ export default function Gallery() {
                 key={p.src}
                 onClick={() => setActive(i)}
                 aria-label={t('gallery.zoom', { alt: pick(p.alt) })}
-                className={`overflow-hidden rounded-xl bg-harbor/10 shadow-md ${tileClass(i, count)}`}
+                className={`cursor-pointer overflow-hidden bg-line ${tileClass(i, count)}`}
               >
                 <img
                   src={hero ? p.src : p.thumb}
@@ -74,14 +74,14 @@ export default function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-label={t('gallery.dialog')}
-          className="fixed inset-0 z-60 grid place-items-center bg-harbor/95 p-4"
+          className="fixed inset-0 z-60 grid place-items-center bg-night/95 p-4"
           onClick={() => setActive(null)}
         >
           <img
             src={photos[active].src}
             alt={pick(photos[active].alt)}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[85svh] max-w-full rounded-lg object-contain"
+            className="max-h-[85svh] max-w-full object-contain"
           />
           <button
             className={`${ctrl} top-4 right-4`}
@@ -96,7 +96,7 @@ export default function Gallery() {
               e.stopPropagation()
               setActive((active - 1 + count) % count)
             }}
-            aria-label={t('hero.prev')}
+            aria-label={t('gallery.prev')}
           >
             ‹
           </button>
@@ -106,7 +106,7 @@ export default function Gallery() {
               e.stopPropagation()
               setActive((active + 1) % count)
             }}
-            aria-label={t('hero.next')}
+            aria-label={t('gallery.next')}
           >
             ›
           </button>

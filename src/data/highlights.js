@@ -14,8 +14,8 @@ const highlights = [
     cat: 'psaria',
     perKilo: true,
     text: {
-      el: 'Συναγρίδα, φαγκρί, σφυρίδα, μπαρμπούνια, τσιπούρα, λαβράκι και τηγανητά ψαράκια.',
-      en: 'Common dentex, red porgy, grouper, red mullet, sea bream, sea bass and fried small fish.',
+      el: 'Συναγρίδα, φαγκρί, σφυρίδα, μπαρμπούνια και τηγανητά ψαράκια. Επίσης τσιπούρα και λαβράκι ιχθυοτροφείου.',
+      en: 'Common dentex, red porgy, grouper, red mullet and fried small fish. Also farmed sea bream and sea bass.',
     },
   },
   {

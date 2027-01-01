@@ -27,12 +27,12 @@ const faq = {
     },
     {
       q: 'Είστε ανοιχτά τον χειμώνα;',
-      a: 'Ναι. Το ωράριό μας είναι εποχικό: τις γιορτές και από το Πάσχα και μετά είμαστε ανοιχτά καθημερινά, ενώ τον χειμώνα ανοίγουμε τα Σαββατοκύριακα.',
+      a: 'Ναι. Το ωράριό μας είναι εποχικό: τις γιορτές (εκτός από την 1η Ιανουαρίου), τη Μεγάλη Εβδομάδα και από τη Δευτέρα του Πάσχα έως τις αρχές Οκτωβρίου είμαστε ανοιχτά καθημερινά, ενώ τον χειμώνα ανοίγουμε τα Σαββατοκύριακα. Την Κυριακή του Πάσχα είμαστε κλειστά.',
       hours: true,
     },
     {
       q: 'Τι φαγητό σερβίρετε;',
-      a: 'Είμαστε ψαροταβέρνα: φρέσκα ψάρια (τιμή ανά κιλό), θαλασσινά όπως χταπόδι, καλαμαράκια, γαρίδες και μύδια, γαριδομακαρονάδα και κριθαρότο θαλασσινών. Έχουμε επίσης ψητά κρεατικά, σαλάτες, παραδοσιακά ορεκτικά και αλοιφές. Δουλεύουμε με τοπικά προϊόντα και ελαιόλαδο από δικό μας τοπικό παραγωγό.',
+      a: 'Είμαστε ψαροταβέρνα: φρέσκα ψάρια (τιμή ανά κιλό), θαλασσινά όπως χταπόδι, καλαμαράκια, γαρίδες και μύδια, γαριδομακαρονάδα και κριθαρότο θαλασσινών. Έχουμε επίσης ψητά κρεατικά, σαλάτες και σπιτικά ορεκτικά που φτιάχνουμε εμείς: κολοκυθοκεφτέδες, τυροπιτάκια, φλογέρες και αλοιφές. Προτιμάμε τοπικά προϊόντα: τυριά όπως η φέτα και το ταλαγάνι είναι από προμηθευτές της Ηλείας, και το ελαιόλαδό μας είναι από δικό μας τοπικό παραγωγό.',
     },
     {
       q: 'Πόσο κοστίζει το φαγητό;',
@@ -40,7 +40,7 @@ const faq = {
     },
     {
       q: 'Έρχομαι από το Κατάκολο ή την Αρχαία Ολυμπία. Πόσο απέχετε;',
-      a: 'Είμαστε 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο. Από το λιμάνι του Κατακόλου είμαστε περίπου 40 λεπτά με το αυτοκίνητο ή ταξί, και από την Αρχαία Ολυμπία περίπου 50 λεπτά. Είμαστε δίπλα στην παραλία της Κουρούτας, οπότε μπορείτε να συνδυάσετε θάλασσα και φαγητό με θέα το κύμα.',
+      a: 'Είμαστε 10 λεπτά από την Αμαλιάδα, 15 λεπτά από τη Γαστούνη και 25 λεπτά από τον Πύργο. Από το λιμάνι του Κατακόλου είμαστε περίπου 40 λεπτά με το αυτοκίνητο ή ταξί, και από την Αρχαία Ολυμπία περίπου 50 λεπτά. Είμαστε κοντά στην παραλία της Κουρούτας, οπότε μπορείτε να συνδυάσετε θάλασσα και φαγητό με θέα το κύμα.',
     },
     {
       q: 'Έχετε beach bar και καφέ στην παραλία;',
@@ -64,7 +64,7 @@ const faq = {
     },
     {
       q: 'Τι γίνεται αν έχω αλλεργία ή δυσανεξία;',
-      a: 'Ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά και σουσάμι, και δεν μπορούμε να αποκλείσουμε ίχνη τους σε άλλα πιάτα.',
+      a: 'Ενημερώστε μας πριν παραγγείλετε. Στην κουζίνα μας χρησιμοποιούμε, μεταξύ άλλων, ψάρια, οστρακοειδή και μαλάκια, γλουτένη, γάλα, αυγά, σουσάμι και μουστάρδα, και δεν μπορούμε να αποκλείσουμε ίχνη τους σε άλλα πιάτα.',
     },
   ],
   en: [
@@ -74,12 +74,12 @@ const faq = {
     },
     {
       q: 'Are you open in winter?',
-      a: 'Yes. Our opening hours are seasonal: we are open every day over the holidays and from Easter onwards, and at weekends during the winter.',
+      a: 'Yes. Our opening hours are seasonal: we are open every day over the holidays (except 1 January), during Orthodox Holy Week and from Easter Monday to early October, and at weekends during the winter. We are closed on Easter Sunday.',
       hours: true,
     },
     {
       q: 'What kind of food do you serve?',
-      a: 'We are a seafood taverna: fresh fish (priced per kilo), seafood such as octopus, calamari, shrimp and mussels, shrimp pasta and seafood orzotto. We also serve grilled meat, salads, traditional Greek starters and dips. We use local products and olive oil from our own local producer.',
+      a: 'We are a seafood taverna: fresh fish (priced per kilo), seafood such as octopus, calamari, shrimp and mussels, shrimp pasta and seafood orzotto. We also serve grilled meat, salads and homemade starters: zucchini fritters, mini cheese pies, ham & cheese rolls and dips. We prefer local products: cheeses such as feta and talagani come from suppliers here in Ilia, and our olive oil comes from our own local producer.',
     },
     {
       q: 'How much does a meal cost?',
@@ -87,7 +87,7 @@ const faq = {
     },
     {
       q: 'I’m visiting from Katakolo port or Ancient Olympia. How far are you?',
-      a: 'We are 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos, about 40 minutes by car or taxi from Katakolo cruise port and about 50 minutes from Ancient Olympia. We are right next to Kourouta beach, so you can combine a swim with a seafood lunch by the sea.',
+      a: 'We are 10 minutes from Amaliada, 15 minutes from Gastouni and 25 minutes from Pyrgos, about 40 minutes by car or taxi from Katakolo cruise port and about 50 minutes from Ancient Olympia. We are close to Kourouta beach, so you can combine a swim with a seafood lunch by the sea.',
     },
     {
       q: 'Do you have a beach bar and coffee on the beach?',
@@ -111,7 +111,7 @@ const faq = {
     },
     {
       q: 'What if I have an allergy or intolerance?',
-      a: 'Please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs and sesame, and we cannot rule out traces of them in other dishes.',
+      a: 'Please tell us before ordering. Our kitchen uses, among other things, fish, shellfish and molluscs, gluten, milk, eggs, sesame and mustard, and we cannot rule out traces of them in other dishes.',
     },
   ],
 }
