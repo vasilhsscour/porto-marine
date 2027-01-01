@@ -7,29 +7,23 @@ export default function About() {
   return (
     <section
       id="about"
-      className="mx-auto grid max-w-6xl gap-x-12 px-5 py-20 md:grid-cols-2 md:grid-rows-[auto_1fr] md:py-28"
+      className="wrap grid gap-x-14 py-14 md:grid-cols-2 md:grid-rows-[auto_1fr] md:py-24"
     >
       <div>
         <SectionTitle className="mb-6">{t('about.title')}</SectionTitle>
-        {/* Τα κείμενα είναι στο src/i18n/translations.js (about.p1 – about.p4, about.slogan) */}
+        {/* Τα κείμενα είναι στο src/i18n/translations.js (about.p1 – about.p4) */}
         <p className="mb-4 max-w-prose">{t('about.p1')}</p>
       </div>
 
       {/* Στο κινητό η φωτογραφία μπαίνει μετά την πρώτη παράγραφο, στον υπολογιστή δεξιά από όλο το κείμενο */}
-      <div className="relative mt-4 mb-10 md:col-start-2 md:row-span-2 md:my-0 md:self-center">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-brass/60"
-        />
-        <img
-          src="/images/porto-marine-outdoor-dining-white-chairs.webp"
-          srcSet="/images/porto-marine-outdoor-dining-white-chairs-600.webp 600w, /images/porto-marine-outdoor-dining-white-chairs.webp 1200w"
-          sizes="(min-width: 768px) 540px, 100vw"
-          alt={t('about.imgAlt')}
-          loading="lazy"
-          className="relative aspect-4/3 w-full rounded-2xl bg-harbor/10 object-cover shadow-xl"
-        />
-      </div>
+      <img
+        src="/images/porto-marine-outdoor-dining-white-chairs.webp"
+        srcSet="/images/porto-marine-outdoor-dining-white-chairs-600.webp 600w, /images/porto-marine-outdoor-dining-white-chairs.webp 1200w"
+        sizes="(min-width: 768px) 560px, 100vw"
+        alt={t('about.imgAlt')}
+        loading="lazy"
+        className="mt-3 mb-7 aspect-3/2 w-full bg-mist object-cover md:col-start-2 md:row-span-2 md:my-0 md:self-center"
+      />
 
       <div>
         {['about.p2', 'about.p3', 'about.p4'].map((k) => (
@@ -37,7 +31,6 @@ export default function About() {
             {t(k)}
           </p>
         ))}
-        <p className="mt-6 max-w-prose font-head text-lg text-brass-deep italic">{t('about.slogan')}</p>
       </div>
     </section>
   )

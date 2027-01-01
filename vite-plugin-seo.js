@@ -1,5 +1,5 @@
 import info from './src/data/info.js'
-import slides from './src/data/slides.js'
+import day from './src/data/day.js'
 import { DAYS, periods, upcomingPeriods } from './src/data/schedule.js'
 import video from './src/data/video.js'
 import faq from './src/data/faq.js'
@@ -59,7 +59,7 @@ function menuSchema(lang, url) {
 // ώστε η Google να βλέπει πότε άλλαξε τελευταία φορά η σελίδα.
 // Οι γραμματοσειρές που χρειάζεται η πρώτη οθόνη φορτώνουν αμέσως (preload),
 // για να μην αλλάζει το κείμενο μέγεθος όταν έρθουν. Το Vite βάζει τα τελικά ονόματα αρχείων.
-const fontPreloads = ['literata-greek', 'literata-latin', 'manrope-greek', 'manrope-latin'].map(
+const fontPreloads = ['sofia-condensed-greek', 'sofia-condensed-latin', 'sofia-sans-greek', 'sofia-sans-latin'].map(
   (f) => `<link rel="preload" href="/src/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`,
 )
 
@@ -75,7 +75,7 @@ export default function seoPlugin(siteUrl, buildDate) {
         `<title>${esc(s.notFoundTitle)}</title>`,
         `<meta name="robots" content="noindex" />`,
         ...fontPreloads,
-        `<meta name="theme-color" content="#0b2b3d" />`,
+        `<meta name="theme-color" content="#ffffff" />`,
         `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
         `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
         `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
@@ -90,7 +90,7 @@ export default function seoPlugin(siteUrl, buildDate) {
     const title = { home: s.title, menu: s.menuTitle, privacy: s.privacyTitle }[page]
     const description = { home: s.description, menu: s.menuDescription, privacy: s.privacyDescription }[page]
     const menuUrl = abs(pathOf(lang, 'menu'))
-    const first = slides[0]
+    const { hero } = day
 
     const jsonld = {
       '@context': 'https://schema.org',
@@ -179,7 +179,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       `<link rel="alternate" hreflang="el" href="${abs(pathOf('el', page))}" />`,
       `<link rel="alternate" hreflang="en" href="${abs(pathOf('en', page))}" />`,
       `<link rel="alternate" hreflang="x-default" href="${abs(pathOf('el', page))}" />`,
-      `<meta name="theme-color" content="#0b2b3d" />`,
+      `<meta name="theme-color" content="#ffffff" />`,
       `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
       `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />`,
       // Η Google προτιμά εικονίδιο τουλάχιστον 48x48 (πολλαπλάσιο του 48) για το αποτέλεσμα αναζήτησης
@@ -201,7 +201,7 @@ export default function seoPlugin(siteUrl, buildDate) {
       `<meta name="twitter:card" content="summary_large_image" />`,
       ...(isHome
         ? [
-            `<link rel="preload" as="image" href="${first.src}" imagesrcset="${first.srcSmall} 960w, ${first.src} 1920w" imagesizes="100vw" fetchpriority="high" />`,
+            `<link rel="preload" as="image" href="${hero.src}" imagesrcset="${hero.srcSet}" imagesizes="${hero.sizes}" fetchpriority="high" />`,
             ld(jsonld),
             ld(faqld),
             // Το βίντεο «Από την κουζίνα στο τραπέζι», ώστε να το βρίσκουν οι μηχανές αναζήτησης

@@ -15,27 +15,27 @@ export default function Reviews() {
   if (sources.length === 0) return null
 
   return (
-    <section id="reviews" className="bg-harbor py-16 text-white md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-2 md:items-center">
+    <section id="reviews" className="bg-harbor py-14 text-white md:py-20">
+      <div className="wrap grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
         <div>
-          <SectionTitle className="mb-5">{t('reviews.title')}</SectionTitle>
-          <p className="max-w-prose text-white/80">{t('reviews.text')}</p>
+          <SectionTitle className="mb-5" color="text-white">{t('reviews.title')}</SectionTitle>
+          <p className="max-w-prose text-white/85">{t('reviews.text')}</p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:max-w-md lg:justify-self-end">
+        <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 ">
           {sources.map((s) => (
             <li key={s.name}>
               <a
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-full items-center gap-4 rounded-2xl border border-white/25 p-5 transition-colors hover:border-sand hover:bg-white/5"
+                className="flex h-full items-center gap-4 rounded-md border border-white/40 p-5 transition-colors hover:border-lemon"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sand text-harbor">
+                <span className="grid size-12 shrink-0 place-items-center rounded-md bg-white text-harbor">
                   <SocialIcon name={s.name} className="size-6" />
                 </span>
                 <span>
                   <span className="block font-bold">{t(s.label)}</span>
-                  <span className="text-sm text-sand underline underline-offset-4">{t('reviews.write')} →</span>
+                  <span className="text-base text-white/85 underline underline-offset-4">{t('reviews.write')} →</span>
                 </span>
               </a>
             </li>
@@ -46,7 +46,7 @@ export default function Reviews() {
                 href={info.reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full bg-sand px-6 py-3 font-bold text-harbor transition-colors hover:bg-white"
+                className="btn btn-lemon block"
               >
                 <span aria-hidden="true">★</span> {t('reviews.leaveGoogle')}
               </a>

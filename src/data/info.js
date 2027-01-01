@@ -62,6 +62,14 @@ const info = {
     gemi: '',
   },
   foundingYear: '2014', // έτος έναρξης λειτουργίας (οικογενειακή επιχείρηση)
+  // Αποστάσεις με αυτοκίνητο (ενότητα «Πώς θα έρθετε»)
+  distances: [
+    { place: { el: 'Αμαλιάδα', en: 'Amaliada' }, minutes: 10 },
+    { place: { el: 'Γαστούνη', en: 'Gastouni' }, minutes: 15 },
+    { place: { el: 'Πύργος', en: 'Pyrgos' }, minutes: 25 },
+    { place: { el: 'Λιμάνι Κατακόλου', en: 'Katakolo cruise port' }, minutes: 40 },
+    { place: { el: 'Αρχαία Ολυμπία', en: 'Ancient Olympia' }, minutes: 50 },
+  ],
   coords: { lat: 37.7540303, lng: 21.3047691 },
   // Η καρτέλα μας στο Google Maps (μόνιμος σύνδεσμος με τον αριθμό της επιχείρησης: ανοίγει
   // την καρτέλα με κριτικές και ωράριο, όχι οδηγίες από κάποιο σημείο)

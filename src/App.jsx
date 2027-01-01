@@ -1,8 +1,8 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Day from './components/Day'
 import About from './components/About'
 import Gallery from './components/Gallery'
-import MenuHighlights from './components/MenuHighlights'
 import Location from './components/Location'
 import Reviews from './components/Reviews'
 import MobileBar from './components/MobileBar'
@@ -15,11 +15,11 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Day />
         <About />
         <Gallery />
-        <MenuHighlights />
-        <Reviews />
         <Location />
+        <Reviews />
         <Faq />
       </main>
       <Footer />

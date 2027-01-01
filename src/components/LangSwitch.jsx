@@ -12,7 +12,7 @@ export default function LangSwitch() {
     <div
       role="group"
       aria-label={t('nav.language')}
-      className="flex rounded-full border border-white/40 p-0.5 text-xs font-bold"
+      className="flex overflow-hidden rounded-md border border-harbor text-sm font-bold"
     >
       {langs.map((l) => (
         <a
@@ -26,8 +26,8 @@ export default function LangSwitch() {
             e.preventDefault()
             if (l.code !== lang) setLang(l.code)
           }}
-          className={`rounded-full px-3 py-2 transition-colors ${
-            lang === l.code ? 'bg-sand text-harbor' : 'hover:text-sand'
+          className={`px-3 py-2 transition-colors ${
+            lang === l.code ? 'bg-harbor text-white' : 'text-harbor hover:bg-mist'
           }`}
         >
           {l.label}

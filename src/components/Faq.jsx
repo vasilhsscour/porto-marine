@@ -19,29 +19,29 @@ export default function Faq() {
   const { t, lang } = useLang()
 
   return (
-    <section id="faq" className="mx-auto max-w-3xl px-5 py-20 md:py-28">
+    <section id="faq" className="wrap grid gap-x-14 py-14 md:py-24 lg:grid-cols-[1fr_2fr]">
       <SectionTitle>{t('faq.title')}</SectionTitle>
-      <div className="divide-y divide-harbor/15 rounded-md bg-paper shadow-sm ring-1 ring-harbor/10">
+      <div className="divide-y divide-line border-y border-line">
         {faq[lang].map((item, i) => (
           <details
             key={item.q}
             name="faq"
-            className="group px-5 md:px-6"
+            className="group"
             open={i === 0}
             onToggle={closeOthers}
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl font-semibold [&::-webkit-details-marker]:hidden">
               <h3>{item.q}</h3>
               <span
                 aria-hidden="true"
-                className="shrink-0 text-2xl leading-none text-brass transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                className="shrink-0 text-3xl leading-none text-harbor transition-transform group-open:rotate-45 motion-reduce:transition-none"
               >
                 +
               </span>
             </summary>
-            <div className="pb-5 text-harbor/80">
+            <div className="pb-6">
               <p className="max-w-prose">{item.a}</p>
-              {item.hours && <Hours className="mt-3" timeClassName="font-medium text-harbor" />}
+              {item.hours && <Hours className="mt-3" timeClassName="font-bold" />}
             </div>
           </details>
         ))}

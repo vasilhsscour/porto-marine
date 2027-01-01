@@ -12,7 +12,7 @@ const socials = [
 ].filter((s) => s.href) // όσα links είναι κενά δεν εμφανίζονται
 
 // inline-block + py-1: μεγαλύτερη περιοχή για το δάχτυλο στο κινητό
-const linkClass = 'inline-block py-1 underline underline-offset-4 hover:text-sand'
+const linkClass = 'inline-block py-1 underline underline-offset-4 hover:text-lemon'
 
 export default function Footer() {
   const { t, lang } = useLang()
@@ -20,9 +20,9 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="bg-harbor text-white/85">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="mb-3 font-head text-2xl font-bold text-white">{info.name}</p>
+          <p className="display mb-4 max-w-[12ch] text-[2.5rem] leading-none text-white">{t('footer.slogan')}</p>
           <p className="max-w-[28ch]">{t('footer.tagline')}</p>
           <address className="mt-3 not-italic">
             {info.address[lang] ? `${info.address[lang]}, ` : ''}
@@ -33,7 +33,7 @@ export default function Footer() {
         <div>
           <h2 className="mb-3 font-bold text-white">{t('footer.hours')}</h2>
           <Hours timeClassName="text-white" limit={1} />
-          <a href={`${lang === 'en' ? '/en/' : '/'}#location`} className={`mt-1 text-sm ${linkClass}`}>
+          <a href={`${lang === 'en' ? '/en/' : '/'}#location`} className={`mt-1 ${linkClass}`}>
             {t('footer.allHours')}
           </a>
         </div>
@@ -71,7 +71,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   title={s.label}
-                  className="grid size-11 place-items-center rounded-full border border-white/40 text-white transition-colors hover:border-sand hover:bg-sand hover:text-harbor"
+                  className="grid size-11 place-items-center rounded-md border border-white/50 text-white transition-colors hover:border-lemon hover:bg-lemon hover:text-ink"
                 >
                   <SocialIcon name={s.name} />
                 </a>
@@ -81,13 +81,13 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="border-t border-white/15 px-5 pt-5 text-center text-sm text-white/70">
+      <p className="border-t border-white/20 px-5 pt-5 text-center text-base">
         {legalParts(lang).join(' · ')}
       </p>
-      <p className="px-5 pt-1 pb-5 text-center text-sm text-white/70">
+      <p className="px-5 pt-1 pb-5 text-center text-base">
         © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {info.name}. {t('footer.rights')}
         <span aria-hidden="true"> · </span>
-        <a href={t('privacy.href')} className="inline-block py-1 underline underline-offset-4 hover:text-sand">
+        <a href={t('privacy.href')} className="inline-block py-1 underline underline-offset-4 hover:text-lemon">
           {t('privacy.link')}
         </a>
       </p>

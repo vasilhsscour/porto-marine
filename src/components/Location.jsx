@@ -9,7 +9,7 @@ import SectionTitle from './SectionTitle'
 const focusOnMount = (el) => el?.focus()
 
 export default function Location() {
-  const { t, lang } = useLang()
+  const { t, pick, lang } = useLang()
   // Ο χάρτης της Google φορτώνει μόνο με πάτημα: πριν από αυτό δεν στέλνεται τίποτα στην Google
   const [showMap, setShowMap] = useState(false)
   // Ο χάρτης δείχνει την καρτέλα του μαγαζιού (όνομα, βαθμολογία), όχι σκέτο σημείο.
@@ -17,29 +17,38 @@ export default function Location() {
   const embedSrc = `${info.mapsUrl}&hl=${lang}&output=embed`
 
   return (
-    <section id="location" className="bg-sand/25 py-20 md:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-5 md:items-center">
-        <div className="md:col-span-2">
+    <section id="location" className="py-14 md:py-24">
+      <div className="wrap grid gap-10 md:grid-cols-2 md:gap-14">
+        <div>
           <SectionTitle className="mb-6">{t('location.title')}</SectionTitle>
           <address className="mb-2 text-lg font-medium not-italic">
             {info.address[lang] ? `${info.address[lang]}, ` : ''}
             {t('area.line')}
           </address>
-          <p className="mb-2 text-harbor/80">{t('location.near')}</p>
-          <h3 className="mb-2 font-bold">{t('location.hours')}</h3>
-          <OpenStatus className="mb-3 -ml-3 bg-harbor/5" />
-          <Hours className="mb-6 text-harbor/80" timeClassName="font-medium text-harbor" />
+          <p className="mb-6">{t('location.near')}</p>
+          <h3 className="mb-2 text-xl font-bold">{t('location.hours')}</h3>
+          <OpenStatus className="mb-3 bg-harbor text-white" />
+          <Hours className="mb-7" timeClassName="font-bold" />
           <a
             href={info.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-full bg-brass-deep px-6 py-3 font-bold text-white transition-colors hover:bg-[#6e521a]"
+            className="btn btn-harbor"
           >
             {t('location.directions')}
           </a>
         </div>
 
-        <div className="h-80 overflow-hidden rounded-2xl bg-harbor shadow-xl md:col-span-3 md:h-112">
+        <div>
+          <dl className="mb-8 text-xl">
+            {info.distances.map((d) => (
+              <div key={d.place.el} className="flex justify-between gap-5 border-b border-line py-3">
+                <dt>{pick(d.place)}</dt>
+                <dd className="font-bold whitespace-nowrap">{t('location.minutes', { n: d.minutes })}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="h-80 bg-harbor">
           {showMap ? (
             <iframe
               key={lang}
@@ -57,13 +66,14 @@ export default function Location() {
               <button
                 type="button"
                 onClick={() => setShowMap(true)}
-                className="cursor-pointer rounded-full bg-sand px-6 py-3 font-bold text-harbor transition-colors hover:bg-white"
+                className="btn btn-lemon"
               >
                 {t('location.mapShow')}
               </button>
-              <p className="max-w-xs text-sm text-white/80">{t('location.mapNote')}</p>
+              <p className="max-w-xs text-base text-white/85">{t('location.mapNote')}</p>
             </div>
           )}
+          </div>
         </div>
       </div>
     </section>
