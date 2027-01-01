@@ -5,6 +5,9 @@ import Hours from './Hours'
 import OpenStatus from './OpenStatus'
 import SectionTitle from './SectionTitle'
 
+// Σταθερή συνάρτηση: εστιάζει μία φορά, όταν εμφανιστεί ο χάρτης
+const focusOnMount = (el) => el?.focus()
+
 export default function Location() {
   const { t, lang } = useLang()
   // Ο χάρτης της Google φορτώνει μόνο με πάτημα: πριν από αυτό δεν στέλνεται τίποτα στην Google
@@ -45,7 +48,7 @@ export default function Location() {
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
               // Το κουμπί εξαφανίζεται μόλις πατηθεί, οπότε η εστίαση περνά στον χάρτη
-              ref={(el) => el?.focus()}
+              ref={focusOnMount}
               tabIndex={0}
               className="size-full border-0"
             />

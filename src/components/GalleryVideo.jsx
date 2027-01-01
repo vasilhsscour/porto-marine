@@ -1,12 +1,10 @@
 import { useEffect, useRef } from 'react'
+import video from '../data/video'
 import { useLang } from '../i18n/useLang'
 
 // Βίντεο κάτω από τη γκαλερί: φορτώνει μόνο όταν ο επισκέπτης φτάσει εκεί,
 // παίζει χωρίς ήχο σε επανάληψη και σταματά όταν βγει από την οθόνη.
 // Με «λιγότερη κίνηση» στις ρυθμίσεις της συσκευής δεν ξεκινά μόνο του.
-const SRC = '/videos/porto-marine-waiter-fish-platter.mp4'
-const POSTER = '/videos/porto-marine-waiter-fish-platter-poster.webp'
-
 export default function GalleryVideo() {
   const { t } = useLang()
   const ref = useRef(null)
@@ -36,9 +34,9 @@ export default function GalleryVideo() {
         <p className="max-w-prose">{t('gallery.videoText')}</p>
       </div>
       <video
-        src={SRC}
+        src={video.src}
         ref={ref}
-        poster={POSTER}
+        poster={video.poster}
         muted
         loop
         playsInline

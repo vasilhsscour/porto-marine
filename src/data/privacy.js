@@ -2,10 +2,11 @@
 // Αν αλλάξετε κάτι στη σελίδα (π.χ. προσθέσετε φόρμα κρατήσεων ή στατιστικά επισκεψιμότητας),
 // ενημερώστε και αυτό το κείμενο και την ημερομηνία updated.
 import info from './info.js'
+import { legalParts } from './legal.js'
 
 const contact = (lang) =>
   [
-    `${info.legal.name[lang]}, ${lang === 'el' ? 'ΑΦΜ' : 'VAT No.'} ${info.legal.vat}`,
+    legalParts(lang).join(', '),
     `${info.name}, ${info.address[lang]}, ${lang === 'el' ? '272 00 Παλούκι Αμαλιάδας, Ηλεία' : 'Palouki, Amaliada 272 00, Ilia, Greece'}`,
     `${lang === 'el' ? 'Τηλέφωνο' : 'Phone'}: ${info.phones.join(', ')}`,
     `Email: ${info.email}`,

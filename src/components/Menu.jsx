@@ -189,7 +189,7 @@ export default function Menu() {
         <p>{t('menu.legal2')}</p>
         <p>{t('menu.legal3')}</p>
         <p>
-          {t('menu.legalResponsible')}: {info.legal.name[lang]}, {info.phones.join(', ')}
+          {t('menu.legalResponsible')}: {pick(info.legal.name)}, {info.phones.join(', ')}
         </p>
       </div>
     </section>

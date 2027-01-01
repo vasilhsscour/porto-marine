@@ -1,4 +1,5 @@
 import info from '../data/info'
+import { legalParts } from '../data/legal'
 import { useLang } from '../i18n/useLang'
 import Hours from './Hours'
 import SocialIcon from './SocialIcon'
@@ -81,13 +82,7 @@ export default function Footer() {
       </div>
 
       <p className="border-t border-white/15 px-5 pt-5 text-center text-sm text-white/70">
-        {[
-          info.legal.name[lang],
-          `${t('footer.vat')} ${info.legal.vat}`,
-          info.legal.gemi && `${t('footer.gemi')} ${info.legal.gemi}`,
-        ]
-          .filter(Boolean)
-          .join(' · ')}
+        {legalParts(lang).join(' · ')}
       </p>
       <p className="px-5 pt-1 pb-5 text-center text-sm text-white/70">
         © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {info.name}. {t('footer.rights')}
